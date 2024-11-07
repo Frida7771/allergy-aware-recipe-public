@@ -2,7 +2,7 @@
 
 # Team Members:
 1. Haodong Lyu lyu.haod@northeastern.edu
-2. Bo Li li.bo<?>@northeastern.edu
+2. Bo Li li.bo10@northeastern.edu
 3. Hua Wang wang.hua<?>@northeastern.edu
 4. Hanyao Yu yu.hanya@northeastern.edu
 
