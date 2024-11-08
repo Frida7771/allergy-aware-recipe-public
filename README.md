@@ -7,6 +7,9 @@
 4. Ye Wang wang.ye7@northeastern.edu
 
 # Project:
-## Topic:
+## Topic: Flavor Lab
 
 ## Description:
+
+## Required Installation:
+HTML, SASS, JavaScript, MongoDB
