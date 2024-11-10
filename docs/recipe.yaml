@@ -1,0 +1,211 @@
+openapi: 3.1.0
+info:
+  title: Flavor Lab Recipe API
+  summary: REST APIs for managing recipes
+  version: 1.0.0-oas3.1
+servers:
+  - url: http://localhost:9000
+    description: Local development environment
+paths:
+  /recipes:
+    get:
+      summary: Retrieve all recipes
+      tags:
+        - Recipes
+      responses:
+        '200':
+          description: List of recipes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Recipe'
+    post:
+      summary: Create a new recipe
+      tags:
+        - Recipes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRecipeRequest'
+      responses:
+        '201':
+          description: Recipe created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipe'
+  /recipes/{recipeId}:
+    get:
+      summary: Get recipe details by ID
+      tags:
+        - Recipes
+      parameters:
+        - in: path
+          name: recipeId
+          required: true
+          schema:
+            type: string
+          description: Unique identifier for the recipe
+      responses:
+        '200':
+          description: Recipe details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipe'
+        '404':
+          description: Recipe not found
+    put:
+      summary: Update a recipe
+      tags:
+        - Recipes
+      parameters:
+        - in: path
+          name: recipeId
+          required: true
+          schema:
+            type: string
+          description: Unique identifier for the recipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRecipeRequest'
+      responses:
+        '200':
+          description: Recipe updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipe'
+        '404':
+          description: Recipe not found
+    delete:
+      summary: Delete a recipe
+      tags:
+        - Recipes
+      parameters:
+        - in: path
+          name: recipeId
+          required: true
+          schema:
+            type: string
+          description: Unique identifier for the recipe
+      responses:
+        '204':
+          description: Recipe deleted
+        '404':
+          description: Recipe not found
+components:
+  schemas:
+    Recipe:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the recipe
+        name:
+          type: string
+          description: Name of the recipe
+        steps:
+          type: array
+          items:
+            type: string
+          description: List of detailed cooking instructions
+        picture:
+          type: string
+          format: uri
+          description: Image associated with the recipe
+        creationTime:
+          type: string
+          format: date-time
+          description: Auto-generated at creation
+        lastModifiedTime:
+          type: string
+          format: date-time
+          description: Auto-updated on edit
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ingredient'
+          description: List of ingredients used in the recipe
+        creator:
+          type: string
+          description: User ID of the recipe creator
+      required:
+        - name
+        - steps
+        - ingredients
+    Ingredient:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the ingredient
+        name:
+          type: string
+          description: Name of the ingredient
+        amount:
+          type: number
+          description: Quantity of the ingredient
+        unit:
+          type: string
+          description: Unit of measurement for the amount
+        creator:
+          type: string
+          description: User ID of the ingredient creator
+        allergy:
+          type: string
+          description: Allergy information associated with the ingredient
+      required:
+        - id
+        - name
+    CreateRecipeRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the recipe
+        steps:
+          type: array
+          items:
+            type: string
+          description: Detailed cooking instructions as an array of steps
+        picture:
+          type: string
+          format: uri
+          description: Image associated with the recipe
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ingredient'
+          description: List of ingredients with details including amount, unit, and allergy info
+      required:
+        - name
+        - steps
+        - ingredients
+    UpdateRecipeRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the recipe
+        steps:
+          type: array
+          items:
+            type: string
+          description: Updated cooking instructions as an array of steps
+        picture:
+          type: string
+          format: uri
+          description: Updated image associated with the recipe
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/Ingredient'
+          description: List of ingredients with updated details
