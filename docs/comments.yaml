@@ -1,0 +1,63 @@
+openapi: 3.0.1
+info:
+  title: Flavor Lab Recipe Sharing API
+  description: API for managing users in the Flavor Lab recipe-sharing application.
+  version: 1.0.0
+servers:
+  # Added by API Auto Mocking Plugin
+  - description: SwaggerHub API Auto Mocking
+    url: https://virtserver.swaggerhub.com/JSMITH316688/FlavorLab/1.0.0
+  - url: http://localhost:3000/api
+    description: Local server
+
+paths:
+ /comments/{recipeId}:
+    get:
+      summary: Retrieve all comments for a recipe
+      parameters:
+        - in: path
+          name: recipeId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of comments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Comment'
+    post:
+      summary: Add a comment to a recipe
+      parameters:
+        - in: path
+          name: recipeId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Comment'
+      responses:
+        '201':
+          description: Comment added
+
+components:
+  schemas:
+    Comment:
+      type: object
+      properties:
+        id:
+          type: string
+        recipeId:
+          type: string
+        creator:
+          type: string
+        createdTime:
+          type: string
+          format: date-time
