@@ -68,6 +68,36 @@ classDiagram
     Ingredient "1" --> "0..*" Allergen : "tagged with"
 ```
 
+## User Stories and Milestones
+### Milestone 1: User Management and Authentication
+- **User Registration**: As a user, I want to register an account with my basic details so I can access personalized features.
+- **User Login**: As a user, I want to log into my account to manage my recipes and comments.
+- **Password Management**: As a user, I want to reset my password securely if I forget it.
+- **Profile Picture Upload**: As a user, I want to upload a profile picture for personalization.
+
+### Milestone 2: Recipe Management
+- **Create Recipe**: As a user, I want to create and save new recipes to my account.
+- **Edit Recipe**: As a user, I want to update my recipes so I can keep them accurate.
+- **Delete Recipe**: As a user, I want to delete recipes I no longer need.
+- **View Recipe Details**: As a user, I want to view all the details of a recipe, including ingredients, steps, and pictures.
+- **Search Recipes**: As a user, I want to search for recipes based on keywords or ingredients.
+
+### Milestone 3: Commenting System
+- **Add Comment**: As a user, I want to comment on recipes shared by others.
+- **Edit Comment**: As a user, I want to edit my comments to fix mistakes or add information.
+- **Delete Comment**: As a user, I want to delete my comments if they are no longer relevant.
+
+### Milestone 4: Ingredient Management
+- **Add Ingredients**: As a user, I want to add ingredients to my recipe, specifying the amount and unit.
+- **View Ingredients List**: As a user, I want to see all the ingredients used in a recipe.
+- **Allergen Tagging**: As a user, I want to tag ingredients with allergens so others can be informed about potential allergies.
+
+### Milestone 5: Enhanced User Experience and PWA
+- **Internationalization Support**: As a user, I want to use the app in multiple languages.
+- **PWA Support**: As a user, I want to access the app offline as a Progressive Web App.
+- **Improved UX and Small UI Components**: As a user, I want a smooth, intuitive UI with quick navigation.
+
+
 ## Required Installation:
 HTML, SASS, JavaScript, MongoDB
 
