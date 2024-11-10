@@ -84,7 +84,6 @@ classDiagram
 
 ### Milestone 3: Commenting System
 - **Add Comment**: As a user, I want to comment on recipes shared by others.
-- **Edit Comment**: As a user, I want to edit my comments to fix mistakes or add information.
 - **Delete Comment**: As a user, I want to delete my comments if they are no longer relevant.
 
 ### Milestone 4: Ingredient Management
