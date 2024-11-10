@@ -1,4 +1,5 @@
-# Team Name: ArkNights
+# INFO 6150 Final Project - Flavor Lab 
+## Team Name: ArkNights
 ## Team Members:
 1. Haodong Lyu lyu.haod@northeastern.edu
 2. Bo Li li.bo10@northeastern.edu
@@ -6,8 +7,7 @@
 4. Ye Wang wang.ye7@northeastern.edu
 
 ## Topic: Flavor Lab
-
-## Description:
+## Description
 Flavor Lab is a web-based platform designed for food enthusiasts to share and discover recipes. Users can create an account and manage their profile, allowing them to submit unique recipes with specific ingredients, as well as update or delete their contributions as desired. Additionally, users can browse recipes shared by others, enriching the experience by adding comments or engaging in culinary discussions. Each user has complete control over their personal content, with the ability to manage both their own recipes and comments. The platform promotes a community-driven environment for food lovers to explore, share, and refine culinary ideas.
 
 ## Object Model
