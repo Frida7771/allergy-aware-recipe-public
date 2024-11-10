@@ -1,0 +1,134 @@
+openapi: 3.0.1
+info:
+  title: Flavor Lab Recipe Sharing API
+  description: API for managing ingredients and allergens in the Flavor Lab recipe-sharing application.
+  version: 1.0.0
+servers:
+  # Added by API Auto Mocking Plugin
+  - description: SwaggerHub API Auto Mocking
+    url: https://virtserver.swaggerhub.com/JSMITH316688/FlavorLab/1.0.0
+  - url: http://localhost:3000/api
+    description: Local server
+
+paths:
+  /ingredients:
+    get:
+      summary: Retrieve all ingredients
+      responses:
+        '200':
+          description: List of ingredients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Ingredient'
+    post:
+      summary: Add a new ingredient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ingredient'
+      responses:
+        '201':
+          description: Ingredient added
+
+  /ingredients/{ingredientId}:
+    put:
+      summary: Update ingredient details
+      parameters:
+        - in: path
+          name: ingredientId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ingredient'
+      responses:
+        '200':
+          description: Ingredient updated
+    delete:
+      summary: Delete an ingredient
+      parameters:
+        - in: path
+          name: ingredientId
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Ingredient deleted
+
+  /allergies:
+    get:
+      summary: Retrieve a list of common allergens
+      responses:
+        '200':
+          description: List of allergens
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+
+  /ingredients/{ingredientId}/allergies:
+    get:
+      summary: Retrieve allergens for a specific ingredient
+      parameters:
+        - in: path
+          name: ingredientId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of allergens for ingredient
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+    post:
+      summary: Tag an ingredient with an allergen
+      parameters:
+        - in: path
+          name: ingredientId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                allergen:
+                  type: string
+      responses:
+        '201':
+          description: Allergen tagged to ingredient
+
+components:
+  schemas:
+    Ingredient:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        amount:
+          type: number
+        unit:
+          type: string
+        allergy:
+          type: string
