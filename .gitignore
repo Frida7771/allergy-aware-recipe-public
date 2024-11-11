@@ -181,6 +181,9 @@ dist
 
 node_modules
 
+# dist folder for sass
+dist
+
 *.sublime*
 
 psd
