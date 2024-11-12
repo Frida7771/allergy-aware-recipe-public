@@ -100,34 +100,34 @@ classDiagram
 
 The user stories for Flavor Lab have been assigned to team members to leverage each individual's skills and balance workload effectively. Below is the breakdown of the assignments:
 
+I've updated the assignment to strictly follow the screenshot you provided. Here’s the revised breakdown:
+
+## Team Roles and User Story Assignment
 **Bo Li**
    - Delete an account
-   - Create recipe
+   - View recipe for guest and user
    - Delete recipe
-   - Create comments
-   - Delete ingredient
+   - Delete comments
    - Create allergen
-   - Internationalization (shared with Hanyao Yu)
 
 **Ye Wang**
    - Update information of an account
+   - Create ingredient
    - Update recipe
-   - View recipe for guest and user
    - View comments based on recipe
    - Update ingredient
-   - PWA and Offline Mode (shared with Haodong Lyu)
 
 **Haodong Lyu**
    - Create an account
    - Authentication
-   - Search recipe
-   - Create ingredient
+   - Create recipe
+   - Delete ingredient
    - PWA and Offline Mode (shared with Ye Wang)
 
 **Hanyao Yu**
    - Manage account for administrators
-   - Create recipe
    - Create comments
+   - Search recipe
    - Tag an allergen to an ingredient
    - Internationalization (shared with Bo Li)
 
