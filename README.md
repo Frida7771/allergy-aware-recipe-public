@@ -96,6 +96,42 @@ classDiagram
 - **PWA Support**: As a user, I want to access the app offline as a Progressive Web App.
 - **Improved UX and Small UI Components**: As a user, I want a smooth, intuitive UI with quick navigation.
 
+## REST API Resources
+
+### User Resource (`/api/users`)
+- **GET** `/api/users/{userId}`: Retrieve user details by ID (for profile viewing).
+- **POST** `/api/users`: Register a new user (handles user signup).
+- **PUT** `/api/users/{userId}`: Update user information (for profile updates).
+- **DELETE** `/api/users/{userId}`: Delete user account (handles user account removal).
+
+### Authentication Resource (`/api/auth`)
+- **POST** `/api/auth/login`: Authenticate user and provide a token (for login).
+- **POST** `/api/auth/logout`: End the user session (for logout).
+- **POST** `/api/auth/reset-password`: Initiate password reset process (for forgotten password recovery).
+
+### Recipe Resource (`/api/recipes`)
+- **GET** `/api/recipes`: Retrieve a list of all recipes (for browsing).
+- **GET** `/api/recipes/{recipeId}`: Retrieve specific recipe details by ID (for viewing a recipe).
+- **POST** `/api/recipes`: Create a new recipe (for adding new recipes).
+- **PUT** `/api/recipes/{recipeId}`: Update an existing recipe (for editing recipes).
+- **DELETE** `/api/recipes/{recipeId}`: Delete a specific recipe (for removing recipes).
+
+### Comment Resource (`/api/comments`)
+- **GET** `/api/comments/{recipeId}`: Retrieve all comments associated with a specific recipe (for viewing comments).
+- **POST** `/api/comments/{recipeId}`: Add a new comment to a specific recipe.
+- **DELETE** `/api/comments/{commentId}`: Delete a specific comment.
+
+### Ingredient Resource (`/api/ingredients`)
+- **GET** `/api/ingredients`: Retrieve a list of all ingredients (for adding to recipes).
+- **POST** `/api/ingredients`: Add a new ingredient (for new ingredient management).
+- **PUT** `/api/ingredients/{ingredientId}`: Update ingredient details.
+- **DELETE** `/api/ingredients/{ingredientId}`: Delete an ingredient.
+
+### Allergy Resource (`/api/allergies`)
+- **GET** `/api/allergies`: Retrieve a list of common allergens (for user awareness).
+- **GET** `/api/ingredients/{ingredientId}/allergies`: Retrieve allergens for a specific ingredient (for tagging in recipes).
+- **POST** `/api/ingredients/{ingredientId}/allergies`: Tag an ingredient with an allergen.
+
 
 ## Required Installation:
 HTML, SASS, JavaScript, MongoDB
