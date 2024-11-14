@@ -2,7 +2,6 @@ const dotenv = require("dotenv");
 const express = require("express");
 const app = express();
 const bodyParser = require("body-parser");
-const cookieParser = require("cookie-parser");
 const path = require("path");
 const cors = require("cors");
 const corsOptions = {
@@ -14,7 +13,6 @@ const port = process.env.PORT;
 
 // Setup Config
 dotenv.config();
-app.use(cookieParser());
 app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true }));
 app.use(cors(corsOptions));
