@@ -1,20 +1,20 @@
 const User = require("../models/user-model.js");
 
-export const create = (userName, FName, LName, password, role, picture) =>{
+const create = (userName, FName, LName, password, role, picture) =>{
     const user = new User(userName, FName, LName, password, role, picture);
     user.save();
 }
 
-export const get = async(userId) =>{
+const get = async(userId) =>{
     const user = await User.findById(userId);
     return user;
 }
 
-export const deleteU = async(userId) =>{
+const deleteU = async(userId) =>{
     const user = await User.findByIdAndDelete(userId);
 }
 
-export const update = async(userId, userName, FName, LName, password, role, picture) =>{
+const update = async(userId, userName, FName, LName, password, role, picture) =>{
     const user = await User.findById(userId);
     if (user) {
         user.userName = userName;
@@ -33,3 +33,9 @@ export const update = async(userId, userName, FName, LName, password, role, pict
         await user.save();
       }
 }
+module.exports = {
+    create,
+    get,
+    deleteU,
+    update
+  };

@@ -18,4 +18,7 @@ const userSchema = new mongoose.Schema({
     picture: URL
 });
 const userModel = mongoose.model('user', userSchema);
-export default userModel;
+
+module.exports ={
+    userModel
+};

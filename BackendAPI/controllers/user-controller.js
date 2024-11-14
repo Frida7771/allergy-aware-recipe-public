@@ -1,6 +1,6 @@
-const userService = require("../services/student-service.js");
+const userService = require("./../service/user-service.js");
 
-export const createUser = (req, res)=>{
+const createUser = (req, res)=>{
     userService.create(
         req.body.userName,
         req.body.FName,
@@ -15,7 +15,7 @@ export const createUser = (req, res)=>{
     });
 }
 
-export const getUser = (req, res)=>{
+const getUser = (req, res)=>{
     userService.get(
         req.param.userId
     ).then((message) => {
@@ -25,7 +25,7 @@ export const getUser = (req, res)=>{
     });
 }
 
-export const deleteUser = (req, res)=>{
+const deleteUser = (req, res)=>{
     userService.deleteU(
         req.param.userId
     ).then((message) => {
@@ -35,7 +35,7 @@ export const deleteUser = (req, res)=>{
     });
 }
 
-export const updateUser = async(req, res)=>{
+const updateUser = async(req, res)=>{
     userService.update(
         req.param.userId,
         req.body.userName,
@@ -49,4 +49,10 @@ export const updateUser = async(req, res)=>{
     }).catch(err => {
         res.status(500).json({ "message": err });
     });
+}
+module.exports = {
+    createUser,
+    getUser,
+    deleteUser,
+    updateUser
 }

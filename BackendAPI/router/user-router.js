@@ -8,4 +8,6 @@ router.route('/users/:userId').get(userController.getUser);
 router.route('/users/:userId').put(userController.updateUser);
 router.route('/users/:userId').delete(userController.deleteUser);
 
-export default router;
+module.exports = {
+    router
+  };
