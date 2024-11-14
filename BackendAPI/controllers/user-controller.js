@@ -1,4 +1,4 @@
-const userService = require("./../services/student-service.js");
+const userService = require("../services/student-service.js");
 
 export const createUser = (req, res)=>{
     userService.create(
