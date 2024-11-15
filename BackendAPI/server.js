@@ -18,7 +18,7 @@ const userRouter = require("./router/user-router.js");
 app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true }));
 app.use(cors(corsOptions));
-// mongoose.connect(process.env.MONGO_CONNECTION);
+mongoose.connect(process.env.MONGO_CONNECTION);
 
 // User 
 app.use("/users", userRouter);
