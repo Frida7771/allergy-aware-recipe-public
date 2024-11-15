@@ -1,21 +1,28 @@
-const User = require("../models/user-model.js");
+const userModel = require("../models/user-model.js");
 
 const create = (userName, FName, LName, password, role, picture) =>{
-    const user = new User(userName, FName, LName, password, role, picture);
+    const user = new userModel({
+        userName: userName,
+        firstName:FName,
+        lastName:LName,
+        password:password,
+        role: role,
+        picture: picture
+    });
     user.save();
 }
 
 const get = async(userId) =>{
-    const user = await User.findById(userId);
+    const user = await userModel.findById(userId);
     return user;
 }
 
 const deleteU = async(userId) =>{
-    const user = await User.findByIdAndDelete(userId);
+    const user = await userModel.findByIdAndDelete(userId);
 }
 
 const update = async(userId, userName, FName, LName, password, role, picture) =>{
-    const user = await User.findById(userId);
+    const user = await userModel.findById(userId);
     if (user) {
         user.userName = userName;
         if(FName != null){

@@ -1,9 +1,10 @@
-const dotenv = require("dotenv");
+const dotenv = require("dotenv").config();
 const express = require("express");
 const app = express();
 const bodyParser = require("body-parser");
 const path = require("path");
 const cors = require("cors");
+const mongoose =require("mongoose");
 const corsOptions = {
     origin: '*',
     credentials: true,
@@ -11,19 +12,16 @@ const corsOptions = {
 }
 const port = process.env.PORT;
 
+const userRouter = require("./router/user-router.js");
+
 // Setup Config
-dotenv.config();
 app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true }));
 app.use(cors(corsOptions));
 // mongoose.connect(process.env.MONGO_CONNECTION);
 
-// Static
-app.use("/static",
-    express.static(path.join(__dirname, "../View/public/"))
-);
 // User 
-app.use("/users", (new require("./router/user-router.js")));
+app.use("/users", userRouter);
 
 app.listen(process.env.PORT, ()=>{
     console.log(`Listening to port ${port}`);

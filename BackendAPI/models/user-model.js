@@ -1,12 +1,12 @@
-const mongoose =("mongoose");
+const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
     userName: {
         require: true,
         type: String
     },
-    firstName:String,
-    lastName:String,
+    firstName:{type: String},
+    lastName:{type: String},
     password:{
         require: true,
         type: String
@@ -15,10 +15,7 @@ const userSchema = new mongoose.Schema({
         require: true,
         type: String
     },
-    picture: URL
+    picture: {type: String}
 });
 const userModel = mongoose.model('user', userSchema);
-
-module.exports ={
-    userModel
-};
+module.exports = userModel;
