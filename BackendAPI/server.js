@@ -12,8 +12,6 @@ const corsOptions = {
 }
 const port = process.env.PORT;
 
-const userRouter = require("./router/user-router.js");
-
 // Setup Config
 app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true }));
@@ -21,7 +19,12 @@ app.use(cors(corsOptions));
 mongoose.connect(process.env.MONGO_CONNECTION);
 
 // User 
+const userRouter = require("./router/user-router.js");
 app.use("/users", userRouter);
+
+// Auth
+const authRouter = require("./router/auth-router.js");
+app.use("/auth", authRouter)
 
 app.listen(process.env.PORT, ()=>{
     console.log(`Listening to port ${port}`);
