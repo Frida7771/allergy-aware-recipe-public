@@ -175,3 +175,20 @@ HTML, SASS, JavaScript, MongoDB
 
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/DIHvCS29)
 
+## Assignment 9 
+### Overview
+This assignment focuses on building REST APIs for the Recipe Sharing Platform, which is part of our final project. The primary goal is to enhance our understanding of Node.js and REST API development. Each team member is responsible for implementing at least one REST API, ensuring a modular structure with proper documentation and adherence to best practices.
+
+The APIs are developed using the Express.js framework, and MongoDB Atlas is used as the persistence layer. The project repository is maintained in GitHub with appropriate version control practices.
+
+### API Implementations
+#### Recipe
+Recipe API allows users to manage recipes in the platform. This includes creating, reading, updating, and deleting recipes. 
+
+Implementing the Recipe APIs was a valuable learning experience in creating reliable and well-structured RESTful services. One important part of the process was managing immutable fields like id, creator, and creationTime, which cannot be changed after they are set. This ensures that important data stays accurate and consistent. The choice to use MongoDB's _id field as the recipe ID made it easy to work with the database while converting it to a simple id in responses for better clarity. 
+## Run instructions
+1. **Setup .env** add .env file to BackendAPI folder, .env should contain application port and MongoDB connection string
+   
+2.  **Run project** `cd` to BackendAPI folder and run  `node server.js`
+   
+3. **Test** Using postman collection in `docs/postman`
