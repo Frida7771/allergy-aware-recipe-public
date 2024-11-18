@@ -43,7 +43,10 @@ export const createRecipe = async (recipeData) => {
  */
 export const updateRecipe = async (recipeId, updateData) => {
     try {
-        const updatedRecipe = await Recipe.findByIdAndUpdate(recipeId, updateData, { new: true });
+        // Remove immutable fields from the updateData
+        const {id, creator, creationTime, lastModifiedTime, ...allowedUpdates } = updateData;
+        const updatedRecipe = await Recipe.findByIdAndUpdate(recipeId, allowedUpdates, { new: true });
+        // const updatedRecipe = await Recipe.findByIdAndUpdate(recipeId, updateData, { new: true });
         if (!updatedRecipe) {
             throw new Error("Recipe not found");
         }

@@ -28,7 +28,8 @@ const ingredientSchema = new mongoose.Schema({
 const recipeSchema = new mongoose.Schema({
     id:{
         required:true,
-        type: String // uuid()
+        type: String, // uuid()
+        immutable: true
     }, 
     name:{
         required:true,
@@ -43,7 +44,8 @@ const recipeSchema = new mongoose.Schema({
     },
     creationTime: {
         type: Date,
-        default: Date.now // Auto-generate creation time
+        default: Date.now, // Auto-generate creation time
+        immutable: true
     },
     lastModifiedTime: {
         type: Date,
@@ -55,7 +57,8 @@ const recipeSchema = new mongoose.Schema({
     },
     creator: {
         type: String, // User ID of the recipe creator
-        required: true
+        required: true,
+        immutable: true
     }
 });
 
