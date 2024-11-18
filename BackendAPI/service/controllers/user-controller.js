@@ -1,7 +1,7 @@
 import * as userService from "../services/user-service.js";
 
 export const createUser = async(req, res)=>{
-    const user = await userService.create(
+    await userService.create(
         req.body.userName,
         req.body.FName,
         req.body.LName,
@@ -36,7 +36,7 @@ export const deleteUser = async(req, res)=>{
 }
 
 export const updateUser = async(req, res)=>{
-    const user = await userService.update(
+    await userService.update(
         req.params,
         req.body.userName,
         req.body.FName,
