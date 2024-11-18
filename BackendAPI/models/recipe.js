@@ -63,9 +63,13 @@ const recipeSchema = new mongoose.Schema({
     }
 });
 
-// Pre-save hook to update lastModifiedTime
+// Pre hook to update lastModifiedTime
 recipeSchema.pre('save', function(next){
     this.lastModifiedTime = Date.now();
+    next();
+});
+recipeSchema.pre('findOneAndUpdate', function(next) {
+    this.set({ lastModifiedTime: Date.now() }); // Set lastModifiedTime manually
     next();
 });
 

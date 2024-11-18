@@ -1,5 +1,5 @@
 import * as recipeService from './../service/recipe-service.js';
-import { successResponse, errorResponse } from './../utils/response-handler.js';
+import { successResponse, errorResponse } from './response-handler.js';
 
 /**
  * Retrieve all recipes
@@ -7,7 +7,13 @@ import { successResponse, errorResponse } from './../utils/response-handler.js';
 export const getAllRecipes = async (req, res) => {
     try {
         const recipes = await recipeService.getAllRecipes();
-        successResponse(res, 200, recipes);
+        // Transform '_id' to 'id' for each recipe
+        const response = recipes.map(recipe => ({
+            ...recipe._doc, // Spread all fields from the recipe document
+            id: recipe._id, // Add 'id' field
+            _id: undefined  // Remove '_id' field if not needed
+        }));
+        successResponse(res, 200, response);
     } catch (error) {
         errorResponse(res, 500, error.message);
     }
@@ -20,7 +26,13 @@ export const getRecipeById = async (req, res) => {
     const { recipeId } = req.params;
     try {
         const recipe = await recipeService.getRecipeById(recipeId);
-        successResponse(res, 200, recipe);
+        // Transform '_id' to 'id'
+        const response = {
+            ...recipe._doc,
+            id: recipe._id,
+            _id: undefined
+        };
+        successResponse(res, 200, response);
     } catch (error) {
         errorResponse(res, error.message.includes('not found') ? 404 : 500, error.message);
     }
@@ -32,7 +44,13 @@ export const getRecipeById = async (req, res) => {
 export const createRecipe = async (req, res) => {
     try {
         const recipe = await recipeService.createRecipe(req.body);
-        successResponse(res, 201, recipe);
+        // Transform '_id' to 'id'
+        const response = {
+            ...recipe._doc,
+            id: recipe._id,
+            _id: undefined
+        };
+        successResponse(res, 201, response);
     } catch (error) {
         errorResponse(res, 400, error.message);
     }
@@ -45,7 +63,13 @@ export const updateRecipe = async (req, res) => {
     const { recipeId } = req.params;
     try {
         const recipe = await recipeService.updateRecipe(recipeId, req.body);
-        successResponse(res, 200, recipe);
+        // Transform '_id' to 'id'
+        const response = {
+            ...recipe._doc,
+            id: recipe._id,
+            _id: undefined
+        };
+        successResponse(res, 200, response);
     } catch (error) {
         errorResponse(res, error.message.includes('not found') ? 404 : 500, error.message);
     }
