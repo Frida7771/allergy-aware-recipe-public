@@ -1,4 +1,4 @@
-import * as recipeService from './../service/recipe-service.js';
+import * as recipeService from '../services/recipe-service.js';
 import { successResponse, errorResponse } from './response-handler.js';
 
 /**

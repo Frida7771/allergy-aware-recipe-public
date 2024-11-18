@@ -1,4 +1,4 @@
-import Recipe from "./../models/recipe.js";
+import Recipe from "../models/recipe.js";
 
 /**
  * Get all recipes from the database

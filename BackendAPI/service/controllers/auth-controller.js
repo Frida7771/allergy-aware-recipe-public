@@ -1,4 +1,4 @@
-import * as authService from "./../service/auth-service.js";
+import * as authService from "../services/auth-service.js";
 
 export const login = (req, res)=>{
     authService.login(
