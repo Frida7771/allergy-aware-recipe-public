@@ -1,6 +1,6 @@
 import * as authService from "./../service/auth-service.js";
 
-const login = (req, res)=>{
+export const login = (req, res)=>{
     authService.login(
         req.body.userName,
         req.body.password,
@@ -10,4 +10,3 @@ const login = (req, res)=>{
         res.status(500).json({ "message": err });
     });
 }
-export default login;
