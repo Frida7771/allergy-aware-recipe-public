@@ -13,6 +13,7 @@
     "type": "module",
     "url": "git+https://github.com/info-6150-fall-2024/final-project-arknights.git"
   },
+  "type": "module",
   "author": "Haodong Lyu, Bo Li, Ye Wang, Hanyao Yu",
   "license": "ISC",
   "bugs": {

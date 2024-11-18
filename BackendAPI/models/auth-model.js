@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const authSchema = new mongoose.Schema({
     userName: {
@@ -11,4 +11,4 @@ const authSchema = new mongoose.Schema({
     }
 });
 const authModel = mongoose.model('auth', authSchema);
-module.exports = authModel;
+export default authModel;

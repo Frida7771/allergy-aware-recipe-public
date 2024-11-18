@@ -1,4 +1,4 @@
-const authService = require("./../service/auth-service.js");
+import * as authService from "./../service/auth-service.js";
 
 const login = (req, res)=>{
     authService.login(
@@ -10,6 +10,4 @@ const login = (req, res)=>{
         res.status(500).json({ "message": err });
     });
 }
-module.exports = {
-   login
-}
+export default login;

@@ -1,6 +1,6 @@
-const userModel = require("../models/user-model.js");
+import userModel from "../models/user-model.js";
 
-const create = (userName, FName, LName, password, role, picture) =>{
+export const create = (userName, FName, LName, password, role, picture) =>{
     const user = new userModel({
         userName: userName,
         firstName:FName,
@@ -12,16 +12,16 @@ const create = (userName, FName, LName, password, role, picture) =>{
     user.save();
 }
 
-const get = async(userId) =>{
+export const get = async(userId) =>{
     const user = await userModel.findById(userId);
     return user;
 }
 
-const deleteU = async(userId) =>{
+export const deleteU = async(userId) =>{
     const user = await userModel.findByIdAndDelete(userId);
 }
 
-const update = async(userId, userName, FName, LName, password, role, picture) =>{
+export const update = async(userId, userName, FName, LName, password, role, picture) =>{
     const user = await userModel.findById(userId);
     if (user) {
         user.userName = userName;
@@ -40,9 +40,3 @@ const update = async(userId, userName, FName, LName, password, role, picture) =>
         await user.save();
       }
 }
-module.exports = {
-    create,
-    get,
-    deleteU,
-    update
-  };
