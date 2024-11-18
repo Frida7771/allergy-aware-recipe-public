@@ -34,10 +34,6 @@ const recipeSchema = new mongoose.Schema({
         required:true,
         type: String
     },
-    steps:{
-        required:true,
-        type: String
-    },
     steps: {
         type: [String], // Detailed cooking steps
         required: true
