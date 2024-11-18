@@ -1,7 +1,7 @@
 import * as userService from "../services/user-service.js";
 
-export const createUser = (req, res)=>{
-    userService.create(
+export const createUser = async(req, res)=>{
+    const user = await userService.create(
         req.body.userName,
         req.body.FName,
         req.body.LName,
@@ -15,19 +15,19 @@ export const createUser = (req, res)=>{
     });
 }
 
-export const getUser = (req, res)=>{
-    userService.get(
-        req.param.userId
+export const getUser = async(req, res)=>{
+    await userService.get(
+        req.params
     ).then((message) => {
         res.status(200).json({ "message": message });
     }).catch(err => {
-        res.status(500).json({ "message": err });
+        res.status(404).json({ "message": err });
     });
 }
 
-export const deleteUser = (req, res)=>{
-    userService.deleteU(
-        req.param.userId
+export const deleteUser = async(req, res)=>{
+    await userService.deleteU(
+        req.params
     ).then((message) => {
         res.status(200).json({ "message": message });
     }).catch(err => {
@@ -36,8 +36,8 @@ export const deleteUser = (req, res)=>{
 }
 
 export const updateUser = async(req, res)=>{
-    userService.update(
-        req.param.userId,
+    const user = await userService.update(
+        req.params,
         req.body.userName,
         req.body.FName,
         req.body.LName,
