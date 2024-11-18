@@ -1,0 +1,175 @@
+{
+	"info": {
+		"_postman_id": "7bf631d8-1ed1-4176-b67a-e4d6351b83b1",
+		"name": "Flavor Lab Recipe API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38571069",
+		"_collection_link": "https://flavorlab-7217.postman.co/workspace/0b178c3e-4383-420f-8b85-07217cf22679/collection/38571069-7bf631d8-1ed1-4176-b67a-e4d6351b83b1?action=share&source=collection_link&creator=38571069"
+	},
+	"item": [
+		{
+			"name": "Get All Recipes",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:{{port}}/recipes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{port}}",
+					"path": [
+						"recipes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Recipe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Parse the JSON response",
+							"const responseData = pm.response.json();",
+							"",
+							"// Set the 'id' value from the response as an environment variable",
+							"pm.environment.set(\"recipeId\", responseData.id);",
+							"",
+							"// Optional: Log the id to the Postman console for debugging",
+							"console.log(\"Recipe ID saved:\", responseData.id);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"id\": \"recipe123\",\n  \"name\": \"Spaghetti Bolognese\",\n  \"creator\": \"user123\",\n  \"steps\": [\n    \"Boil pasta\",\n    \"Cook sauce\",\n    \"Mix and serve\"\n  ],\n  \"picture\": \"http://example.com/spaghetti.jpg\",\n  \"ingredients\": [\n    {\n      \"id\": \"1\",\n      \"name\": \"Pasta\",\n      \"amount\": 500,\n      \"unit\": \"g\",\n      \"creator\": \"user123\",\n      \"allergy\": \"None\"\n    },\n    {\n      \"id\": \"2\",\n      \"name\": \"Tomato Sauce\",\n      \"amount\": 300,\n      \"unit\": \"ml\",\n      \"creator\": \"user123\",\n      \"allergy\": \"None\"\n    }\n  ]\n}\n"
+				},
+				"url": {
+					"raw": "http://localhost:{{port}}/recipes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{port}}",
+					"path": [
+						"recipes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Recipe by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:{{port}}/recipes/recipe123",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{port}}",
+					"path": [
+						"recipes",
+						"recipe123"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Recipe",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"id\": \"recipe123\",\n  \"name\": \"Spaghetti Bolognese\",\n  \"creator\": \"user123\",\n  \"steps\": [\n    \"Boil pasta\",\n    \"Cook sauce\",\n    \"Mix and serve\",\n    \"Clean the Plates\"\n  ],\n  \"picture\": \"http://example.com/spaghetti.jpg\",\n  \"ingredients\": [\n    {\n      \"id\": \"1\",\n      \"name\": \"Pasta\",\n      \"amount\": 500,\n      \"unit\": \"g\",\n      \"creator\": \"user123\",\n      \"allergy\": \"None\"\n    },\n    {\n      \"id\": \"2\",\n      \"name\": \"Tomato Sauce\",\n      \"amount\": 300,\n      \"unit\": \"ml\",\n      \"creator\": \"user123\",\n      \"allergy\": \"None\"\n    }\n  ]\n}\n"
+				},
+				"url": {
+					"raw": "http://localhost:{{port}}/recipes/{{recipeId}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{port}}",
+					"path": [
+						"recipes",
+						"{{recipeId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Recipe",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:{{port}}/recipes/{{recipeId}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{port}}",
+					"path": [
+						"recipes",
+						"{{recipeId}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "port",
+			"value": "3002",
+			"type": "string"
+		}
+	]
+}
