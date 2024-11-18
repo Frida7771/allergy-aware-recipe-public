@@ -9,9 +9,9 @@ export const getAllRecipes = async (req, res) => {
         const recipes = await recipeService.getAllRecipes();
         // Transform '_id' to 'id' for each recipe
         const response = recipes.map(recipe => ({
-            ...recipe._doc, // Spread all fields from the recipe document
-            id: recipe._id, // Add 'id' field
-            _id: undefined  // Remove '_id' field if not needed
+            ...recipe._doc, 
+            id: recipe._id, 
+            _id: undefined 
         }));
         successResponse(res, 200, response);
     } catch (error) {
