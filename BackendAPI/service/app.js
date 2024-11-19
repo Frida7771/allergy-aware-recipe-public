@@ -8,6 +8,8 @@ const initialize = (app) => {
     app.use(cors());
     app.use(express.json());
     app.use(express.urlencoded({ extended: true }));
+    app.use(passport.initialize());
+    app.use(passport.session());
     mongoose.connect(process.env.MONGO_CONNECTION, {
         useNewUrlParser: true,
         useUnifiedTopology: true,

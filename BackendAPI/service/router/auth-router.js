@@ -3,6 +3,13 @@ import * as authController from "../controllers/auth-controller.js";
 
 const router = express.Router();
 
-router.route('/auth/login').post(authController.login);
+router.post('/auth/login', authController.login);
+
+router.get('/auth/logout', authController.loginRequired, (req, res, next) => {
+  req.logout();
+});
+router.put('/auth/reset-password', authController.loginRequired, (req, res, next) => {
+    
+});
 
 export default router;

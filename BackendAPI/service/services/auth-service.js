@@ -1,8 +1,13 @@
 import userModel from "../models/user-model.js";
+import passport from "passport";
 
-const login = async(userN, passw) =>{
-    // find all documents named john and at least 18
-    const user = await userModel.find({ userName: userN, password: passw }).exec();
-    return user;
-}
-export default login;
+passport.serializeUser(function(user, done) {
+    done(null, user.id);
+  });
+  
+passport.deserializeUser(function(id, done) {
+    userModel.findById(id, function (err, user) {
+        done(err, user);
+    });
+});
+export default passport;
