@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import cors from "cors";
 import express from "express";
-import passport from "passport";
+import passport  from "passport";
 
 import initializeRoutes from "./router/index.js";
 
@@ -9,8 +9,8 @@ const initialize = (app) => {
     app.use(cors());
     app.use(express.json());
     app.use(express.urlencoded({ extended: true }));
-    app.use(passport.initialize());
-app.use(passport.session());
+    // app.use(passport.initialize());
+    // app.use(passport.session());
     mongoose.connect(process.env.MONGO_CONNECTION, {
         useNewUrlParser: true,
         useUnifiedTopology: true,
