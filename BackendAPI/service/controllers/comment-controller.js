@@ -1,0 +1,53 @@
+import * as commentService from '../services/comment-service.js';
+import { successResponse, errorResponse } from './response-handler.js';
+
+/**
+ * Retrieve all comments for a specific recipe
+ */
+export const getCommentsByRecipeId = async (req, res) => {
+    const { recipeId } = req.params;
+    try {
+        const comments = await commentService.getCommentsByRecipeId(recipeId);
+        // Transform '_id' to 'id' for each comment
+        const response = comments.map(comment => ({
+            ...comment._doc,
+            id: comment._id,
+            _id: undefined,
+        }));
+        successResponse(res, 200, response);
+    } catch (error) {
+        errorResponse(res, 500, error.message);
+    }
+};
+
+/**
+ * Add a comment to a specific recipe
+ */
+export const addCommentToRecipe = async (req, res) => {
+    const { recipeId } = req.params;
+    try {
+        const comment = await commentService.addCommentToRecipe(recipeId, req.body);
+        // Transform '_id' to 'id'
+        const response = {
+            ...comment._doc,
+            id: comment._id,
+            _id: undefined,
+        };
+        successResponse(res, 201, response);
+    } catch (error) {
+        errorResponse(res, 400, error.message);
+    }
+};
+
+/**
+ * Delete all comments for a specific recipe
+ */
+export const deleteCommentsByRecipeId = async (req, res) => {
+    const { recipeId } = req.params;
+    try {
+        await commentService.deleteCommentsByRecipeId(recipeId);
+        successResponse(res, 204, null);
+    } catch (error) {
+        errorResponse(res, error.message.includes('not found') ? 404 : 500, error.message);
+    }
+};
