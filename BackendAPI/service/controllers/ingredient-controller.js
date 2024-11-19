@@ -1,6 +1,6 @@
 import IngredientModel from '../models/Ingredient.js';
 
-// 获取所有食材
+// get all ingredients
 export const getAllIngredients = async (req, res) => {
     try {
         const ingredients = await IngredientModel.find();
@@ -10,7 +10,7 @@ export const getAllIngredients = async (req, res) => {
     }
 };
 
-// 添加新食材
+// create ingredients
 export const createIngredient = async (req, res) => {
     try {
         const newIngredient = new IngredientModel(req.body);
@@ -21,7 +21,7 @@ export const createIngredient = async (req, res) => {
     }
 };
 
-// 更新食材信息
+// update ingredients
 export const updateIngredient = async (req, res) => {
     try {
         const updatedIngredient = await IngredientModel.findByIdAndUpdate(req.params.ingredientId, req.body, { new: true });
@@ -34,7 +34,7 @@ export const updateIngredient = async (req, res) => {
     }
 };
 
-// 删除食材
+// delete ingredients
 export const deleteIngredient = async (req, res) => {
     try {
         const deletedIngredient = await IngredientModel.findByIdAndDelete(req.params.ingredientId);

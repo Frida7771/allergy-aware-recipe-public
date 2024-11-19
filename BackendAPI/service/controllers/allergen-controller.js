@@ -1,6 +1,6 @@
 import AllergenModel from '../models/Allergen.js';
 
-// 获取所有过敏原
+// Get all allergens
 export const getAllAllergens = async (req, res) => {
     try {
         const allergens = await AllergenModel.find();
@@ -10,7 +10,7 @@ export const getAllAllergens = async (req, res) => {
     }
 };
 
-// 添加新过敏原
+// create new allergen
 export const createAllergen = async (req, res) => {
     try {
         const newAllergen = new AllergenModel(req.body);
