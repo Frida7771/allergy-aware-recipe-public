@@ -23,6 +23,8 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Ingredient'
+        '500':
+          description: Internal server error
     post:
       summary: Add a new ingredient
       requestBody:
@@ -34,6 +36,10 @@ paths:
       responses:
         '201':
           description: Ingredient added
+        '400':
+          description: Bad request - Invalid input
+        '500':
+          description: Internal server error
 
   /ingredients/{ingredientId}:
     put:
@@ -53,6 +59,12 @@ paths:
       responses:
         '200':
           description: Ingredient updated
+        '400':
+          description: Bad request - Invalid input
+        '404':
+          description: Ingredient not found
+        '500':
+          description: Internal server error
     delete:
       summary: Delete an ingredient
       parameters:
@@ -64,6 +76,11 @@ paths:
       responses:
         '204':
           description: Ingredient deleted
+        '404':
+          description: Ingredient not found
+        '500':
+          description: Internal server error
+
 
   /allergies:
     get:
@@ -77,6 +94,8 @@ paths:
                 type: array
                 items:
                   type: string
+        '500':
+          description: Internal server error
 
   /ingredients/{ingredientId}/allergies:
     get:
@@ -96,6 +115,10 @@ paths:
                 type: array
                 items:
                   type: string
+        '404':
+          description: Ingredient not found
+        '500':
+          description: Internal server error
     post:
       summary: Tag an ingredient with an allergen
       parameters:
@@ -116,6 +139,12 @@ paths:
       responses:
         '201':
           description: Allergen tagged to ingredient
+        '400':
+          description: Bad request - Invalid input
+        '404':
+          description: Ingredient or allergen not found
+        '500':
+          description: Internal server error
 
 components:
   schemas:
@@ -132,3 +161,12 @@ components:
           type: string
         allergy:
           type: string
+    Allergen:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier, auto-generated
+        name:
+          type: string
+          description: Name of allergen
