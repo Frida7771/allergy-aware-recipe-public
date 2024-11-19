@@ -1,5 +1,5 @@
 import express from 'express';
-import { getAllAllergens } from '../controllers/allergenController.js';
+import { getAllAllergens } from '../controllers/allergen-controller.js';
 
 const router = express.Router();
 

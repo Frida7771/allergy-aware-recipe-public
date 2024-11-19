@@ -1,5 +1,5 @@
 import express from 'express';
-import { getAllIngredients, createIngredient, updateIngredient, deleteIngredient } from '../controllers/ingredientController.js';
+import { getAllIngredients, createIngredient, updateIngredient, deleteIngredient } from '../controllers/ingredient-controller.js';
 
 const router = express.Router();
 
