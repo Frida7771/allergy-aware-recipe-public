@@ -1,11 +1,12 @@
 import express from 'express';
-import { getAllIngredients, createIngredient, updateIngredient, deleteIngredient } from '../controllers/ingredient-controller.js';
+import * as ingredientController from '../controllers/ingredient-controller.js';
 
 const router = express.Router();
 
-router.get('/', getAllIngredients);
-router.post('/', createIngredient);
-router.put('/:ingredientId', updateIngredient);
-router.delete('/:ingredientId', deleteIngredient);
+router.get('/', ingredientController.getAllIngredients);
+router.post('/', ingredientController.createIngredient);
+router.get('/:id', ingredientController.getIngredientById);
+router.put('/:id', ingredientController.updateIngredient);
+router.delete('/:id', ingredientController.deleteIngredient);
 
 export default router;

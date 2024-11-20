@@ -1,48 +1,50 @@
-import IngredientModel from '../models/Ingredient.js';
+import * as ingredientService from '../services/ingredient-service.js';
 
-// get all ingredients
+
 export const getAllIngredients = async (req, res) => {
     try {
-        const ingredients = await IngredientModel.find();
+        const ingredients = await ingredientService.getAllIngredients();
         res.status(200).json(ingredients);
     } catch (error) {
-        res.status(500).json({ error: 'Internal server error' });
+        res.status(500).json({ error: error.message });
     }
 };
 
-// create ingredients
+
 export const createIngredient = async (req, res) => {
     try {
-        const newIngredient = new IngredientModel(req.body);
-        await newIngredient.save();
-        res.status(201).json(newIngredient);
+        const ingredient = await ingredientService.createIngredient(req.body);
+        res.status(201).json(ingredient);
     } catch (error) {
-        res.status(400).json({ error: 'Bad request - Invalid input' });
+        res.status(400).json({ error: error.message });
     }
 };
 
-// update ingredients
+export const getIngredientById = async (req, res) => {
+    try {
+        const ingredient = await ingredientService.getIngredientById(req.params.id);
+        if (!ingredient) return res.status(404).json({ error: 'Ingredient not found' });
+        res.status(200).json(ingredient);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
 export const updateIngredient = async (req, res) => {
     try {
-        const updatedIngredient = await IngredientModel.findByIdAndUpdate(req.params.ingredientId, req.body, { new: true });
-        if (!updatedIngredient) {
-            return res.status(404).json({ error: 'Ingredient not found' });
-        }
+        const updatedIngredient = await ingredientService.updateIngredient(req.params.id, req.body);
         res.status(200).json(updatedIngredient);
     } catch (error) {
-        res.status(400).json({ error: 'Bad request - Invalid input' });
+        res.status(400).json({ error: error.message });
     }
 };
 
-// delete ingredients
+
 export const deleteIngredient = async (req, res) => {
     try {
-        const deletedIngredient = await IngredientModel.findByIdAndDelete(req.params.ingredientId);
-        if (!deletedIngredient) {
-            return res.status(404).json({ error: 'Ingredient not found' });
-        }
+        await ingredientService.deleteIngredient(req.params.id);
         res.status(204).send();
     } catch (error) {
-        res.status(500).json({ error: 'Internal server error' });
+        res.status(500).json({ error: error.message });
     }
 };

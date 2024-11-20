@@ -1,8 +1,9 @@
 import express from 'express';
-import { getAllAllergens } from '../controllers/allergen-controller.js';
+import * as allergenController from '../controllers/allergen-controller.js';
 
 const router = express.Router();
 
-router.get('/', getAllAllergens);
+router.get('/', allergenController.getAllAllergens);
+router.post('/', allergenController.createAllergen);
 
 export default router;

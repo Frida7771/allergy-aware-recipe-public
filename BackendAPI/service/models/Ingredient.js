@@ -1,31 +1,23 @@
 import mongoose from 'mongoose';
 
 const ingredientSchema = new mongoose.Schema({
-    id: {
-        type: String,
-        required: true,
-        immutable: true
-    },
-    name: {
-        type: String,
+    name: { 
+        type: String, 
         required: true
+     },
+    amount: { 
+        type: Number, 
+        required: true 
     },
-    amount: {
-        type: Number
+    unit: { 
+        type: String, 
+        required: true 
     },
-    unit: {
-        type: String
-    },
-    creator: {
-        type: String,
-        required: true,
-        immutable: true
-    },
-    allergens: {
-        type: [String],
-        default: []
-    }
+    allergens: [{ 
+        type: mongoose.Schema.Types.ObjectId, 
+        ref: 'Allergen' 
+    }]
 });
 
-const IngredientModel = mongoose.model('Ingredient', ingredientSchema);
-export default IngredientModel;
+const Ingredient = mongoose.model('Ingredient', ingredientSchema);
+export default Ingredient;

@@ -1,22 +1,21 @@
-import AllergenModel from '../models/Allergen.js';
+import * as allergenService from '../services/allergen-service.js';
 
-// Get all allergens
+
 export const getAllAllergens = async (req, res) => {
     try {
-        const allergens = await AllergenModel.find();
+        const allergens = await allergenService.getAllAllergens();
         res.status(200).json(allergens);
     } catch (error) {
-        res.status(500).json({ error: 'Internal server error' });
+        res.status(500).json({ error: error.message });
     }
 };
 
-// create new allergen
+
 export const createAllergen = async (req, res) => {
     try {
-        const newAllergen = new AllergenModel(req.body);
-        await newAllergen.save();
-        res.status(201).json(newAllergen);
+        const allergen = await allergenService.createAllergen(req.body);
+        res.status(201).json(allergen);
     } catch (error) {
-        res.status(400).json({ error: 'Bad request - Invalid input' });
+        res.status(400).json({ error: error.message });
     }
 };

@@ -5,6 +5,7 @@ import ingredientRoutes from './ingredient-router.js';
 import allergenRoutes from './allergen-router.js';
 import commentRoutes from './comment-router.js';
 
+
 const initializeRoutes = (app) => {
     app.use('/recipes', recipeRouter);
     // User 
