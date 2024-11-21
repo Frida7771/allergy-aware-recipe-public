@@ -11,10 +11,7 @@ const initialize = (app) => {
     app.use(express.urlencoded({ extended: true }));
     // app.use(passport.initialize());
     // app.use(passport.session());
-    mongoose.connect(process.env.MONGO_CONNECTION, {
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
-    })
+    mongoose.connect(process.env.MONGO_CONNECTION)
     .then(() => console.log("Connected to MongoDB"))
     .catch((err) => {
         console.error("Failed to connect to MongoDB:", err.message);
