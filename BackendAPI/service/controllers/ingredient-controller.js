@@ -1,6 +1,7 @@
 import * as ingredientService from '../services/ingredient-service.js';
 
 
+
 export const getAllIngredients = async (req, res) => {
     try {
         const ingredients = await ingredientService.getAllIngredients();
@@ -46,5 +47,39 @@ export const deleteIngredient = async (req, res) => {
         res.status(204).send();
     } catch (error) {
         res.status(500).json({ error: error.message });
+    }
+};
+
+
+
+export const getAllergensForIngredient = async (req, res) => {
+    try {
+        const allergens = await ingredientService.getAllergensForIngredient(req.params.ingredientId);
+        res.status(200).json(allergens);
+    } catch (error) {
+        if (error.message === 'Ingredient not found') {
+            res.status(404).json({ error: error.message });
+        } else {
+            res.status(500).json({ error: error.message });
+        }
+    }
+};
+
+
+export const tagAllergenToIngredient = async (req, res) => {
+    const { allergen } = req.body;
+    if (!allergen) {
+        return res.status(400).json({ error: 'Invalid input: allergen is required' });
+    }
+
+    try {
+        const taggedAllergen = await ingredientService.tagAllergenToIngredient(req.params.ingredientId, allergen);
+        res.status(201).json(taggedAllergen);
+    } catch (error) {
+        if (error.message === 'Ingredient not found') {
+            res.status(404).json({ error: error.message });
+        } else {
+            res.status(500).json({ error: error.message });
+        }
     }
 };
