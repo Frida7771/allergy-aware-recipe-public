@@ -42,10 +42,10 @@ export const addCommentToRecipe = async (req, res) => {
 /**
  * Delete all comments for a specific recipe
  */
-export const deleteCommentsByRecipeId = async (req, res) => {
-    const { recipeId } = req.params;
+export const deleteComment = async (req, res) => {
+    const { commentId } = req.params;
     try {
-        await commentService.deleteCommentsByRecipeId(recipeId);
+        await commentService.deleteComment(commentId);
         successResponse(res, 204, null);
     } catch (error) {
         errorResponse(res, error.message.includes('not found') ? 404 : 500, error.message);

@@ -14,9 +14,13 @@ const commentSchema = new mongoose.Schema({
         required: true 
     },
     createdTime: { 
-        type: Date, 
+        type: String, 
         required: true 
     },
+    content: {
+        type: String,
+        required: true
+    }
 });
 
 const CommentModel = mongoose.model('Comment', commentSchema);

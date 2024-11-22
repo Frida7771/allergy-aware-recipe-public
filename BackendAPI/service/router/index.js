@@ -21,7 +21,7 @@ const initializeRoutes = (app) => {
     app.use('/api/allergens', allergenRoutes);
 
     // Comments
-    app.use('/api/comment', commentRoutes);
+    app.use('/comment', commentRoutes);
 };
 
 export default initializeRoutes;
