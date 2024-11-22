@@ -13,9 +13,10 @@ const commentSchema = new mongoose.Schema({
         type: String, 
         required: true 
     },
-    createdTime: { 
-        type: String, 
-        required: true 
+    creationTime: {
+        type: Date,
+        default: Date.now, // Auto-generate creation time
+        immutable: true
     },
     content: {
         type: String,
