@@ -8,5 +8,8 @@ router.post('/', ingredientController.createIngredient);
 router.get('/:id', ingredientController.getIngredientById);
 router.put('/:id', ingredientController.updateIngredient);
 router.delete('/:id', ingredientController.deleteIngredient);
+router.get('/:ingredientId/allergies', ingredientController.getAllergensForIngredient);
+router.post('/:ingredientId/allergies', ingredientController.tagAllergenToIngredient);
+
 
 export default router;
