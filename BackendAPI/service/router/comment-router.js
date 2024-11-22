@@ -10,6 +10,6 @@ router.get("/:recipeId", commentController.getCommentsByRecipeId);
 router.post("/:recipeId", commentController.addCommentToRecipe);
 
 // Route to delete all comments for a specific recipe
-router.delete("/:recipeId", commentController.deleteCommentsByRecipeId);
+router.delete("/:commentId", commentController.deleteComment);
 
 export default router;

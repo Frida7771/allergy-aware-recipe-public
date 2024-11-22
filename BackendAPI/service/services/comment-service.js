@@ -5,7 +5,7 @@ import Comment from "../models/comment.js";
  */
 export const getCommentsByRecipeId = async (recipeId) => {
     try {
-        return await Comment.find({ recipeId });
+        return await Comment.find( {recipeId });
     } catch (error) {
         throw new Error(`Error fetching comments for recipe ID ${recipeId}: ${error.message}`);
     }
@@ -29,13 +29,13 @@ export const addCommentToRecipe = async (recipeId, commentData) => {
 /**
  * Delete all comments for a specific recipe
  */
-export const deleteCommentsByRecipeId = async (recipeId) => {
+export const deleteComment = async (commentId) => {
     try {
-        const result = await Comment.deleteMany({ recipeId });
-        if (result.deletedCount === 0) {
-            throw new Error("Comments not found for the specified recipe ID");
+        const result = await Comment.findByIdAndDelete(commentId);
+        if (!result) {
+            throw new Error("Comment not found");
         }
     } catch (error) {
-        throw new Error(`Error deleting comments for recipe ID ${recipeId}: ${error.message}`);
+        throw new Error(`Error deleting comment with ID ${commentId}: ${error.message}`);
     }
 };

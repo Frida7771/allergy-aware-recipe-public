@@ -13,10 +13,15 @@ const commentSchema = new mongoose.Schema({
         type: String, 
         required: true 
     },
-    createdTime: { 
-        type: Date, 
-        required: true 
+    creationTime: {
+        type: Date,
+        default: Date.now, // Auto-generate creation time
+        immutable: true
     },
+    content: {
+        type: String,
+        required: true
+    }
 });
 
 const CommentModel = mongoose.model('Comment', commentSchema);
