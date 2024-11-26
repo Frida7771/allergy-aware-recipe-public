@@ -22,5 +22,8 @@
     "bugs": {
         "url": "https://github.com/info-6150-fall-2024/final-project-arknights/issues"
     },
-    "homepage": "https://github.com/info-6150-fall-2024/final-project-arknights#readme"
+    "homepage": "https://github.com/info-6150-fall-2024/final-project-arknights#readme",
+    "devDependencies": {
+        "vite": "^5.4.11"
+    }
 }

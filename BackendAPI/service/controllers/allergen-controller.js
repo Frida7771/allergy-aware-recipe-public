@@ -5,6 +5,7 @@ export const getAllAllergens = async (req, res) => {
     try {
         const allergens = await allergenService.getAllAllergens();
         res.status(200).json(allergens);
+        
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
