@@ -3,7 +3,7 @@ import * as userController from "../controllers/user-controller.js";
 
 const router = express.Router();
 
-router.get('/login', userController.checkUser);
+router.post('/login', userController.checkUser);
 
 
 // router.get('/auth/logout', authController.loginRequired, (req, res, next) => {
