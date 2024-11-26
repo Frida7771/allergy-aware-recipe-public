@@ -5,7 +5,7 @@ import { Visibility, VisibilityOff } from "@mui/icons-material";
 
 const ID = "673ac80dc14501546da4fdf4";
 const PORT = 5173;
-const user = await getUserById(ID, PORT);
+// const user = await getUserById(ID, PORT);
 export default function ProfileBox(){
     const [isInputDisabled, setisInputDisabled] = useState(true);
     
@@ -56,7 +56,7 @@ export default function ProfileBox(){
                             <Input
                                 disabled = {isInputDisabled}
                                 id="username"
-                                defaultValue={user.userName}
+                                // defaultValue={user.userName}
                                 aria-describedby="component-helper-text"
                             />
                         </ListItem>

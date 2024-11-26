@@ -1,15 +1,28 @@
 import userModel from "../models/user-model.js";
+import bcrypt from "bcrypt";
+
+const saltRounds = 10;
 
 export const create = async(userName, FName, LName, password, role, picture) =>{
+    const hash = await bcrypt.hash(password, saltRounds);
     const user = new userModel({
         userName: userName,
         firstName:FName,
         lastName:LName,
-        password:password,
+        password:hash,
         role: role,
         picture: picture
     });
     return await user.save();
+}
+export const checkUser = async(username, password) => {
+    const user = await userModel.findOne({userName: username});
+    const match = bcrypt.compare(password, user.password);
+
+    if (!match) {
+        throw new Error("Password / Username is incorrect");
+    }
+    return user;
 }
 
 export const get = async(userId) =>{
