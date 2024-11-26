@@ -1,0 +1,67 @@
+import React from "react";
+import { Modal, Box, IconButton } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import RecipeModalContent from "../components/RecipeModalContent";
+
+interface RecipeModalProps {
+  open: boolean;
+  onClose: () => void;
+  onSubmit: (data: {
+    name: string;
+    picture: string;
+    steps: string[];
+    ingredients: {
+      name: string;
+      amount: number;
+      unit: string;
+      allergy: string;
+    }[];
+  }) => void;
+}
+
+const RecipeModal: React.FC<RecipeModalProps> = ({ open, onClose, onSubmit }) => {
+  return (
+    <Modal
+      open={open}
+      onClose={(event, reason) => {
+        if (reason !== "backdropClick") {
+          onClose();
+        }
+      }}
+      aria-labelledby="new-recipe-modal-title"
+      aria-describedby="new-recipe-modal-description"
+      BackdropProps={{
+        style: { backgroundColor: "rgba(0, 0, 0, 0.5)" },
+      }}
+    >
+      <Box
+        className="recipe-modal-box"
+        sx={{
+          bgcolor: "background.paper",
+          p: 4,
+          borderRadius: 2,
+          boxShadow: 24,
+          maxWidth: 600,
+          mx: "auto",
+          position: "relative", // Ensure positioning is relative to this Box
+        }}
+      >
+        <IconButton
+          aria-label="close"
+          onClick={onClose}
+          sx={{
+            position: "absolute", // Position relative to the Box
+            top: 8,
+            right: 8,
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+
+        <RecipeModalContent onSubmit={onSubmit} />
+      </Box>
+    </Modal>
+  );
+};
+
+export default RecipeModal;
