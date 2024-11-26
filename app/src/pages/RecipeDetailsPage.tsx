@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import HeroImage from '../components/HeroImage';
 import RecipeTitle from '../components/RecipeTitle';
 import RecipeRatings from '../components/RecipeRatings';
+import RecipeIngredients from '../components/RecipeIngredients';
 import StepByStepGuide from '../components/StepByStepGuide';
 import { Recipe } from '../models/Recipe';
 import { fetchRecipeById } from '../services/recipeService';
 import styles from '../styles/RecipeDetailsPage.module.css';
+
 
 const RecipeDetailsPage: React.FC = () => {
   const [recipe, setRecipe] = useState<Recipe | null>(null);
@@ -49,6 +51,7 @@ const RecipeDetailsPage: React.FC = () => {
       <HeroImage imageUrl={recipe.picture || ''} />
       <RecipeTitle title={recipe.name} />
       <RecipeRatings value={recipe.rating} /> 
+      <RecipeIngredients ingredients={recipe.ingredients} />
       <StepByStepGuide steps={recipe.steps} />
     </div>
   );
