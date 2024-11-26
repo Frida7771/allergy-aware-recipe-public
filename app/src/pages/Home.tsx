@@ -1,4 +1,4 @@
-import NavBar from "../components/NavBar";
+import NavBar from "../components/HomePageNavBar.tsx";
 
 export default function Home(){
     return( 
