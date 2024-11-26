@@ -42,6 +42,9 @@ export default function MenuAppBar() {
     const gotToLoginPage=()=>{
         navigate("/");
     }
+    const goToUserPage=()=>{
+        navigate("/user");
+    }
 
 
     return (
@@ -118,8 +121,8 @@ export default function MenuAppBar() {
                     open={Boolean(anchorEl)}
                     onClose={handleClose}
                 >
-                    <MenuItem onClick={handleClose}>Profile</MenuItem>
-                    <MenuItem onClick={handleClose}>My account</MenuItem>
+                    <MenuItem onClick={goToUserPage}>Profile</MenuItem>
+                    <MenuItem onClick={gotToLoginPage}>Sign Out</MenuItem>
                 </Menu>
                 </div>
             )}
