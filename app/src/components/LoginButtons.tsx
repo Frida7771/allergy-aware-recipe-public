@@ -4,7 +4,7 @@ export function button(){
     const navigate  = useNavigate();
     const gotToHomePage=()=>{
         navigate("/home");
-      }
+    }
     return(
         <>
             <Button variant="outlined">Submit</Button>

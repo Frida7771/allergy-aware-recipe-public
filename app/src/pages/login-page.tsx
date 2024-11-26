@@ -3,7 +3,7 @@ import WelcomeBox from "../components/WelcomeBox.tsx"
 import { button } from "../components/LoginButtons.tsx";
 function LoginWithUsernameAndPassword(){
     return(
-        <div>
+        <div id="login-page">
             {WelcomeBox()}
             {userNameAndPassword()}
             {button()}
