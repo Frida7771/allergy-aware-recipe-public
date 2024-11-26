@@ -14,7 +14,6 @@ import Menu from '@mui/material/Menu';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router';
 
-const pages = ['Recipe', 'Comment', 'Ingredient'];
 export default function MenuAppBar() {
     const [auth, setAuth] = React.useState(true);
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
@@ -40,6 +39,10 @@ export default function MenuAppBar() {
     const gotToIngredientPage=()=>{
         navigate("/ingredient");
     }
+    const gotToLoginPage=()=>{
+        navigate("/");
+    }
+
 
     return (
         <Box sx={{ flexGrow: 1 }}>
@@ -121,7 +124,7 @@ export default function MenuAppBar() {
                 </div>
             )}
             {!auth && (
-                <Button color="inherit">Login</Button>
+                <Button color="inherit" onClick={gotToLoginPage}>Login</Button>
             )}
             </Toolbar>
         </AppBar>
