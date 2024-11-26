@@ -14,6 +14,16 @@ export const createUser = async(req, res)=>{
         res.status(500).json({ "message": err });
     });
 }
+export const checkUser = async(req, res)=>{
+    await userService.checkUser(
+        req.body.userName,
+        req.body.password
+    ).then((message) => {
+        res.status(200).json({ "message": message });
+    }).catch(err => {
+        res.status(500).json({ "message": err });
+    });
+}
 
 export const getUser = async(req, res)=>{
     await userService.get(

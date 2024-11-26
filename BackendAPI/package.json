@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/info-6150-fall-2024/final-project-arknights#readme",
   "dependencies": {
+    "bcrypt": "^5.1.1",
     "cors": "^2.8.5",
     "debug": "^4.3.7",
     "dotenv": "^16.4.5",
