@@ -4,6 +4,7 @@ import CommentForm from '../components/CommentForm';
 import { Comment } from '../models/comment';
 import { fetchCommentsByRecipeId, addCommentToRecipe, deleteComment } from '../services/CommentService';
 import styles from '../styles/components/CommentsPage.module.css';
+import SinglePageMenuAppBar from '../components/SinglePageNavBar';
 
 const CommentsPage: React.FC<{ recipeId: string }> = ({ recipeId }) => {
   const [comments, setComments] = useState<Comment[]>([]);
@@ -52,7 +53,7 @@ const CommentsPage: React.FC<{ recipeId: string }> = ({ recipeId }) => {
 
   return (
     <div className={styles.commentsPage}>
-      <h1>Comments</h1>
+      {SinglePageMenuAppBar("Comment")}
       {error && <p className={styles.error}>{error}</p>}
       <CommentList comments={comments} onDelete={handleDeleteComment} />
       <CommentForm onAddComment={handleAddComment} />

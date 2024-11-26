@@ -7,6 +7,7 @@ import RecipeIngredients from '../components/RecipeIngredients';
 import StepByStepGuide from '../components/StepByStepGuide';
 import { useRecipe } from '../hooks/useRecipe';
 import styles from '../styles/RecipeDetailsPage.module.css';
+import SinglePageMenuAppBar from '../components/SinglePageNavBar';
 
 const RecipeDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -29,6 +30,7 @@ const RecipeDetailsPage: React.FC = () => {
 
   return (
     <div className={styles.recipeDetails}>
+      {SinglePageMenuAppBar("Recipe")}
       <HeroImage imageUrl={recipe.picture || ''} />
       <RecipeTitle title={recipe.name} />
       <RecipeRatings value={recipe.rating} />

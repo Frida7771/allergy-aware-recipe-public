@@ -11,6 +11,7 @@ import {
 } from '../services/IngredientService';
 import AllergenList from '../components/AllergenList';
 import AllergenSelector from '../components/AllergenSelector';
+import SinglePageMenuAppBar from '../components/SinglePageNavBar';
 
 const IngredientPage: React.FC = () => {
     const [ingredients, setIngredients] = useState<Ingredient[]>([]);
@@ -55,9 +56,10 @@ const IngredientPage: React.FC = () => {
 
     return (
         <Container maxWidth="md">
-            <Typography variant="h4" gutterBottom>
+            {/* <Typography variant="h4" gutterBottom>
                 Ingredients Manager
-            </Typography>
+            </Typography> */}
+            {SinglePageMenuAppBar("Ingredient")}
             <Stack direction="row" spacing={2}>
                 {ingredients.map((ingredient) => (
                     <Button
