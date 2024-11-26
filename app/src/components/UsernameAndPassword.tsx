@@ -7,7 +7,7 @@ import { checkUser } from '../services/userService';
 import Input from '@mui/material/Input';
 export default function userNameAndPassword(){
     const navigate  = useNavigate();
-    const PORT = 5173;
+    const PORT = 3002;
     const [inputUserName, setinputUserName] = useState('');
     const [inputPassword, setinputPassword] = useState('');
     const gotToHomePage=()=>{

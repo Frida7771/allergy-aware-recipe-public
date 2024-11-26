@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 import { signUp } from "../services/userService";
 
 export default function SignUpDataBox(){
-    const PORT = 5173;
+    const PORT = 3002;
     const navigate  = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
     const [inputUserName, setinputUserName] = useState('');
@@ -41,6 +41,7 @@ export default function SignUpDataBox(){
     };
     const handleSignUp = () =>{
         signUp(inputFName,inputLName,"user", inputpic,inputUserName,inputPassword, PORT);
+        navigate("/home");
     }
     const handleCancel = ()=>{
         navigate("/");
