@@ -15,10 +15,10 @@ function App() {
         <Route path="/" element={<LoginWithUsernameAndPassword />}></Route>
         <Route path="/home" element={<Home />}></Route>
         <Route path="/recipe/:id" element={<RecipeDetailsPage />} />
-        <Route path="/comment" element={<CommentPage />}></Route>
+        <Route path="/comment" element={<CommentPage recipeId={''} />}></Route>
         <Route path="/ingredient" element={<IngredientPage />}></Route>
-        <Route path="/user" element={<UserPage />}></Route>
-        <Route path="/user/signup" element={<SignUpPage />}></Route>
+        <Route path="/userprofile" element={<UserPage />}></Route>
+        <Route path="/user" element={<SignUpPage />}></Route>
       </Routes>
     </div>
     </BrowserRouter>

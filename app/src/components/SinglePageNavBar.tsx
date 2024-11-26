@@ -34,7 +34,7 @@ export default function SinglePageMenuAppBar(pageName: String) {
         navigate("/");
     }
     const goToUserPage=()=>{
-        navigate("/user");
+        navigate("/userprofile");
     }
     const gotToHomePage=()=>{
         navigate("/home");

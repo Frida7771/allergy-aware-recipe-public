@@ -25,7 +25,7 @@ export default function userNameAndPassword(){
         setinputPassword(event.target.value);
     };
     const handleSignUp = ()=>{
-            navigate("/user/signup");
+            navigate("/user");
     };
     return(
         <>

@@ -43,7 +43,7 @@ export default function MenuAppBar() {
         navigate("/");
     }
     const goToUserPage=()=>{
-        navigate("/user");
+        navigate("/userprofile");
     }
 
 

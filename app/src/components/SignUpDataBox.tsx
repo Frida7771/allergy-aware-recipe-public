@@ -4,7 +4,7 @@ import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { useNavigate } from "react-router";
 import { signUp } from "../services/userService";
 
-export default function ProfileBox(){
+export default function SignUpDataBox(){
     const PORT = 5173;
     const navigate  = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
