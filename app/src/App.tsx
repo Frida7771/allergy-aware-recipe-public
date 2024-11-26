@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import RecipeDetailsPage from './pages/RecipeDetailsPage'
 import CommentPage from './pages/CommentPage'
 import IngredientPage from './pages/IngredientPage'
+import UserPage from './pages/UserPage'
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/recipe" element={<RecipeDetailsPage />}></Route>
         <Route path="/comment" element={<CommentPage />}></Route>
         <Route path="/ingredient" element={<IngredientPage />}></Route>
+        <Route path="/user" element={<UserPage />}></Route>
       </Routes>
     </div>
     </BrowserRouter>
