@@ -9,7 +9,7 @@ import commentRoutes from './comment-router.js';
 const initializeRoutes = (app) => {
     app.use('/recipes', recipeRouter);
     // User 
-    app.use("/users", userRouter);
+    app.use("/user", userRouter);
 
     // Auth
     // app.use("/auth", authRouter)
