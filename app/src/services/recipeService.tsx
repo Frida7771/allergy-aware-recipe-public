@@ -1,15 +1,16 @@
 import { Recipe } from '../models/Recipe';
 
+const port = '3002';
+
 /**
- * Fetch a recipe by its ID from the backend API.
+ * Fetches a recipe by its ID.
  */
-export const fetchRecipeById = async (recipeId: string, port: number): Promise<Recipe> => {
-  const apiUrl = `http://localhost:${port}/recipes/${recipeId}`;
+export const fetchRecipeById = async (id: string): Promise<Recipe> => {
+  console.log(id);
 
-  const response = await fetch(apiUrl);
+  const response = await fetch(`http://localhost:${port}/recipes/${id}`);
   if (!response.ok) {
-    throw new Error(`Error fetching recipe: ${response.status}`);
+    throw new Error('Failed to fetch recipe data');
   }
-
   return response.json();
 };
