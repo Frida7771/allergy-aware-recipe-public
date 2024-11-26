@@ -48,7 +48,7 @@ const RecipeDetailsPage: React.FC = () => {
     <div className={styles.recipeDetails}>
       <HeroImage imageUrl={recipe.picture || ''} />
       <RecipeTitle title={recipe.name} />
-      <RecipeRatings value={4.5} /> {/* TODO in backend */}
+      <RecipeRatings value={recipe.rating} /> 
       <StepByStepGuide steps={recipe.steps} />
     </div>
   );

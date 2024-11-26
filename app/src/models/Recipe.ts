@@ -5,6 +5,7 @@ export interface Recipe {
   name: string;
   steps: string[];
   picture?: string;
+  rating?: number;
   creationTime?: Date;
   lastModifiedTime?: Date;
   ingredients: Ingredient[];

@@ -3,7 +3,7 @@ import { Rating } from '@mui/material';
 import styles from '../styles/components/RecipeRatings.module.css';
 
 interface RecipeRatingsProps {
-  value: number;
+  value: number|undefined;
 }
 
 const RecipeRatings: React.FC<RecipeRatingsProps> = ({ value }) => (

@@ -55,6 +55,10 @@ const recipeSchema = new mongoose.Schema({
         type: [ingredientSchema], // Array of Ingredient sub-documents
         required: true
     },
+    rating: {
+        type: Number, // 1-5
+        default: 0
+    },
     creator: {
         type: String, // User ID of the recipe creator
         required: true,
