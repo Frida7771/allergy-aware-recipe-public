@@ -39,9 +39,9 @@ export default function SignUpDataBox(){
     const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
       event.preventDefault();
     };
-    const handleSignUp = () =>{
-        signUp(inputFName,inputLName,"user", inputpic,inputUserName,inputPassword, PORT);
-        navigate("/home");
+    const handleSignUp = async () =>{
+        const newUser = await signUp(inputFName,inputLName,"user", inputpic,inputUserName,inputPassword, PORT);
+        navigate(`/home/${newUser}`);
     }
     const handleCancel = ()=>{
         navigate("/");

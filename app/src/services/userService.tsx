@@ -26,7 +26,7 @@ export async function checkUser(userName:string,password: string, port: number){
     const user = await response.json();
     return user;
 }
-export const signUp = async(fn: string, ln: string, r: string, pic: string, userName:string,pw: string, port: number): Promise<User>=>{
+export const signUp = async(fn: string, ln: string, r: string, pic: string, userName:string,pw: string, port: number)=>{
     const apiUrl = `http://localhost:${port}/user`;
     const response = await fetch(apiUrl,{
         method:"POST",
@@ -47,5 +47,5 @@ export const signUp = async(fn: string, ln: string, r: string, pic: string, user
         throw new Error(`Error creating user: ${response.status}`);
       }
     const user = await response.json();
-    return user;
+    return user.message._id;
 }

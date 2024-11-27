@@ -3,8 +3,10 @@ import NavBar from "../components/HomePageNavBar";
 import FloatingButton from "../components/FloatingButton";
 import RecipeModal from "../components/RecipeModal";
 import { useRecipeSubmitHandler } from "../hooks/useRecipeSubmitHandler";
+import { useParams } from "react-router";
 
 const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
+  const { id } = useParams<{ id: string }>();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { handleRecipeSubmit, loading, error } = useRecipeSubmitHandler(() => {
     setIsModalOpen(false);
@@ -15,7 +17,7 @@ const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
 
   return (
     <>
-      {NavBar(isGuest)}
+      {NavBar(isGuest, id)}
       <FloatingButton onClick={handleOpenModal} />
       <RecipeModal
         open={isModalOpen}
