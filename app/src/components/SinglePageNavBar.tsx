@@ -36,8 +36,8 @@ export default function SinglePageMenuAppBar(pageName: String) {
     const goToUserPage=()=>{
         navigate("/userprofile");
     }
-    const gotToHomePage=()=>{
-        navigate("/home");
+    const goToLastPage=()=>{
+        navigate(-1);
     }
     
 
@@ -52,7 +52,7 @@ export default function SinglePageMenuAppBar(pageName: String) {
                 color="inherit"
                 aria-label="return-back-to-home-page"
                 sx={{ mr: 2 }}
-                onClick={gotToHomePage}
+                onClick={goToLastPage}
             >
                 <ArrowBackIcon />
             </IconButton>
