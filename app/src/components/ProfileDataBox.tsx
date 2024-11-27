@@ -2,11 +2,9 @@ import { Box, Button, IconButton, Input, InputAdornment, InputLabel, List, ListI
 import { getUserById } from '../services/userService';
 import { useState } from "react";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
-
-const ID = "673ac80dc14501546da4fdf4";
 const PORT = 5173;
-// const user = await getUserById(ID, PORT);
-export default function ProfileBox(){
+export default function ProfileBox(id: String){
+    // const user = await getUserById(id, PORT);
     const [isInputDisabled, setisInputDisabled] = useState(true);
     
     function handleEdit(){

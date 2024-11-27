@@ -2,7 +2,9 @@ import { Box, Paper } from "@mui/material";
 import { getUserById } from '../services/userService';
 
 // const user = await getUser();
-export default function ProfileImageBox(){
+export default function ProfileImageBox(id: String){
+        // const user = await getUserById(id, PORT);
+
     return(
         <>
             <Box display="flex" justifyContent="center" alignItems="center" marginTop="50px">

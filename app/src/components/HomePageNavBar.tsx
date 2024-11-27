@@ -35,7 +35,6 @@ export default function MenuAppBar(isGuest: boolean,id:string) {
         navigate("/");
     }
     const goToUserPage=()=>{
-        console.log(id);
         navigate(`/userprofile/${id}`);
     }
 

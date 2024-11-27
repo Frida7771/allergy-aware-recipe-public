@@ -6,7 +6,7 @@ import { useRecipeSubmitHandler } from "../hooks/useRecipeSubmitHandler";
 import { useParams } from "react-router";
 
 const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
-  const id = useParams<{ id: string }>();
+  const {id} = useParams();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { handleRecipeSubmit, loading, error } = useRecipeSubmitHandler(() => {
     setIsModalOpen(false);
@@ -17,7 +17,7 @@ const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
 
   return (
     <>
-      {NavBar(isGuest,id.id as string)}
+      {NavBar(isGuest,id!)}
       <FloatingButton onClick={handleOpenModal} />
       <RecipeModal
         open={isModalOpen}
