@@ -13,7 +13,8 @@ function App() {
     <div>
       <Routes>
         <Route path="/" element={<LoginWithUsernameAndPassword />}></Route>
-        <Route path="/home" element={<Home />}></Route>
+        <Route path="/home/guest" element={<Home isGuest={true}/>}></Route>
+        <Route path="/home" element={<Home isGuest={false}/>}></Route>
         <Route path="/recipe/:id" element={<RecipeDetailsPage />} />
         <Route path="/comment" element={<CommentPage recipeId={''} />}></Route>
         <Route path="/ingredient" element={<IngredientPage />}></Route>

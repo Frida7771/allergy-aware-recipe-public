@@ -11,7 +11,7 @@ export default function userNameAndPassword(){
     const [inputUserName, setinputUserName] = useState('');
     const [inputPassword, setinputPassword] = useState('');
     const gotToHomePage=()=>{
-        navigate("/home");
+        navigate("/home/guest");
     }
     const handleLogin = async() => {
         if(await checkUser(inputUserName, inputPassword, PORT)){

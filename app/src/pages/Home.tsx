@@ -4,7 +4,7 @@ import FloatingButton from "../components/FloatingButton";
 import RecipeModal from "../components/RecipeModal";
 import { useRecipeSubmitHandler } from "../hooks/useRecipeSubmitHandler";
 
-export default function Home() {
+const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { handleRecipeSubmit, loading, error } = useRecipeSubmitHandler(() => {
     setIsModalOpen(false);
@@ -15,7 +15,7 @@ export default function Home() {
 
   return (
     <>
-      <NavBar />
+      {NavBar(isGuest)}
       <FloatingButton onClick={handleOpenModal} />
       <RecipeModal
         open={isModalOpen}
@@ -27,3 +27,4 @@ export default function Home() {
     </>
   );
 }
+export default Home;
