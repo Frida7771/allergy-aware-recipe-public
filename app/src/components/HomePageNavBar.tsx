@@ -11,7 +11,7 @@ import Menu from '@mui/material/Menu';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router';
 
-export default function MenuAppBar(isGuest: boolean, id:string) {
+export default function MenuAppBar(isGuest: boolean,id:string) {
     const [auth, setAuth] = React.useState(!isGuest);
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
     const navigate  = useNavigate();
@@ -35,7 +35,8 @@ export default function MenuAppBar(isGuest: boolean, id:string) {
         navigate("/");
     }
     const goToUserPage=()=>{
-        navigate("/userprofile");
+        console.log(id);
+        navigate(`/userprofile/${id}`);
     }
 
 

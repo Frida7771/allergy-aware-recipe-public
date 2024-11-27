@@ -18,7 +18,7 @@ function App() {
         <Route path="/recipe/:id" element={<RecipeDetailsPage />} />
         <Route path="/comment" element={<CommentPage recipeId={''} />}></Route>
         <Route path="/ingredient" element={<IngredientPage />}></Route>
-        <Route path="/userprofile" element={<UserPage />}></Route>
+        <Route path="/userprofile/:id" element={<UserPage />}></Route>
         <Route path="/user" element={<SignUpPage />}></Route>
       </Routes>
     </div>
