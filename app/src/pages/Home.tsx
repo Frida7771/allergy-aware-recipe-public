@@ -16,23 +16,23 @@ const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
     useEffect(() => {
       navigate('/');
     }, [navigate]);
-  }else{
-    const handleOpenModal = () => setIsModalOpen(true);
-    const handleCloseModal = () => setIsModalOpen(false);
-
-    return (
-      <>
-        {NavBar(isGuest)}
-        <FloatingButton onClick={handleOpenModal} />
-        <RecipeModal
-          open={isModalOpen}
-          onClose={handleCloseModal}
-          onSubmit={handleRecipeSubmit}
-        />
-        {loading && <div>Loading...</div>}
-        {error && <div style={{ color: "red" }}>{error}</div>}
-      </>
-    );
+    return;
   }
+  const handleOpenModal = () => setIsModalOpen(true);
+  const handleCloseModal = () => setIsModalOpen(false);
+
+  return (
+    <>
+      {NavBar(isGuest)}
+      <FloatingButton onClick={handleOpenModal} />
+      <RecipeModal
+        open={isModalOpen}
+        onClose={handleCloseModal}
+        onSubmit={handleRecipeSubmit}
+      />
+      {loading && <div>Loading...</div>}
+      {error && <div style={{ color: "red" }}>{error}</div>}
+    </>
+  );
 }
 export default Home;
