@@ -73,6 +73,12 @@ export const signUp = async(fn: string, ln: string, r: string, pic: string, user
     return user;
 }
 
-export const signOut = async () => {
+export const signOut = () => {
     Cookies.remove('isUser');
+}
+
+export const isSignIn = ()=>{
+    const cname = "isUser";
+    const c = getCookie(cname);
+    return !(c === undefined)
 }
