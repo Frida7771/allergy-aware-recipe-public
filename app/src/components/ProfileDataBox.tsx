@@ -3,7 +3,7 @@ import { getUserById } from '../services/userService';
 import { useState } from "react";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 const PORT = 5173;
-export default function ProfileBox(id: String){
+export default async function ProfileBox(id: string){
     // const user = await getUserById(id, PORT);
     const [isInputDisabled, setisInputDisabled] = useState(true);
     
@@ -36,7 +36,7 @@ export default function ProfileBox(id: String){
                             <Input
                                 disabled = {isInputDisabled}
                                 id="fname"
-                                defaultValue="First Name"
+                                // defaultValue={user.firstName}
                                 aria-describedby="component-helper-text"
                             />
                         </ListItem>
@@ -45,7 +45,7 @@ export default function ProfileBox(id: String){
                             <Input
                                 disabled = {isInputDisabled}
                                 id="lname"
-                                defaultValue="Last Name"
+                                // defaultValue={user.lastName}
                                 aria-describedby="component-helper-text"
                             />
                         </ListItem>
@@ -64,6 +64,7 @@ export default function ProfileBox(id: String){
                                 disabled = {isInputDisabled}
                                 id="outlined-adornment-password"
                                 type={showPassword ? 'text' : 'password'}
+                                // defaultValue={user.password}
                                 endAdornment={
                                     <InputAdornment position="end">
                                         <IconButton
@@ -83,7 +84,7 @@ export default function ProfileBox(id: String){
                             <Input
                                 disabled = {isInputDisabled}
                                 id="picture"
-                                // defaultValue={user.userName}
+                                // defaultValue={user.picture}
                                 aria-describedby="component-helper-text"
                             />
                         </ListItem>

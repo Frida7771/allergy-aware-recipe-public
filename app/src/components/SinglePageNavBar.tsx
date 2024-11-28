@@ -10,6 +10,7 @@ import Menu from '@mui/material/Menu';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { getUserIdFromCookie } from '../services/userService';
 
 export default function SinglePageMenuAppBar(pageName: String) {
     const [auth, setAuth] = React.useState(true);
@@ -27,7 +28,8 @@ export default function SinglePageMenuAppBar(pageName: String) {
         navigate("/");
     }
     const goToUserPage=()=>{
-        navigate("/userprofile");
+        const id = getUserIdFromCookie();
+        navigate(`/userprofile/${id}`);
     }
     const goToLastPage=()=>{
         navigate(-1);

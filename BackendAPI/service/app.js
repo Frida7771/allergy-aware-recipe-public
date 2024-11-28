@@ -1,11 +1,16 @@
 import mongoose from "mongoose";
 import cors from "cors";
 import express from "express";
+import cookieParser from "cookie-parser"
 
 import initializeRoutes from "./router/index.js";
 
 const initialize = (app) => {
-    app.use(cors());
+    app.use(cors({
+        origin: 'http://localhost:5173',
+        credentials: true 
+    }));
+    app.use(cookieParser());
     app.use(express.json());
     app.use(express.urlencoded({ extended: true }));
     mongoose.connect(process.env.MONGO_CONNECTION)

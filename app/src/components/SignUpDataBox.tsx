@@ -40,8 +40,8 @@ export default function SignUpDataBox(){
       event.preventDefault();
     };
     const handleSignUp = async () =>{
-        const newUser = await signUp(inputFName,inputLName,"user", inputpic,inputUserName,inputPassword, PORT);
-        navigate(`/home/${newUser}`);
+        await signUp(inputFName,inputLName,"user", inputpic,inputUserName,inputPassword, PORT);
+        navigate(`/home`);
     }
     const handleCancel = ()=>{
         navigate("/");

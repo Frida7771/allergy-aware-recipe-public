@@ -1,10 +1,8 @@
 import { Box, Paper } from "@mui/material";
 import { getUserById } from '../services/userService';
-
-// const user = await getUser();
-export default function ProfileImageBox(id: String){
+const PORT = 5173;
+export default async function ProfileImageBox(id: string){
         // const user = await getUserById(id, PORT);
-
     return(
         <>
             <Box display="flex" justifyContent="center" alignItems="center" marginTop="50px">
@@ -14,8 +12,4 @@ export default function ProfileImageBox(id: String){
             </Box>
         </>
     );
-}
-
-function useState(arg0: boolean) {
-    throw new Error("Function not implemented.");
 }

@@ -17,12 +17,14 @@ export const create = async(userName, FName, LName, password, role, picture) =>{
 }
 export const checkUser = async(username, password) => {
     const user = await userModel.findOne({userName: username});
-    const match = bcrypt.compare(password, user.password);
-
-    if (!match) {
-        throw new Error("Password / Username is incorrect");
-    }
-    return user;
+    await bcrypt.compare(password, user.password)
+    .then(match =>{
+        if (!match) {
+            throw new Error("Username / Password is wrong");
+        }else{
+            return user;
+        }
+    })
 }
 
 export const get = async(userId) =>{
