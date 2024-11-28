@@ -12,7 +12,7 @@ const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
     setIsModalOpen(false);
   });
   const navigate  = useNavigate();
-  if(isSignIn() == false){
+  if(isSignIn() == false && isGuest == false){
     useEffect(() => {
       navigate('/');
     }, [navigate]);
