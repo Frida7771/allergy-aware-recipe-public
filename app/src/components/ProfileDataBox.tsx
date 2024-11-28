@@ -1,11 +1,33 @@
 import { Box, Button, IconButton, Input, InputAdornment, InputLabel, List, ListItem } from "@mui/material";
-import { getUserById } from '../services/userService';
-import { useState } from "react";
+import {  getUserById, getUserIdFromCookie } from '../services/userService';
+import {  ChangeEvent, useEffect, useState } from "react";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
-const PORT = 5173;
-export default async function ProfileBox(id: string){
-    // const user = await getUserById(id, PORT);
+export default function ProfileBox(){
+    const PORT = 3002;
+    const id = getUserIdFromCookie();
     const [isInputDisabled, setisInputDisabled] = useState(true);
+    const [fn, setfn] = useState("");
+    const [ln, setln] = useState("");
+    const [un, setun] = useState("");
+    const [pw, setpw] = useState("");
+    const [pc, setpc] = useState("");
+
+    useEffect(() => {
+        const fetchData = async () => {
+            const info =  await getUserById(id, PORT)
+            setfn(info["message"]["firstName"]);
+            setln(info["message"]["lastName"]);
+            setun(info["message"]["userName"]);
+            setpw(info["message"]["password"]);
+            setpc(info["message"]["picture"]);
+        };
+        fetchData();
+      }, []);
+    console.log(fn);
+    console.log(ln);
+    console.log(un);
+    console.log(pw);
+    console.log(pc);
     
     function handleEdit(){
         setisInputDisabled(false);
@@ -25,6 +47,21 @@ export default async function ProfileBox(id: string){
     const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
       event.preventDefault();
     };
+    const handleFN = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>{
+        setfn(event.target.value);
+    }
+    const handleLN = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>{
+        setln(event.target.value);
+    }
+    const handleUN = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>{
+        setun(event.target.value);
+    }
+    const handlePW = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>{
+        setpw(event.target.value);
+    }
+    const handlePC = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>{
+        setpc(event.target.value);
+    }
 
     return(
         <>
@@ -36,8 +73,9 @@ export default async function ProfileBox(id: string){
                             <Input
                                 disabled = {isInputDisabled}
                                 id="fname"
-                                // defaultValue={user.firstName}
+                                value={fn}
                                 aria-describedby="component-helper-text"
+                                onChange={handleFN}
                             />
                         </ListItem>
                         <ListItem >
@@ -45,8 +83,9 @@ export default async function ProfileBox(id: string){
                             <Input
                                 disabled = {isInputDisabled}
                                 id="lname"
-                                // defaultValue={user.lastName}
+                                value={ln}
                                 aria-describedby="component-helper-text"
+                                onChange={handleLN}
                             />
                         </ListItem>
                         <ListItem >
@@ -54,8 +93,9 @@ export default async function ProfileBox(id: string){
                             <Input
                                 disabled = {isInputDisabled}
                                 id="username"
-                                // defaultValue={user.userName}
+                                value={un}
                                 aria-describedby="component-helper-text"
+                                onChange={handleUN}
                             />
                         </ListItem>
                         <ListItem >
@@ -64,7 +104,8 @@ export default async function ProfileBox(id: string){
                                 disabled = {isInputDisabled}
                                 id="outlined-adornment-password"
                                 type={showPassword ? 'text' : 'password'}
-                                // defaultValue={user.password}
+                                value={pw}
+                                onChange={handlePW}
                                 endAdornment={
                                     <InputAdornment position="end">
                                         <IconButton
@@ -84,8 +125,9 @@ export default async function ProfileBox(id: string){
                             <Input
                                 disabled = {isInputDisabled}
                                 id="picture"
-                                // defaultValue={user.picture}
+                                value={pc}
                                 aria-describedby="component-helper-text"
+                                onChange={handlePC}
                             />
                         </ListItem>
                     </List>

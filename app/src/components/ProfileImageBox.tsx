@@ -1,8 +1,9 @@
 import { Box, Paper } from "@mui/material";
-import { getUserById } from '../services/userService';
-const PORT = 5173;
-export default async function ProfileImageBox(id: string){
-        // const user = await getUserById(id, PORT);
+import { getUserById, getUserIdFromCookie } from '../services/userService';
+const PORT = 3002;
+export default function ProfileImageBox(){
+    const id = getUserIdFromCookie();
+    // const user = await getUserById(id, PORT);
     return(
         <>
             <Box display="flex" justifyContent="center" alignItems="center" marginTop="50px">

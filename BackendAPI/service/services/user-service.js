@@ -28,7 +28,7 @@ export const checkUser = async(username, password) => {
 }
 
 export const get = async(userId) =>{
-    const user = await userModel.findById(userId);
+    const user = await userModel.findById(userId).select({ userName: 1, firstName: 1, lastName:1, picture:1, password:1 });
     if (!user) {
         throw new Error("user not found");
     }

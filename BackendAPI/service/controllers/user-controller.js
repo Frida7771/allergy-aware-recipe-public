@@ -4,11 +4,11 @@ import * as userService from "../services/user-service.js";
 const COOKIE = "isUser"
 
 export const createUser = async(req, res)=>{
-    let username   = req.body[ "username" ];
-    const user = await userService.create(
+    let username   = req.body.userName;
+    await userService.create(
         username,
-        req.body.FName,
-        req.body.LName,
+        req.body.firstName,
+        req.body.lastName,
         req.body.password,
         req.body.role,
         req.body.picture
@@ -28,7 +28,7 @@ export const createUser = async(req, res)=>{
 
 export const getUser = async(req, res)=>{
     await userService.get(
-        req.params
+        req.params.id
     ).then((message) => {
         res.status(200).json({ "message": message });
     }).catch(err => {

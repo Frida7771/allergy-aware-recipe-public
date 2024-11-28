@@ -1,16 +1,15 @@
-import { User } from "../models/User";
 import Cookies from 'js-cookie';
+import { User } from '../models/User';
 
-export const getUserById = async (userId: string, port: number): Promise<User> =>{
+export const getUserById = async (userId: string, port: number) =>{
     const apiUrl = `http://localhost:${port}/user/${userId}`;
     const response = await fetch(apiUrl,{
-        method:"GET",
-        credentials: 'include'
+        method:"GET"
     })
     if (!response.ok) {
-        throw new Error(`Error fetching recipe: ${response.status}`);
+        throw new Error(`Error fetching user: ${response.status}`);
       }
-    const user = await response.json();
+    const user = response.json();
     return user;
 }
 export function getUserIdFromCookie(){
@@ -45,7 +44,6 @@ export async function checkUser(userName:string,password: string, port: number){
         return;
     }
     const user = await response.json();
-    console.log(user);
     return user;
 }
 export const signUp = async(fn: string, ln: string, r: string, pic: string, userName:string,pw: string, port: number)=>{
