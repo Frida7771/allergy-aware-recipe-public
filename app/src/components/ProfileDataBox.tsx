@@ -98,11 +98,11 @@ export default function ProfileBox(){
                                 onChange={handleUN}
                             />
                         </ListItem>
-                        <ListItem >
-                            <InputLabel htmlFor="username">Password:&nbsp; &nbsp; </InputLabel>
+                        <ListItem sx={{ display: isInputDisabled ? 'none' : 'block' }}>
+                            <InputLabel htmlFor="password">Password:&nbsp; &nbsp; </InputLabel>
                             <Input
                                 disabled = {isInputDisabled}
-                                id="outlined-adornment-password"
+                                id="password"
                                 type={showPassword ? 'text' : 'password'}
                                 value={pw}
                                 onChange={handlePW}

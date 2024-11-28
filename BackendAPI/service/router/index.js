@@ -12,7 +12,7 @@ const initializeRoutes = (app) => {
     app.use("/user", userRouter);
 
     // Auth
-    app.use("/", authRouter)
+    app.use("/login", authRouter)
 
     // Ingredients
     app.use('/api/ingredients', ingredientRoutes);

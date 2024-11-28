@@ -3,7 +3,7 @@ import * as authController from "../controllers/auth-controller.js";
 
 const router = express.Router();
 
-router.post('/login',authController.checkUser);
+router.post('/',authController.checkUser);
 
 
 // router.get('/auth/logout', authController.loginRequired, (req, res, next) => {

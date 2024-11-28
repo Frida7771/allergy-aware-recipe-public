@@ -38,7 +38,7 @@ export const getUser = async(req, res)=>{
 
 export const deleteUser = async(req, res)=>{
     await userService.deleteU(
-        req.params
+        req.params.id
     ).then((message) => {
         res.status(200).json({ "message": message });
     }).catch(err => {
@@ -47,11 +47,12 @@ export const deleteUser = async(req, res)=>{
 }
 
 export const updateUser = async(req, res)=>{
+    let username   = req.body.userName;
     await userService.update(
-        req.params,
-        req.body.userName,
-        req.body.FName,
-        req.body.LName,
+        req.params.id,
+        username,
+        req.body.firstName,
+        req.body.lastName,
         req.body.password,
         req.body.role,
         req.body.picture

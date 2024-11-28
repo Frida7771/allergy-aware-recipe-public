@@ -34,10 +34,14 @@ export async function checkUser(userName:string,password: string, port: number){
     const apiUrl = `http://localhost:${port}/login`;
     const response = await fetch(apiUrl,{
         method:"POST",
+        headers: {
+            'Content-Type': 'application/json',
+          },
         body:JSON.stringify({
-            username:userName,
+            userName:userName,
             password:password
-        })
+        }),
+        credentials: 'include'
     })
     if (!response.ok) {
         return;
