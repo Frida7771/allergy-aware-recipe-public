@@ -72,3 +72,7 @@ export const signUp = async(fn: string, ln: string, r: string, pic: string, user
     const user = await response.json();
     return user;
 }
+
+export const signOut = async () => {
+    Cookies.remove('isUser');
+}
