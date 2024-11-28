@@ -1,5 +1,4 @@
 import Cookies from 'js-cookie';
-import { User } from '../models/User';
 
 export const getUserById = async (userId: string, port: number) =>{
     const apiUrl = `http://localhost:${port}/user/${userId}`;

@@ -1,4 +1,4 @@
-import { Box, Button, IconButton, Input, InputAdornment, InputLabel, List, ListItem } from "@mui/material";
+import { Box, Button, IconButton, Input, InputAdornment, InputLabel, List, ListItem, Paper } from "@mui/material";
 import {  getUserById, getUserIdFromCookie } from '../services/userService';
 import {  ChangeEvent, useEffect, useState } from "react";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
@@ -23,11 +23,6 @@ export default function ProfileBox(){
         };
         fetchData();
       }, []);
-    console.log(fn);
-    console.log(ln);
-    console.log(un);
-    console.log(pw);
-    console.log(pc);
     
     function handleEdit(){
         setisInputDisabled(false);
@@ -65,6 +60,11 @@ export default function ProfileBox(){
 
     return(
         <>
+            <Box display="flex" justifyContent="center" alignItems="center" marginTop="50px">
+                <Paper variant="outlined">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFUAfyVe3Easiycyh3isP9wDQTYuSmGPsPQvLIJdEYvQ_DsFq5Ez2Nh_QjiS3oZ3B8ZPfK9cZQyIStmQMV1lDPLw" />
+                </Paper>
+            </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
                 <nav aria-label="profile-information">
                     <List>
