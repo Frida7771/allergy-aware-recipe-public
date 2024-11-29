@@ -48,8 +48,6 @@ export default function userNameAndPassword(){
             </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px"
             component="form" sx={{ '& .MuiTextField-root': { m: 1, width: '25ch' } }}noValidate autoComplete="off">
-                {/* <InputLabel htmlFor="password">Password:</InputLabel>
-                <Input required id="password" aria-required value={inputPassword} onChange={event=>handlePasswordChange(event)}/> */}
                 <InputLabel htmlFor="username">Password:&nbsp; &nbsp; </InputLabel>
                             <Input
                                 id="outlined-adornment-password"

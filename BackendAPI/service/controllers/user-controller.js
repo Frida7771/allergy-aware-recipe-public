@@ -47,14 +47,10 @@ export const deleteUser = async(req, res)=>{
 }
 
 export const updateUser = async(req, res)=>{
-    let username   = req.body.userName;
     await userService.update(
         req.params.id,
-        username,
         req.body.firstName,
         req.body.lastName,
-        req.body.password,
-        req.body.role,
         req.body.picture
     ).then((message) => {
         res.status(200).json({ "message": message });

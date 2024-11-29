@@ -1,5 +1,5 @@
 import { Box, Button, IconButton, Input, InputAdornment, InputLabel, List, ListItem, Paper } from "@mui/material";
-import {  getUserById, getUserIdFromCookie } from '../services/userService';
+import {  getUserById, getUserIdFromCookie, saveUpdate } from '../services/userService';
 import {  ChangeEvent, useEffect, useState } from "react";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 export default function ProfileBox(){
@@ -29,6 +29,7 @@ export default function ProfileBox(){
     }
     const handleSave = ()=>{
         setisInputDisabled(true);
+        saveUpdate(fn, ln, pc, un,pw, PORT);
     }
 
     const [showPassword, setShowPassword] = useState(false);
@@ -91,33 +92,11 @@ export default function ProfileBox(){
                         <ListItem >
                             <InputLabel htmlFor="username">Username:&nbsp; &nbsp; </InputLabel>
                             <Input
-                                disabled = {isInputDisabled}
+                                disabled = {true}
                                 id="username"
                                 value={un}
                                 aria-describedby="component-helper-text"
                                 onChange={handleUN}
-                            />
-                        </ListItem>
-                        <ListItem sx={{ display: isInputDisabled ? 'none' : 'block' }}>
-                            <InputLabel htmlFor="password">Password:&nbsp; &nbsp; </InputLabel>
-                            <Input
-                                disabled = {isInputDisabled}
-                                id="password"
-                                type={showPassword ? 'text' : 'password'}
-                                value={pw}
-                                onChange={handlePW}
-                                endAdornment={
-                                    <InputAdornment position="end">
-                                        <IconButton
-                                            aria-label={showPassword ? 'hide the password' : 'display the password'}
-                                            onClick={handleClickShowPassword}
-                                            onMouseDown={handleMouseDownPassword}
-                                            onMouseUp={handleMouseUpPassword}
-                                            edge="end">
-                                            {showPassword ? <VisibilityOff /> : <Visibility />}
-                                        </IconButton>
-                                    </InputAdornment>
-                                    }
                             />
                         </ListItem>
                         <ListItem sx={{ display: isInputDisabled ? 'none' : 'block' }}>

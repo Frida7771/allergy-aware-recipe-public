@@ -17,9 +17,6 @@ export const create = async(userName, FName, LName, password, role, picture) =>{
 }
 export const checkUser = async(username, password) => {
     const user = await userModel.findOne({userName: username});
-    if (!user) {
-        throw new Error( 'User not found');
-      }
     const isMatched = await bcrypt.compare(password, user.password);
     if (!isMatched) {
         throw new Error("Username / Password is wrong");
@@ -40,15 +37,28 @@ export const deleteU = async(userId) =>{
     await userModel.findByIdAndDelete(userId);
 }
 
-export const update = async(userId, userName, FName, LName, password, role, picture) =>{
-    const user = await userModel.findById(userId);
-    if (user) {
-        user.userName = userName;
-        user.firstName = FName;
-        user.lastName = LName;
-        user.picture = picture;
-        user.password = password;
-        user.role = role;
-        return await user.save();
-      }
+export const update = async(userId, FName, LName, picture) =>{
+    if(FName == null){
+        FName = user.firstName;
+    }
+    if(LName == null){
+        LName = user.lastName;
+    }
+    if(picture == null){
+        picture = user.picture;
+    }
+    const updatedUser = await userModel.findOneAndUpdate(
+        { _id: userId }, // filter
+        { $set: 
+            { 
+                userName: userName,
+                firstName: FName,
+                lastName: LName,
+                picture: picture
+
+            } }, // update
+        { new: true } // options
+      );
+      console.log( updatedUser)
+      return updatedUser;
 }

@@ -82,3 +82,28 @@ export const isSignIn = ()=>{
     const c = getCookie(cname);
     return !(c === undefined)
 }
+
+export const saveUpdate = async (fn: string, ln: string, pic: string, userName:string,pw: string, port: number) => {
+    const userId = getUserIdFromCookie();
+    const apiUrl = `http://localhost:${port}/user/${userId}`;
+    const response = await fetch(apiUrl,{
+        method:"PUT",
+        headers: {
+            'Content-Type': 'application/json',
+          },
+        body:JSON.stringify({
+            userName:userName,
+            firstName:fn, 
+            lastName: ln, 
+            password:pw, 
+            picture: pic
+        }),
+        credentials: 'include'
+    })
+    if (!response.ok) {
+        throw new Error(`Error creating user: ${response.status}`);
+      }
+    const user = await response.json();
+    console.log(user);
+    return user;
+}
