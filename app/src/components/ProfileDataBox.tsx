@@ -32,17 +32,17 @@ export default function ProfileBox(){
         saveUpdate(fn, ln, pc, un,pw, PORT);
     }
 
-    const [showPassword, setShowPassword] = useState(false);
+    // const [showPassword, setShowPassword] = useState(false);
 
-    const handleClickShowPassword = () => setShowPassword((show) => !show);
+    // const handleClickShowPassword = () => setShowPassword((show) => !show);
   
-    const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
-      event.preventDefault();
-    };
+    // const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
+    //   event.preventDefault();
+    // };
   
-    const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
-      event.preventDefault();
-    };
+    // const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
+    //   event.preventDefault();
+    // };
     const handleFN = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>{
         setfn(event.target.value);
     }
@@ -52,9 +52,9 @@ export default function ProfileBox(){
     const handleUN = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>{
         setun(event.target.value);
     }
-    const handlePW = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>{
-        setpw(event.target.value);
-    }
+    // const handlePW = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>{
+    //     setpw(event.target.value);
+    // }
     const handlePC = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>{
         setpc(event.target.value);
     }
@@ -99,6 +99,28 @@ export default function ProfileBox(){
                                 onChange={handleUN}
                             />
                         </ListItem>
+                        {/* <ListItem sx={{ display: isInputDisabled ? 'none' : 'block' }}>
+                            <InputLabel htmlFor="password">Password:&nbsp; &nbsp; </InputLabel>
+                            <Input
+                                disabled = {isInputDisabled}
+                                id="password"
+                                type={showPassword ? 'text' : 'password'}
+                                value={pw}
+                                onChange={handlePW}
+                                endAdornment={
+                                    <InputAdornment position="end">
+                                        <IconButton
+                                            aria-label={showPassword ? 'hide the password' : 'display the password'}
+                                            onClick={handleClickShowPassword}
+                                            onMouseDown={handleMouseDownPassword}
+                                            onMouseUp={handleMouseUpPassword}
+                                            edge="end">
+                                            {showPassword ? <VisibilityOff /> : <Visibility />}
+                                        </IconButton>
+                                    </InputAdornment>
+                                    }
+                            />
+                        </ListItem> */}
                         <ListItem sx={{ display: isInputDisabled ? 'none' : 'block' }}>
                             <InputLabel htmlFor="picture" >Picture URL:&nbsp; &nbsp; </InputLabel>
                             <Input
