@@ -45,7 +45,7 @@ export async function checkUser(userName:string,password: string, port: number){
         credentials: 'include'
     })
     if (!response.ok) {
-        return;
+        throw Error("signin failed");
     }
     const user = await response.json();
     return user;
@@ -109,7 +109,7 @@ export const saveUpdate = async (fn: string, ln: string, pic: string, userName:s
     return user;
 }
 export const handleGoogle = async (credentialResponse : CredentialResponse, port: number) => {
-    const apiUrl = `http://localhost:${port}/login/google`;
+    const apiUrl = `http://localhost:${port}`;
     const res = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
