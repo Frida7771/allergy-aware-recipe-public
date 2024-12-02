@@ -1,20 +1,56 @@
-import React from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material';
 import HeroImage from '../components/HeroImage';
 import RecipeTitle from '../components/RecipeTitle';
 import RecipeRatings from '../components/RecipeRatings';
 import RecipeIngredients from '../components/RecipeIngredients';
 import StepByStepGuide from '../components/StepByStepGuide';
-import { useRecipe } from '../hooks/useRecipe';
+import { fetchRecipeById, deleteRecipe } from '../services/recipeService';
+import { Recipe } from '../models/Recipe';
 import styles from '../styles/RecipeDetailsPage.module.css';
 import SinglePageMenuAppBar from '../components/SinglePageNavBar';
+import EditRecipe from '../components/EditRecipe';
 
 const RecipeDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  if (!id) {
-    return <p>Error: Recipe ID is missing.</p>;
-  }
-  const { recipe, loading, error } = useRecipe(id);
+  const navigate = useNavigate();
+  const [recipe, setRecipe] = useState<Recipe | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isEditing, setIsEditing] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const goToLastPage = () => {
+    navigate(-1);
+  };
+
+  const refetchRecipeData = async () => {
+    if (!id) return;
+    try {
+      setLoading(true);
+      const fetchedRecipe = await fetchRecipeById(id);
+      setRecipe(fetchedRecipe);
+      setError(null);
+    } catch (err) {
+      setError('Failed to fetch recipe data.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDeleteRecipe = async () => {
+    if (!id) return;
+    try {
+      await deleteRecipe(id);
+      goToLastPage();
+    } catch (error) {
+      alert('Failed to delete recipe');
+    }
+  };
+
+  useEffect(() => {
+    refetchRecipeData();
+  }, [id]);
 
   if (loading) {
     return <p className={styles.message}>Loading...</p>;
@@ -30,14 +66,61 @@ const RecipeDetailsPage: React.FC = () => {
 
   return (
     <>
-    <SinglePageMenuAppBar pageName="Recipe" />
-    <div className={styles.recipeDetails}>
-      <HeroImage imageUrl={recipe.picture || ''} />
-      <RecipeTitle title={recipe.name} />
-      <RecipeRatings value={recipe.rating} />
-      <RecipeIngredients ingredients={recipe.ingredients} />
-      <StepByStepGuide steps={recipe.steps} />
-    </div>
+      <SinglePageMenuAppBar pageName="Recipe" />
+      <div className={`${styles.recipeDetails} ${isEditing ? styles.pushLeft : ''}`}>
+        <HeroImage imageUrl={recipe.picture || ''} />
+        <RecipeTitle title={recipe.name} />
+        <RecipeRatings value={recipe.rating} />
+        <RecipeIngredients ingredients={recipe.ingredients} />
+        <StepByStepGuide steps={recipe.steps} />
+        <div className={styles.buttonContainer}>
+          <Button
+            variant="contained"
+            color="primary"
+            sx={{ width: '48%' }}
+            onClick={() => setIsEditing(true)}
+          >
+            Edit Recipe
+          </Button>
+          <Button
+            variant="contained"
+            color="secondary"
+            sx={{ width: '48%' }}
+            onClick={() => setDeleteDialogOpen(true)}
+          >
+            Delete Recipe
+          </Button>
+        </div>
+      </div>
+      {isEditing && (
+        <EditRecipe
+          recipe={recipe}
+          onClose={() => setIsEditing(false)}
+          onUpdateSuccess={() => {
+            setIsEditing(false);
+            refetchRecipeData();
+          }}
+        />
+      )}
+      <Dialog
+        open={deleteDialogOpen}
+        onClose={() => setDeleteDialogOpen(false)}
+      >
+        <DialogTitle>Confirm Deletion</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            Are you sure you want to delete this recipe? This action cannot be undone.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setDeleteDialogOpen(false)} color="primary">
+            Cancel
+          </Button>
+          <Button onClick={handleDeleteRecipe} color="error" variant="contained">
+            Delete
+          </Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 };

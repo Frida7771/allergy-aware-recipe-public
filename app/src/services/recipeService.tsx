@@ -43,3 +43,35 @@ export const fetchRecipes = async (): Promise<Recipe[]> => {
   }
   return response.json();
 };
+
+/**
+ * Updates an existing recipe.
+ */
+export const updateRecipe = async (recipe: Recipe): Promise<void> => {
+  console.log('Updating recipe:', recipe);
+  const response = await fetch(`http://localhost:${port}/recipes/${recipe.id}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(recipe),
+  });
+  if (!response.ok) {
+    throw new Error('Failed to update the recipe');
+  }
+  console.log('Recipe updated successfully');
+};
+
+/**
+ * Deletes a recipe by its ID.
+ */
+export const deleteRecipe = async (id: string): Promise<void> => {
+  console.log(`Deleting recipe with ID: ${id}`);
+  const response = await fetch(`http://localhost:${port}/recipes/${id}`, {
+    method: 'DELETE',
+  });
+  if (!response.ok) {
+    throw new Error('Failed to delete recipe');
+  }
+  console.log('Recipe deleted successfully');
+};
