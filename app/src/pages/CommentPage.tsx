@@ -53,7 +53,7 @@ const CommentsPage: React.FC<{ recipeId: string }> = ({ recipeId }) => {
 
   return (
     <div className={styles.commentsPage}>
-      {SinglePageMenuAppBar("Comment")}
+      <SinglePageMenuAppBar pageName="Comment" />
       {error && <p className={styles.error}>{error}</p>}
       <CommentList comments={comments} onDelete={handleDeleteComment} />
       <CommentForm onAddComment={handleAddComment} />

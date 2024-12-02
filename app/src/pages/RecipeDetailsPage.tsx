@@ -29,14 +29,16 @@ const RecipeDetailsPage: React.FC = () => {
   }
 
   return (
+    <>
+    <SinglePageMenuAppBar pageName="Recipe" />
     <div className={styles.recipeDetails}>
-      {/* {SinglePageMenuAppBar("Recipe")} */}
       <HeroImage imageUrl={recipe.picture || ''} />
       <RecipeTitle title={recipe.name} />
       <RecipeRatings value={recipe.rating} />
       <RecipeIngredients ingredients={recipe.ingredients} />
       <StepByStepGuide steps={recipe.steps} />
     </div>
+    </>
   );
 };
 

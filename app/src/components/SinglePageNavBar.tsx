@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React from 'react';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
@@ -12,84 +12,93 @@ import { useNavigate } from 'react-router';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { getUserIdFromCookie, signOut } from '../services/userService';
 
-export default function SinglePageMenuAppBar(pageName: String) {
-    const [auth, setAuth] = React.useState(true);
-    const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-    const navigate  = useNavigate();
+interface SinglePageMenuAppBarProps {
+  pageName: string;
+}
 
-    const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
-        setAnchorEl(event.currentTarget);
-    };
+export default function SinglePageMenuAppBar({ pageName }: SinglePageMenuAppBarProps) {
+  const [auth, setAuth] = React.useState(true);
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const navigate = useNavigate();
 
-    const handleClose = () => {
-        setAnchorEl(null);
-    };
-    const gotToLoginPage=()=>{
-        signOut();
-        navigate("/");
-    }
-    const goToUserPage=()=>{
-        const id = getUserIdFromCookie();
-        navigate(`/userprofile/${id}`);
-    }
-    const goToLastPage=()=>{
-        navigate(-1);
-    }
-    
-    return (
-        <Box sx={{ flexGrow: 1 }}>
-        <AppBar position="static">
-            <Toolbar>
-            <IconButton
+  const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const goToLoginPage = () => {
+    signOut();
+    navigate('/');
+  };
+
+  const goToUserPage = () => {
+    const id = getUserIdFromCookie();
+    navigate(`/userprofile/${id}`);
+  };
+
+  const goToLastPage = () => {
+    navigate(-1);
+  };
+
+  return (
+    <Box sx={{ flexGrow: 1 }}>
+      <AppBar position="static">
+        <Toolbar>
+          <IconButton
+            size="large"
+            edge="start"
+            color="inherit"
+            aria-label="return-back-to-home-page"
+            sx={{ mr: 2 }}
+            onClick={goToLastPage}
+          >
+            <ArrowBackIcon />
+          </IconButton>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            {pageName}
+          </Typography>
+          {auth && (
+            <div>
+              <IconButton
                 size="large"
-                edge="start"
+                aria-label="account of current user"
+                aria-controls="menu-appbar"
+                aria-haspopup="true"
+                onClick={handleMenu}
                 color="inherit"
-                aria-label="return-back-to-home-page"
-                sx={{ mr: 2 }}
-                onClick={goToLastPage}
-            >
-                <ArrowBackIcon />
-            </IconButton>
-            <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-                {pageName}
-            </Typography>
-            {auth && (
-                <div>
-                <IconButton
-                    size="large"
-                    aria-label="account of current user"
-                    aria-controls="menu-appbar"
-                    aria-haspopup="true"
-                    onClick={handleMenu}
-                    color="inherit"
-                >
-                    <AccountCircle />
-                </IconButton>
-                <Menu
-                    id="menu-appbar"
-                    anchorEl={anchorEl}
-                    anchorOrigin={{
-                    vertical: 'top',
-                    horizontal: 'right',
-                    }}
-                    keepMounted
-                    transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'right',
-                    }}
-                    open={Boolean(anchorEl)}
-                    onClose={handleClose}
-                >
-                    <MenuItem onClick={goToUserPage}>Profile</MenuItem>
-                    <MenuItem onClick={gotToLoginPage}>Sign out</MenuItem>
-                </Menu>
-                </div>
-            )}
-            {!auth && (
-                <Button color="inherit" onClick={gotToLoginPage}>Login</Button>
-            )}
-            </Toolbar>
-        </AppBar>
-        </Box>
-    );
-    }
+              >
+                <AccountCircle />
+              </IconButton>
+              <Menu
+                id="menu-appbar"
+                anchorEl={anchorEl}
+                anchorOrigin={{
+                  vertical: 'top',
+                  horizontal: 'right',
+                }}
+                keepMounted
+                transformOrigin={{
+                  vertical: 'top',
+                  horizontal: 'right',
+                }}
+                open={Boolean(anchorEl)}
+                onClose={handleClose}
+              >
+                <MenuItem onClick={goToUserPage}>Profile</MenuItem>
+                <MenuItem onClick={goToLoginPage}>Sign out</MenuItem>
+              </Menu>
+            </div>
+          )}
+          {!auth && (
+            <Button color="inherit" onClick={goToLoginPage}>
+              Login
+            </Button>
+          )}
+        </Toolbar>
+      </AppBar>
+    </Box>
+  );
+}
