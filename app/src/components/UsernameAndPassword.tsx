@@ -3,13 +3,15 @@ import InputLabel from '@mui/material/InputLabel';
 import Button from "@mui/material/Button";
 import { useNavigate  } from "react-router-dom";
 import { ChangeEvent, useState } from 'react';
-import { checkUser } from '../services/userService';
+import { checkUser, handleGoogle } from '../services/userService';
 import Input from '@mui/material/Input';
 import { IconButton, InputAdornment } from '@mui/material';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
+import { GoogleOAuthProvider, GoogleLogin, CredentialResponse } from "@react-oauth/google";
 export default function userNameAndPassword(){
     const navigate  = useNavigate();
     const PORT = 3002;
+    const CLIENT_ID = '616961216166-qiirac4k0amtnjl71hp8otgqgohk1uak.apps.googleusercontent.com';
     const [inputUserName, setinputUserName] = useState('');
     const [inputPassword, setinputPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -39,6 +41,22 @@ export default function userNameAndPassword(){
     const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
       event.preventDefault();
     };
+    const handleLoginSuccess = async (credentialResponse: CredentialResponse) => {
+        try {
+            const response = await handleGoogle(credentialResponse, PORT);
+            if(response){
+                console.log('Login successful:', response);
+                navigate("/home"); 
+              }
+          } catch (error) {
+            console.error('Login failed:', error);
+          }
+    };
+    
+    const handleLoginError = () => {
+        console.error("Login Failed");
+    };
+    
     return(
         <>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px"
@@ -75,6 +93,16 @@ export default function userNameAndPassword(){
             </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
                 <Button variant="outlined" onClick = {handleSignUp}>Sign Up</Button>
+            </Box>
+            <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
+                <GoogleOAuthProvider clientId={CLIENT_ID}>
+                    <Button>
+                        <GoogleLogin
+                            onSuccess={handleLoginSuccess}
+                            onError={handleLoginError}
+                        />
+                    </Button>
+                </GoogleOAuthProvider>
             </Box>
         </>
     );

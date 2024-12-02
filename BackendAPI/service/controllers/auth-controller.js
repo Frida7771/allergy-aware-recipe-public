@@ -1,8 +1,11 @@
 import jwt from "jsonwebtoken";
 import * as userService from "../services/user-service.js";
 import { generateJWT } from "../services/auth-service.js";
+import { OAuth2Client } from 'google-auth-library';
 
 const COOKIE = "isUser"
+const CLIENT_ID = '616961216166-qiirac4k0amtnjl71hp8otgqgohk1uak.apps.googleusercontent.com';
+const client = new OAuth2Client(CLIENT_ID);
 
 export const checkUser = async(req, res)=>{
     let username   = req.body.userName;
@@ -22,3 +25,27 @@ export const checkUser = async(req, res)=>{
         res.status(422).json({ "message": "Username / Password is incorrect" });
     });
 }
+export const googleLoginVerify = async (req, res) => {
+    const { token } = req.body;
+    if (!token) {
+        return res.status(400).json({ message: "Token missing" });
+      }
+    console.log(req.body);
+    console.log(token);
+    try {
+      const ticket = await client.verifyIdToken({
+        idToken: token,
+        audience: CLIENT_ID,
+      });
+  
+      const payload = ticket.getPayload();
+      console.log('Google User Payload:', payload);
+  
+      res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+      res.setHeader("Cross-Origin-Embedder-Policy", "require-corp");
+      res.status(200).json({ message: 'Login successful', user: payload });
+    } catch (error) {
+      console.error('Error verifying Google token:', error);
+      res.status(401).json({ message: 'Unauthorized' });
+    }
+  }

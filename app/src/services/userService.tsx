@@ -1,3 +1,4 @@
+import { CredentialResponse } from '@react-oauth/google';
 import Cookies from 'js-cookie';
 
 export const getUserById = async (userId: string, port: number) =>{
@@ -107,3 +108,17 @@ export const saveUpdate = async (fn: string, ln: string, pic: string, userName:s
     console.log(user);
     return user;
 }
+export const handleGoogle = async (credentialResponse : CredentialResponse, port: number) => {
+    const apiUrl = `http://localhost:${port}/login/google`;
+    const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            token: credentialResponse.credential
+        }),
+    });
+
+    const data = await res.json();
+    console.log('Backend Response:', data);
+    return data;
+  };
