@@ -55,11 +55,13 @@ const IngredientPage: React.FC = () => {
     };
 
     return (
+        <>
+        <SinglePageMenuAppBar pageName="Ingredient" />
         <Container maxWidth="md">
             {/* <Typography variant="h4" gutterBottom>
                 Ingredients Manager
             </Typography> */}
-            {SinglePageMenuAppBar("Ingredient")}
+            
             <Stack direction="row" spacing={2}>
                 {ingredients.map((ingredient) => (
                     <Button
@@ -79,6 +81,7 @@ const IngredientPage: React.FC = () => {
                 </Paper>
             )}
         </Container>
+        </>
     );
 };
 
