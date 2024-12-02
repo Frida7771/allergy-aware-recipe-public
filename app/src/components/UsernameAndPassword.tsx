@@ -7,7 +7,7 @@ import { checkUser, handleGoogle } from '../services/userService';
 import Input from '@mui/material/Input';
 import { IconButton, InputAdornment } from '@mui/material';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
-import { GoogleOAuthProvider, GoogleLogin, CredentialResponse } from "@react-oauth/google";
+import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
 export default function userNameAndPassword(){
     const navigate  = useNavigate();
     const PORT = 3002;
@@ -18,8 +18,15 @@ export default function userNameAndPassword(){
         navigate("/home/guest");
     }
     const handleLogin = async() => {
-        if(await checkUser(inputUserName, inputPassword, PORT)){
-            navigate("/home");
+        if(inputUserName == "" || inputPassword == ""){
+            alert('username / password can not be empty');
+        }else{
+            try{
+                await checkUser(inputUserName, inputPassword, PORT)
+                navigate("/home");
+            }catch{
+                alert('username / password is incorrect');
+            }
         }
     }
     const handleUsernameChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -45,6 +52,7 @@ export default function userNameAndPassword(){
             await handleGoogle(credentialResponse, PORT)
             .then(()=>{
                 navigate("/home"); 
+                console.log('Login sucess:');
             });
           } catch (error) {
             console.error('Login failed:', error);

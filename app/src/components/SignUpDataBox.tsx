@@ -40,8 +40,18 @@ export default function SignUpDataBox(){
       event.preventDefault();
     };
     const handleSignUp = async () =>{
-        await signUp(inputFName,inputLName,"user", inputpic,inputUserName,inputPassword, PORT);
-        navigate(`/home`);
+        if(inputUserName == "" || inputUserName == null){
+            alert("Username can not be empty");
+        }else if(inputPassword == "" || inputPassword == null){
+            alert("password can not be empty");
+        }else{
+            try{
+                await signUp(inputFName,inputLName,"user", inputpic,inputUserName,inputPassword, PORT);
+                navigate(`/home`);
+            }catch{
+                console.error("sign up failed");
+            }
+        }
     }
     const handleCancel = ()=>{
         navigate("/");

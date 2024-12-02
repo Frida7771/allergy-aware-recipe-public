@@ -38,12 +38,6 @@ export const googleLoginVerify = async (req, res) => {
   
       const payload = ticket.getPayload();
       console.log('Google User Payload:', payload);
-      res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
-        res.setHeader("Cross-Origin-Embedder-Policy", "credentialless");
-        res.setHeader("Access-Control-Allow-Origin", "http://localhost:5173"); // Adjust to your frontend URL
-        res.setHeader("Access-Control-Allow-Credentials", "true");
-        res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
-        res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
       res.status(200).json({ message: 'Login successful', user: payload });
     } catch (error) {
       console.error('Error verifying Google token:', error);
