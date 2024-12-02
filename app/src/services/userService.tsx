@@ -116,7 +116,8 @@ export const handleGoogle = async (credentialResponse : CredentialResponse, port
         body: JSON.stringify({
             token: credentialResponse.credential
         }),
-    });
+        credentials: 'include'
+    })
 
     const data = await res.json();
     console.log('Backend Response:', data);

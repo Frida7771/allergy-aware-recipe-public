@@ -11,7 +11,6 @@ import { GoogleOAuthProvider, GoogleLogin, CredentialResponse } from "@react-oau
 export default function userNameAndPassword(){
     const navigate  = useNavigate();
     const PORT = 3002;
-    const CLIENT_ID = '616961216166-qiirac4k0amtnjl71hp8otgqgohk1uak.apps.googleusercontent.com';
     const [inputUserName, setinputUserName] = useState('');
     const [inputPassword, setinputPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -43,11 +42,10 @@ export default function userNameAndPassword(){
     };
     const handleLoginSuccess = async (credentialResponse: CredentialResponse) => {
         try {
-            const response = await handleGoogle(credentialResponse, PORT);
-            if(response){
-                console.log('Login successful:', response);
+            await handleGoogle(credentialResponse, PORT)
+            .then(()=>{
                 navigate("/home"); 
-              }
+            });
           } catch (error) {
             console.error('Login failed:', error);
           }
@@ -95,14 +93,10 @@ export default function userNameAndPassword(){
                 <Button variant="outlined" onClick = {handleSignUp}>Sign Up</Button>
             </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
-                <GoogleOAuthProvider clientId={CLIENT_ID}>
-                    <Button>
-                        <GoogleLogin
-                            onSuccess={handleLoginSuccess}
-                            onError={handleLoginError}
-                        />
-                    </Button>
-                </GoogleOAuthProvider>
+                <GoogleLogin
+                    onSuccess={handleLoginSuccess}
+                    onError={handleLoginError}
+                />
             </Box>
         </>
     );
