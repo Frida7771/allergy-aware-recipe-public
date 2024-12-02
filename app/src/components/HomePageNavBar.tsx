@@ -23,9 +23,6 @@ export default function MenuAppBar(isGuest: boolean) {
     const handleClose = () => {
         setAnchorEl(null);
     };
-    const gotToRecipePage=()=>{
-        navigate("/recipe");
-    }
     const gotToCommentPage=()=>{
         navigate("/comment");
     }
@@ -59,11 +56,6 @@ export default function MenuAppBar(isGuest: boolean) {
                 Home
             </Typography>
             <Box sx={{ flexGrow: 100, display: { xs: 'none', md: 'flex' } }}>
-                <Button 
-                    onClick={gotToRecipePage} 
-                    sx={{ my: 3, color: 'white', display: 'block' }}>
-                        Recipe
-                </Button>
 
                 <Button 
                     onClick={gotToCommentPage} 
