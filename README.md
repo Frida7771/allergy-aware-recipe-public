@@ -192,3 +192,17 @@ Implementing the Recipe APIs was a valuable learning experience in creating reli
 2.  **Run project** `cd` to BackendAPI folder and run  `node server.js`
    
 3. **Test** Using postman collection in `docs/postman`
+
+## Assignment 10
+### Overview
+This assignment focuses on implementing the user interface for select use cases of the Recipe Sharing Platform, a critical part of our final project. The primary objective is to enhance our understanding of React.js and front-end development, integrating backend REST APIs for seamless data persistence and interactivity.
+
+We will utilize modern front-end tools and libraries to create a responsive and interactive UI. Each team member is responsible for developing specific UI components, ensuring modularity, reusability, and adherence to React.js best practices.
+
+### Front End Implementation
+#### Recipe
+Users can add recipe from Home page using the + sign at the bottom right of the page. A pop up window will appear and user can add information of the recipe. By clicking recipe card on home page, users get into a detailed page of a recipe. On this page, users can view the rating,ingredients, Steps of the recipe. They can also choose to update the recipe or delete the recipe using the bottom at the end of recipe page. If the choose to edit the recipe, a diaglog component will appear from the right side of the viewport to guide the user through the update process. If a recipe is deleted, user will be navigated back to the previous page.
+
+## Run Instructions
+1. At project root, `npm run install-all`
+2. At project root, `npm start`
