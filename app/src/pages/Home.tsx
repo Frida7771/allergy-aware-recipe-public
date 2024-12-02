@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import NavBar from "../components/HomePageNavBar";
 import FloatingButton from "../components/FloatingButton";
 import RecipeModal from "../components/RecipeModal";
+import RecipeBoard from "../components/RecipeBoard";
 import { useRecipeSubmitHandler } from "../hooks/useRecipeSubmitHandler";
 import { isSignIn } from "../services/userService";
 import { useNavigate } from 'react-router';
@@ -25,6 +26,7 @@ const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
     <>
       {NavBar(isGuest)}
       <FloatingButton onClick={handleOpenModal} />
+      <RecipeBoard />
       <RecipeModal
         open={isModalOpen}
         onClose={handleCloseModal}

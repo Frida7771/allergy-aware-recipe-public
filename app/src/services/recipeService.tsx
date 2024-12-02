@@ -31,3 +31,15 @@ export const createRecipe = async (recipe: Recipe): Promise<void> => {
   }
   console.log('Recipe created successfully');
 };
+
+/**
+ * Fetches all recipes.
+ */
+export const fetchRecipes = async (): Promise<Recipe[]> => {
+  console.log('Fetching all recipes');
+  const response = await fetch(`http://localhost:${port}/recipes`);
+  if (!response.ok) {
+    throw new Error('Failed to fetch recipes');
+  }
+  return response.json();
+};

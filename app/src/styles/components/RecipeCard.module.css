@@ -1,0 +1,15 @@
+.card {
+    width: 100%;
+    max-width: 300px;
+    margin: 10px;
+  }
+  
+  .image {
+    object-fit: cover;
+  }
+  
+  .title {
+    font-weight: bold;
+    text-align: center;
+  }
+  
