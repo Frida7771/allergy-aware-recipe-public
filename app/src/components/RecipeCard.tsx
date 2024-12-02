@@ -6,7 +6,7 @@ interface RecipeCardProps {
     name: string;
     picture?: string;
     rating?: number;
-    onClick: () => void; 
+    onClick: () => void;
 }
 
 const RecipeCard: React.FC<RecipeCardProps> = ({ name, picture, rating, onClick }) => {
@@ -21,11 +21,13 @@ const RecipeCard: React.FC<RecipeCardProps> = ({ name, picture, rating, onClick 
                     className={styles.image}
                 />
             )}
-            <CardContent>
+            <CardContent className={styles.cardContent}>
                 <Typography variant="h6" className={styles.title}>
                     {name}
                 </Typography>
-                {rating !== undefined && <Rating value={rating} readOnly />}
+                {rating !== undefined && (
+                    <Rating value={rating} readOnly className={styles.centeredRating} />
+                )}
             </CardContent>
         </Card>
     );
