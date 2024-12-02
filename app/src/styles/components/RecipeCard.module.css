@@ -1,15 +1,25 @@
 .card {
-    width: 100%;
-    max-width: 300px;
-    margin: 10px;
-  }
-  
-  .image {
-    object-fit: cover;
-  }
-  
-  .title {
-    font-weight: bold;
-    text-align: center;
-  }
-  
+  width: 100%;
+  max-width: 300px;
+  margin: 10px;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.title {
+  font-weight: bold;
+  text-align: center;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;  
+}
+
+.centeredRating {
+  margin-top: 8px;  
+}
