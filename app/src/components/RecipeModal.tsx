@@ -43,14 +43,16 @@ const RecipeModal: React.FC<RecipeModalProps> = ({ open, onClose, onSubmit }) =>
           boxShadow: 24,
           maxWidth: 600,
           mx: "auto",
-          position: "relative", // Ensure positioning is relative to this Box
+          position: "relative",
+          maxHeight: "90vh", 
+          overflowY: "auto", // Enable vertical scrolling if content overflows
         }}
       >
         <IconButton
           aria-label="close"
           onClick={onClose}
           sx={{
-            position: "absolute", // Position relative to the Box
+            position: "absolute",
             top: 8,
             right: 8,
           }}
