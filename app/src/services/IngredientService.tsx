@@ -2,7 +2,7 @@ import axios from 'axios';
 import { Allergen } from '../models/Allergen';
 import {Ingredient} from '../models/Ingredient';
 
-const BASE_URL = 'http://localhost:3000/api'; // 替换为你的后端地址
+const BASE_URL = 'http://localhost:3002/api'; // 替换为你的后端地址
 
 export const fetchIngredients = async (): Promise<Ingredient[]> => {
     const response = await axios.get(`${BASE_URL}/ingredients`);
