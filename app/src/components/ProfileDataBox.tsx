@@ -63,7 +63,7 @@ export default function ProfileBox(){
         <>
             <Box display="flex" justifyContent="center" alignItems="center" marginTop="50px">
                 <Paper variant="outlined">
-                    <img src={pw} alt="Loading" />
+                    <img src={pc} alt="Loading" />
                 </Paper>
             </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
