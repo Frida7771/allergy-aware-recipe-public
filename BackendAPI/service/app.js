@@ -9,7 +9,7 @@ const initialize = (app) => {
     app.use(cors({
         origin: 'http://localhost:5173',
         credentials: true,
-        methods: ["GET", "POST"],
+        methods: ["GET", "POST", "PUT", "DELETE"],
     }));
     app.use((req, res, next) => {
         res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');

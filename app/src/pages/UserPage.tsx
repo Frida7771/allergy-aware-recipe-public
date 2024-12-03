@@ -13,7 +13,7 @@ export default function UserPage(){
     }
     return(
         <>
-            {SinglePageMenuAppBar("User")}
+            <SinglePageMenuAppBar pageName="Recipe"/>
             {ProfileDataBox()}
         </>
     );
