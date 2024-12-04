@@ -6,6 +6,9 @@ import RecipeBoard from "../components/RecipeBoard";
 import { useRecipeSubmitHandler } from "../hooks/useRecipeSubmitHandler";
 import { isSignIn } from "../services/userService";
 import { useNavigate } from 'react-router';
+import { useSelector } from "react-redux";
+import { RootState } from '../services/store';
+
 
 const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -13,6 +16,9 @@ const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
     setIsModalOpen(false);
   });
   const navigate  = useNavigate();
+  const authenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
+
+
   if(isSignIn() == false && isGuest == false){
     useEffect(() => {
       navigate('/');
@@ -25,7 +31,7 @@ const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
   return (
     <>
       {NavBar(isGuest)}
-      <FloatingButton onClick={handleOpenModal} />
+      {authenticated && <FloatingButton onClick={handleOpenModal} />}
       <RecipeBoard />
       <RecipeModal
         open={isModalOpen}
