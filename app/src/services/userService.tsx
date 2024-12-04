@@ -24,6 +24,19 @@ export function getUserIdFromCookie(){
     }).join(''));    
     return JSON.parse(jsonPayload)["userId"];
 }
+
+export function getUserNameFromCookie(){
+    var cookie = getCookie( "isUser" );
+    if(cookie === undefined){
+        return;
+    }
+    const base64Url = cookie.split('.')[1];
+    var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    var jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));    
+    return JSON.parse(jsonPayload)["username"];
+}
 export function getCookie( cname: string ) {
     let cookie = Cookies.get(cname);
     if(cookie === undefined){

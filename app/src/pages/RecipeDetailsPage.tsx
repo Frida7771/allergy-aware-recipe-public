@@ -13,6 +13,8 @@ import SinglePageMenuAppBar from '../components/SinglePageNavBar';
 import EditRecipe from '../components/EditRecipe';
 import ShareButton from '../components/FuguWebShareButton';
 import SocialMediaShare from '../components/SocialMediaShare';
+import { useSelector } from 'react-redux';
+import { RootState } from '../services/store';
 
 const RecipeDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -25,6 +27,7 @@ const RecipeDetailsPage: React.FC = () => {
   const goToLastPage = () => {
     navigate(-1);
   };
+  const userid = useSelector((state: RootState) => state.auth.user?.userid);
 
   const refetchRecipeData = async () => {
     if (!id) return;
@@ -84,28 +87,32 @@ const RecipeDetailsPage: React.FC = () => {
         <RecipeTitle title={recipe.name} />
         <RecipeRatings value={recipe.rating} />
         <div className={styles.shareContainer}>
-          <SocialMediaShare />
-          <ShareButton />
+          <SocialMediaShare title={document.title}/>
+          <ShareButton title={document.title}/>
         </div>
         <RecipeIngredients ingredients={recipe.ingredients} />
         <StepByStepGuide steps={recipe.steps} />
         <div className={styles.buttonContainer}>
-          <Button
-            variant="contained"
-            color="primary"
-            sx={{ width: '48%' }}
-            onClick={() => setIsEditing(true)}
-          >
-            Edit Recipe
-          </Button>
-          <Button
-            variant="contained"
-            color="secondary"
-            sx={{ width: '48%' }}
-            onClick={() => setDeleteDialogOpen(true)}
-          >
-            Delete Recipe
-          </Button>
+          {userid === recipe.creator && (
+            <>
+              <Button
+                variant="contained"
+                color="primary"
+                sx={{ width: '48%' }}
+                onClick={() => setIsEditing(true)}
+              >
+                Edit Recipe
+              </Button>
+              <Button
+                variant="contained"
+                color="secondary"
+                sx={{ width: '48%' }}
+                onClick={() => setDeleteDialogOpen(true)}
+              >
+                Delete Recipe
+              </Button>
+            </>
+          )}
         </div>
       </div>
       {isEditing && (

@@ -11,6 +11,8 @@ import { Button } from '@mui/material';
 import { useNavigate } from 'react-router';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { getUserIdFromCookie, signOut } from '../services/userService';
+import { useDispatch } from 'react-redux';
+import { logout } from '../services/authSlice';
 
 interface SinglePageMenuAppBarProps {
   pageName: string;
@@ -20,6 +22,7 @@ export default function SinglePageMenuAppBar({ pageName }: SinglePageMenuAppBarP
   const [auth, setAuth] = React.useState(true);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -31,6 +34,7 @@ export default function SinglePageMenuAppBar({ pageName }: SinglePageMenuAppBarP
 
   const goToLoginPage = () => {
     signOut();
+    dispatch(logout());
     navigate('/');
   };
 

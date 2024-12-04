@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 import InputLabel from '@mui/material/InputLabel';
 import Button from "@mui/material/Button";
-import { useNavigate  } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { ChangeEvent, useState } from 'react';
 import { checkUser, handleGoogle } from '../services/userService';
 import Input from '@mui/material/Input';
@@ -12,9 +12,11 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { login } from '../services/authSlice';
 import { RootState } from '../services/store';
+import { getUserIdFromCookie, getUserNameFromCookie } from '../services/userService';
+
 
 export default function UserNameAndPassword() {
-    const navigate  = useNavigate();
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     useSelector((state: RootState) => state.auth);
 
@@ -27,14 +29,22 @@ export default function UserNameAndPassword() {
         navigate("/home/guest");
     };
 
-    const handleLogin = async() => {
-        if(inputUserName === "" || inputPassword === "") {
+    const handleLogin = async () => {
+        if (inputUserName === "" || inputPassword === "") {
             alert('Username / password cannot be empty');
         } else {
             try {
                 await checkUser(inputUserName, inputPassword, PORT);
-                // Dispatch login action on success
-                dispatch(login({ username: inputUserName, password: '' }));
+                // Fetch userId and userName from cookies after successful login
+                const userId = getUserIdFromCookie();
+                const userName = getUserNameFromCookie();
+
+                if (userId && userName) {
+                    // Dispatch login action with fetched values
+                    dispatch(login({ username: userName, userid: userId, password: "" }));
+                } else {
+                    console.error("Failed to retrieve userId or userName from cookies.");
+                }
                 navigate("/home");
             } catch {
                 alert('Username / password is incorrect');
@@ -68,7 +78,7 @@ export default function UserNameAndPassword() {
         try {
             await handleGoogle(credentialResponse, PORT).then(() => {
                 // Dispatch login action on success
-                dispatch(login({ username: 'Google User', password: credentialResponse.clientId! }));
+                dispatch(login({ username: 'Google User', userid: "", password: credentialResponse.clientId! }));
                 navigate("/home");
                 console.log('Login success');
             });

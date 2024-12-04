@@ -10,7 +10,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google'
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { login } from './services/authSlice';
-import { getUserIdFromCookie } from './services/userService';
+import { getUserIdFromCookie, getUserNameFromCookie } from './services/userService';
 
 const CLIENT_ID = '616961216166-qiirac4k0amtnjl71hp8otgqgohk1uak.apps.googleusercontent.com';
 function App() {
@@ -18,8 +18,9 @@ function App() {
 
   useEffect(() => {
     const userId = getUserIdFromCookie();
-    if (userId) {
-      dispatch(login({ username: userId, password: '' })); 
+    const userName = getUserNameFromCookie();
+    if (userId && userName) {
+      dispatch(login({ username: userName, userid: userId, password: "" })); 
     }
   }, [dispatch]);
   return (

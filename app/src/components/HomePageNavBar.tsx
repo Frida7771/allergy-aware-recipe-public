@@ -11,11 +11,14 @@ import Menu from '@mui/material/Menu';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router';
 import { getUserIdFromCookie, signOut } from '../services/userService';
+import { useDispatch } from 'react-redux';
+import { logout } from '../services/authSlice';
 
 export default function MenuAppBar(isGuest: boolean) {
     const [auth, setAuth] = React.useState(!isGuest);
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
     const navigate  = useNavigate();
+    const dispatch = useDispatch();
     const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);
     };
@@ -31,6 +34,7 @@ export default function MenuAppBar(isGuest: boolean) {
     }
     const gotToLoginPage=()=>{
         signOut();
+        dispatch(logout());
         navigate("/");
     }
     const goToUserPage=()=>{

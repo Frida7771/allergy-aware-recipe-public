@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 interface AuthState {
   isAuthenticated: boolean;
-  user: { username: string; password: string } | null;
+  user: { username: string; userid: string; password:string } | null;
 }
 
 const initialState: AuthState = {
@@ -14,7 +14,7 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    login: (state, action: PayloadAction<{ username: string; password: string }>) => {
+    login: (state, action: PayloadAction<{ username: string; userid: string; password:string }>) => {
       state.isAuthenticated = true;
       state.user = action.payload;
     },
