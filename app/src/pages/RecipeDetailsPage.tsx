@@ -44,6 +44,7 @@ const RecipeDetailsPage: React.FC = () => {
       await deleteRecipe(id);
       goToLastPage();
     } catch (error) {
+      setDeleteDialogOpen(false);
       alert('Failed to delete recipe');
     }
   };

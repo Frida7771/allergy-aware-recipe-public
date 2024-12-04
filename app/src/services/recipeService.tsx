@@ -24,6 +24,7 @@ export const createRecipe = async (recipe: Recipe): Promise<void> => {
     headers: {
       'Content-Type': 'application/json',
     },
+    credentials: 'include',
     body: JSON.stringify(recipe),
   });
   if (!response.ok) {
@@ -54,6 +55,7 @@ export const updateRecipe = async (recipe: Recipe): Promise<void> => {
     headers: {
       'Content-Type': 'application/json',
     },
+    credentials: 'include',
     body: JSON.stringify(recipe),
   });
   if (!response.ok) {
@@ -69,6 +71,7 @@ export const deleteRecipe = async (id: string): Promise<void> => {
   console.log(`Deleting recipe with ID: ${id}`);
   const response = await fetch(`http://localhost:${port}/recipes/${id}`, {
     method: 'DELETE',
+    credentials: 'include',
   });
   if (!response.ok) {
     throw new Error('Failed to delete recipe');

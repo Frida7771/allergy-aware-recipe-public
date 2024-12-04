@@ -1,5 +1,6 @@
 import Recipe from "../models/recipe.js";
 
+
 /**
  * Get all recipes from the database
  */
@@ -44,9 +45,8 @@ export const createRecipe = async (recipeData) => {
 export const updateRecipe = async (recipeId, updateData) => {
     try {
         // Remove immutable fields from the updateData
-        const {id, creator, creationTime, lastModifiedTime, ...allowedUpdates } = updateData;
+        const { id, creator, creationTime, lastModifiedTime, ...allowedUpdates } = updateData;
         const updatedRecipe = await Recipe.findByIdAndUpdate(recipeId, allowedUpdates, { new: true });
-        // const updatedRecipe = await Recipe.findByIdAndUpdate(recipeId, updateData, { new: true });
         if (!updatedRecipe) {
             throw new Error("Recipe not found");
         }
@@ -69,3 +69,17 @@ export const deleteRecipe = async (recipeId) => {
         throw new Error(`Error deleting recipe with ID ${recipeId}: ${error.message}`);
     }
 };
+
+/**
+ * Verify that the user owns the recipe
+ */
+export async function verifyRecipeOwnership(recipeId, userId) {
+    const recipe = await Recipe.findById(recipeId);
+    if (!recipe) {
+        throw new Error("Recipe not found");
+    }
+    if (recipe.author.toString() !== userId) {
+        throw new Error("Forbidden: You do not own this recipe");
+    }
+    return recipe;
+}
