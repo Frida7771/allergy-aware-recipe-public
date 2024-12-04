@@ -11,6 +11,8 @@ import { Recipe } from '../models/Recipe';
 import styles from '../styles/RecipeDetailsPage.module.css';
 import SinglePageMenuAppBar from '../components/SinglePageNavBar';
 import EditRecipe from '../components/EditRecipe';
+import ShareButton from '../components/FuguWebShareButton';
+import SocialMediaShare from '../components/SocialMediaShare';
 
 const RecipeDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -53,6 +55,15 @@ const RecipeDetailsPage: React.FC = () => {
     refetchRecipeData();
   }, [id]);
 
+  // set the document title to the recipe name
+  useEffect(() => {
+    if (recipe) {
+      document.title = `Flavor Lab - ${recipe.name}`;
+    } else {
+      document.title = 'Flavor Lab';
+    }
+  }, [recipe]);
+
   if (loading) {
     return <p className={styles.message}>Loading...</p>;
   }
@@ -72,6 +83,10 @@ const RecipeDetailsPage: React.FC = () => {
         <HeroImage imageUrl={recipe.picture || ''} />
         <RecipeTitle title={recipe.name} />
         <RecipeRatings value={recipe.rating} />
+        <div className={styles.shareContainer}>
+          <SocialMediaShare />
+          <ShareButton />
+        </div>
         <RecipeIngredients ingredients={recipe.ingredients} />
         <StepByStepGuide steps={recipe.steps} />
         <div className={styles.buttonContainer}>

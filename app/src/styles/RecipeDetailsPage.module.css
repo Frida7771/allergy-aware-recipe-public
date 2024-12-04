@@ -26,3 +26,8 @@
   margin-top: 24px;
   width: 100%;
 }
+
+.shareContainer {
+  display: flex;
+  align-items: center;
+}
