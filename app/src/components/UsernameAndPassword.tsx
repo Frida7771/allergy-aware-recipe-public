@@ -9,67 +9,85 @@ import { IconButton, InputAdornment } from '@mui/material';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
 import { useTranslation } from 'react-i18next';
-export default function userNameAndPassword(){
+import { useDispatch, useSelector } from 'react-redux';
+import { login } from '../services/authSlice';
+import { RootState } from '../services/store';
+
+export default function UserNameAndPassword() {
     const navigate  = useNavigate();
+    const dispatch = useDispatch();
+    useSelector((state: RootState) => state.auth);
+
     const PORT = 3002;
-    const [inputUserName, setinputUserName] = useState('');
-    const [inputPassword, setinputPassword] = useState('');
+    const [inputUserName, setInputUserName] = useState('');
+    const [inputPassword, setInputPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
-    const gotToHomePage=()=>{
+
+    const gotToHomePage = () => {
         navigate("/home/guest");
-    }
+    };
+
     const handleLogin = async() => {
-        if(inputUserName == "" || inputPassword == ""){
-            alert('username / password can not be empty');
-        }else{
-            try{
-                await checkUser(inputUserName, inputPassword, PORT)
+        if(inputUserName === "" || inputPassword === "") {
+            alert('Username / password cannot be empty');
+        } else {
+            try {
+                await checkUser(inputUserName, inputPassword, PORT);
+                // Dispatch login action on success
+                dispatch(login({ username: inputUserName, password: inputPassword }));
                 navigate("/home");
-            }catch{
-                alert('username / password is incorrect');
+            } catch {
+                alert('Username / password is incorrect');
             }
         }
-    }
+    };
+
     const handleUsernameChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setinputUserName(event.target.value);
+        setInputUserName(event.target.value);
     };
+
     const handlePasswordChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setinputPassword(event.target.value);
+        setInputPassword(event.target.value);
     };
-    const handleSignUp = ()=>{
-            navigate("/user");
+
+    const handleSignUp = () => {
+        navigate("/user");
     };
+
     const handleClickShowPassword = () => setShowPassword((show) => !show);
-  
+
     const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
-      event.preventDefault();
+        event.preventDefault();
     };
-  
+
     const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
-      event.preventDefault();
+        event.preventDefault();
     };
+
     const handleLoginSuccess = async (credentialResponse: CredentialResponse) => {
         try {
-            await handleGoogle(credentialResponse, PORT)
-            .then(()=>{
-                navigate("/home"); 
-                console.log('Login sucess:');
+            await handleGoogle(credentialResponse, PORT).then(() => {
+                // Dispatch login action on success
+                dispatch(login({ username: 'Google User', password: credentialResponse.clientId! }));
+                navigate("/home");
+                console.log('Login success');
             });
-          } catch (error) {
+        } catch (error) {
             console.error('Login failed:', error);
-          }
+        }
     };
-    
+
     const handleLoginError = () => {
         console.error("Login Failed");
     };
 
     const { t, i18n } = useTranslation();
+
     const changeLanguage = (lng: string) => {
-        i18n.changeLanguage(lng); // Changes the current language
+        i18n.changeLanguage(lng);
     };
-    
-    return(
+
+    return (
         <>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
                 <button onClick={() => changeLanguage('en')}>English</button>
@@ -79,45 +97,43 @@ export default function userNameAndPassword(){
                 <h1>{t('welcome')}</h1>
             </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px"
-            component="form" sx={{ '& .MuiTextField-root': { m: 1, width: '25ch' } }}noValidate autoComplete="off">
+                component="form" sx={{ '& .MuiTextField-root': { m: 1, width: '25ch' } }} noValidate autoComplete="off">
                 <InputLabel htmlFor="username">{t('username')}</InputLabel>
-                <Input required id="username" aria-required value={inputUserName} onChange={event=>handleUsernameChange(event)} />
+                <Input required id="username" aria-required value={inputUserName} onChange={handleUsernameChange} />
             </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px"
-            component="form" sx={{ '& .MuiTextField-root': { m: 1, width: '25ch' } }}noValidate autoComplete="off">
-                <InputLabel htmlFor="username">{t('password')}&nbsp; &nbsp; </InputLabel>
-                            <Input
-                                id="outlined-adornment-password"
-                                type={showPassword ? 'text' : 'password'}
-                                onChange={handlePasswordChange}
-                                endAdornment={
-                                    <InputAdornment position="end">
-                                        <IconButton
-                                            aria-label={showPassword ? 'hide the password' : 'display the password'}
-                                            onClick={handleClickShowPassword}
-                                            onMouseDown={handleMouseDownPassword}
-                                            onMouseUp={handleMouseUpPassword}
-                                            edge="end">
-                                            {showPassword ? <VisibilityOff /> : <Visibility />}
-                                        </IconButton>
-                                    </InputAdornment>
-                                    }
-                            />
-            </Box>
-            <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
-                <Button variant="outlined" onClick = {handleLogin}>{t('login')}</Button>
-            </Box>
-            <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
-                <Button variant="outlined" onClick = {gotToHomePage}>{t('guest')}</Button>
-            </Box>
-            <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
-                <Button variant="outlined" onClick = {handleSignUp}>{t('signup')}</Button>
-            </Box>
-            <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
-                <GoogleLogin
-                    onSuccess={handleLoginSuccess}
-                    onError={handleLoginError}
+                component="form" sx={{ '& .MuiTextField-root': { m: 1, width: '25ch' } }} noValidate autoComplete="off">
+                <InputLabel htmlFor="password">{t('password')}</InputLabel>
+                <Input
+                    id="outlined-adornment-password"
+                    type={showPassword ? 'text' : 'password'}
+                    value={inputPassword}
+                    onChange={handlePasswordChange}
+                    endAdornment={
+                        <InputAdornment position="end">
+                            <IconButton
+                                aria-label={showPassword ? 'hide the password' : 'display the password'}
+                                onClick={handleClickShowPassword}
+                                onMouseDown={handleMouseDownPassword}
+                                onMouseUp={handleMouseUpPassword}
+                                edge="end">
+                                {showPassword ? <VisibilityOff /> : <Visibility />}
+                            </IconButton>
+                        </InputAdornment>
+                    }
                 />
+            </Box>
+            <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
+                <Button variant="outlined" onClick={handleLogin}>{t('login')}</Button>
+            </Box>
+            <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
+                <Button variant="outlined" onClick={gotToHomePage}>{t('guest')}</Button>
+            </Box>
+            <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
+                <Button variant="outlined" onClick={handleSignUp}>{t('signup')}</Button>
+            </Box>
+            <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
+                <GoogleLogin onSuccess={handleLoginSuccess} onError={handleLoginError} />
             </Box>
         </>
     );
