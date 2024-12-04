@@ -34,7 +34,7 @@ export default function UserNameAndPassword() {
             try {
                 await checkUser(inputUserName, inputPassword, PORT);
                 // Dispatch login action on success
-                dispatch(login({ username: inputUserName, password: inputPassword }));
+                dispatch(login({ username: inputUserName, password: '' }));
                 navigate("/home");
             } catch {
                 alert('Username / password is incorrect');
