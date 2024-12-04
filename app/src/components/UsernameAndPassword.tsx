@@ -8,6 +8,7 @@ import Input from '@mui/material/Input';
 import { IconButton, InputAdornment } from '@mui/material';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
+import { useTranslation } from 'react-i18next';
 export default function userNameAndPassword(){
     const navigate  = useNavigate();
     const PORT = 3002;
@@ -62,17 +63,29 @@ export default function userNameAndPassword(){
     const handleLoginError = () => {
         console.error("Login Failed");
     };
+
+    const { t, i18n } = useTranslation();
+    const changeLanguage = (lng: string) => {
+        i18n.changeLanguage(lng); // Changes the current language
+    };
     
     return(
         <>
+            <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
+                <button onClick={() => changeLanguage('en')}>English</button>
+                <button onClick={() => changeLanguage('es')}>Español</button>
+            </Box>
+            <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
+                <h1>{t('welcome')}</h1>
+            </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px"
             component="form" sx={{ '& .MuiTextField-root': { m: 1, width: '25ch' } }}noValidate autoComplete="off">
-                <InputLabel htmlFor="username">Username:</InputLabel>
+                <InputLabel htmlFor="username">{t('username')}</InputLabel>
                 <Input required id="username" aria-required value={inputUserName} onChange={event=>handleUsernameChange(event)} />
             </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px"
             component="form" sx={{ '& .MuiTextField-root': { m: 1, width: '25ch' } }}noValidate autoComplete="off">
-                <InputLabel htmlFor="username">Password:&nbsp; &nbsp; </InputLabel>
+                <InputLabel htmlFor="username">{t('password')}&nbsp; &nbsp; </InputLabel>
                             <Input
                                 id="outlined-adornment-password"
                                 type={showPassword ? 'text' : 'password'}
@@ -92,13 +105,13 @@ export default function userNameAndPassword(){
                             />
             </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
-                <Button variant="outlined" onClick = {handleLogin}>Login</Button>
+                <Button variant="outlined" onClick = {handleLogin}>{t('login')}</Button>
             </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
-                <Button variant="outlined" onClick = {gotToHomePage}>Continue as Guest</Button>
+                <Button variant="outlined" onClick = {gotToHomePage}>{t('guest')}</Button>
             </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
-                <Button variant="outlined" onClick = {handleSignUp}>Sign Up</Button>
+                <Button variant="outlined" onClick = {handleSignUp}>{t('signup')}</Button>
             </Box>
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
                 <GoogleLogin
