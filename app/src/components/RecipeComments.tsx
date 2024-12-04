@@ -1,24 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Button, TextField } from '@mui/material';
+import { addComment } from '../services/CommentService';
 import { Comment } from '../models/comment';
-import { fetchCommentsByRecipeId, addComment, deleteComment } from '../services/CommentService'
-import styles from '../styles/RecipeComments.module.css';
+import { fetchCommentsByRecipeId } from '../services/CommentService';
 
-interface RecipeCommentsProps {
-  recipeId: string;
-  creator: string; // This would come from the logged-in user's info
-}
-
-const RecipeComments: React.FC<RecipeCommentsProps> = ({ recipeId, creator }) => {
+const RecipeComments: React.FC<{ recipeId: string }> = ({ recipeId }) => {
   const [comments, setComments] = useState<Comment[]>([]);
-  const [newComment, setNewComment] = useState<string>('');
-  
+  const [content, setContent] = useState<string>(''); // Declare 'content' state
+  const [error, setError] = useState<string | null>(null);
+
+  // Load existing comments
   const loadComments = async () => {
     try {
-      const fetchedComments = await fetchCommentsByRecipeId(recipeId);
-      setComments(fetchedComments);
-    } catch (err) {
-      console.error('Failed to fetch comments:', err);
+      const data = await fetchCommentsByRecipeId(recipeId);
+      setComments(data);
+    } catch {
+      setError('Failed to fetch comments.');
     }
   };
 
@@ -27,62 +23,44 @@ const RecipeComments: React.FC<RecipeCommentsProps> = ({ recipeId, creator }) =>
   }, [recipeId]);
 
   const handleAddComment = async () => {
-    if (!newComment) return;
-
-    const comment: Comment = {
-      id: Date.now().toString(),
-      recipeId,
-      creator,
-      creationTime: new Date().toISOString(),
-      content: newComment,
-    };
+    if (!content.trim()) {
+      setError('Content cannot be empty');
+      return;
+    }
 
     try {
-      await addComment(comment);
-      setNewComment('');
-      loadComments(); // Reload comments after adding one
+      // Pass both recipeId and content to the addComment function
+      await addComment(recipeId, content);
+
+      // Clear content and reload comments
+      setContent('');
+      loadComments();
+      setError(null); // Clear any previous errors
     } catch (err) {
+      setError('Failed to add comment');
       console.error('Failed to add comment:', err);
     }
   };
 
-  const handleDeleteComment = async (commentId: string) => {
-    try {
-      await deleteComment(commentId);
-      loadComments(); // Reload comments after deletion
-    } catch (err) {
-      console.error('Failed to delete comment:', err);
-    }
-  };
-
   return (
-    <div className={styles.commentSection}>
-      <h3>Comments</h3>
-      <div className={styles.commentList}>
+    <div>
+      {/* Comment form */}
+      <textarea
+        value={content}
+        onChange={(e) => setContent(e.target.value)}
+        placeholder="Add a comment"
+      />
+      <button onClick={handleAddComment}>Add Comment</button>
+
+      {error && <p style={{ color: 'red' }}>{error}</p>}
+
+      {/* Comment list */}
+      <div>
         {comments.map((comment) => (
-          <div key={comment.id} className={styles.comment}>
-            <p><strong>{comment.creator}</strong> - {new Date(comment.creationTime).toLocaleString()}</p>
-            <p>{comment.content}</p>
-            {comment.creator === creator && (
-              <Button variant="outlined" color="error" onClick={() => handleDeleteComment(comment.id)}>
-                Delete
-              </Button>
-            )}
+          <div key={comment.id}>
+            <p>{comment.creator}: {comment.content}</p>
           </div>
         ))}
-      </div>
-      <div className={styles.addComment}>
-        <TextField
-          label="Add a Comment"
-          value={newComment}
-          onChange={(e) => setNewComment(e.target.value)}
-          fullWidth
-          multiline
-          rows={4}
-        />
-        <Button variant="contained" color="primary" onClick={handleAddComment}>
-          Submit Comment
-        </Button>
       </div>
     </div>
   );

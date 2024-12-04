@@ -17,19 +17,27 @@ export const fetchCommentsByRecipeId = async (recipeId: string): Promise<Comment
 /**
  * Adds a new comment to a recipe.
  */
-export const addComment = async (comment: Comment): Promise<void> => {
-  console.log('Adding new comment:', comment);
+export const addComment = async (recipeId: string, content: string): Promise<Comment> => {
+  const newComment = {
+    recipeId,
+    content,
+    creator: 'Anonymous', // Or use the logged-in user's name if available
+    creationTime: new Date().toISOString(),
+  };
+
   const response = await fetch(`http://localhost:${port}/comments`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(comment),
+    body: JSON.stringify(newComment),
   });
+
   if (!response.ok) {
     throw new Error('Failed to add comment');
   }
-  console.log('Comment added successfully');
+
+  return response.json(); // Ensure this returns the Comment object
 };
 
 /**
