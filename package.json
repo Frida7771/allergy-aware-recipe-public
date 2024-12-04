@@ -25,5 +25,8 @@
     "homepage": "https://github.com/info-6150-fall-2024/final-project-arknights#readme",
     "devDependencies": {
         "vite": "^5.4.11"
+    },
+    "dependencies": {
+        "react-share": "^5.1.1"
     }
 }
