@@ -1,38 +1,39 @@
+// src/pages/CommentPage.tsx
 import React, { useState, useEffect } from 'react';
 import { Container, Typography, Paper } from '@mui/material';
+import { useParams } from 'react-router-dom'; // Import useParams for dynamic route parameters
 import { Comment } from '../models/comment';
-import { fetchCommentsByRecipeId, addComment, deleteComment } from '../services/CommentService';  // Changed to fetch by user
+import { fetchCommentsByRecipeId, addComment, deleteComment } from '../services/CommentService';
 import CommentList from '../components/CommentList';
 import CommentForm from '../components/CommentForm';
 
 import SinglePageMenuAppBar from '../components/SinglePageNavBar';
 
 const CommentPage: React.FC = () => {
+    const { recipeId } = useParams<{ recipeId: string }>(); // recipeId will be obtained from the URL
+
     const [comments, setComments] = useState<Comment[]>([]);
     const [error, setError] = useState<string | null>(null);
-    const [userId, setUserId] = useState<string>('');  // Assume we get this from a logged-in user
 
     useEffect(() => {
         const loadComments = async () => {
-            try {
-                const data = await fetchCommentsByRecipeId(userId);  // Fetch comments for the logged-in user
-                setComments(data);
-            } catch {
-                setError('Failed to fetch comments.');
+            if (recipeId) {
+                try {
+                    const data = await fetchCommentsByRecipeId(recipeId);
+                    setComments(data);
+                } catch {
+                    setError('Failed to fetch comments.');
+                }
             }
         };
 
-        if (userId) {
-            loadComments();
-        }
-    }, [userId]);  // Re-run when userId changes
+        loadComments();
+    }, [recipeId]); // Depend on recipeId so it reloads when the id changes
 
     const handleAddComment = async (content: string) => {
+        if (!recipeId) return;
         try {
-            // Ensure you pass both userId and content to the addComment function
-            const newComment = await addComment(userId, content);
-            
-            // Update state with the new comment
+            const newComment = await addComment(recipeId, content); 
             setComments((prevComments) => [...prevComments, newComment]);
         } catch (err) {
             setError('Failed to add comment.');
@@ -50,12 +51,11 @@ const CommentPage: React.FC = () => {
 
     return (
         <>
-            <SinglePageMenuAppBar pageName="My Comments" />
+            <SinglePageMenuAppBar pageName="Comments" />
             <Container maxWidth="md">
                 {error && <Typography variant="body1" color="error">{error}</Typography>}
-                
                 <Paper style={{ padding: '20px', marginTop: '20px' }}>
-                    <Typography variant="h5">Your Comments</Typography>
+                    <Typography variant="h5">Comments</Typography>
                     <CommentList comments={comments} onDelete={handleDeleteComment} />
                 </Paper>
 
