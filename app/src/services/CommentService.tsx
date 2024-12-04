@@ -1,60 +1,47 @@
 import { Comment } from '../models/comment';
 
-const port = '3002';
+const port = '3002'; // Ensure the backend is running on this port
 
 /**
- * Fetches all comments for a specific recipe by its ID.
+ * Fetches all comments for a given recipe.
  */
 export const fetchCommentsByRecipeId = async (recipeId: string): Promise<Comment[]> => {
-  console.log(`Fetching comments for recipe ID: ${recipeId}`);
-
-  const response = await fetch(`http://localhost:${port}/comments/${recipeId}`);
+  console.log(`Fetching comments for recipe with ID: ${recipeId}`);
+  const response = await fetch(`http://localhost:${port}/comments?recipeId=${recipeId}`);
   if (!response.ok) {
     throw new Error('Failed to fetch comments');
   }
-
   return response.json();
 };
 
 /**
- * Adds a new comment to a specific recipe.
+ * Adds a new comment to a recipe.
  */
-export const addCommentToRecipe = async (recipeId: string, content: string): Promise<Comment> => {
-  console.log(`Adding comment to recipe ID: ${recipeId}`);
-
-  // Create the comment object with content and other required fields
-  const commentData = {
-    content,
-    creator: 'Anonymous', // Or you could replace this with the actual user data if available
-    createdTime: new Date().toISOString(),
-  };
-
-  const response = await fetch(`http://localhost:${port}/comments/${recipeId}`, {
+export const addComment = async (comment: Comment): Promise<void> => {
+  console.log('Adding new comment:', comment);
+  const response = await fetch(`http://localhost:${port}/comments`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(commentData),
+    body: JSON.stringify(comment),
   });
-
   if (!response.ok) {
     throw new Error('Failed to add comment');
   }
-
-  return response.json();
+  console.log('Comment added successfully');
 };
 
 /**
  * Deletes a comment by its ID.
  */
 export const deleteComment = async (commentId: string): Promise<void> => {
-  console.log(`Deleting comment ID: ${commentId}`);
-
+  console.log(`Deleting comment with ID: ${commentId}`);
   const response = await fetch(`http://localhost:${port}/comments/${commentId}`, {
     method: 'DELETE',
   });
-
   if (!response.ok) {
     throw new Error('Failed to delete comment');
   }
+  console.log('Comment deleted successfully');
 };
