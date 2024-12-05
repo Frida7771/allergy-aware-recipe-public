@@ -4,7 +4,7 @@ import { Comment } from '../models/comment';
 import { fetchCommentsByUserId } from '../services/CommentService';
 
 // import { fetchCommentsByRecipeId } from '../services/CommentService'; // New function to fetch comments by user ID
-import CommentList from '../components/CommentList';
+import CommentList from '../components/CommentDelete.tsx';
 import SinglePageMenuAppBar from '../components/SinglePageNavBar';
 import { getUserIdFromCookie } from '../services/userService'; // Import the user service
 
