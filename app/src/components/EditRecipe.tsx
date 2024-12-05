@@ -10,7 +10,7 @@ import { isSignIn } from "../services/userService";
 interface EditRecipeProps {
   recipe: Recipe;
   onClose: () => void;
-  onUpdateSuccess: () => void;  
+  onUpdateSuccess: () => void;
 }
 
 const EditRecipe: React.FC<EditRecipeProps> = ({ recipe, onClose, onUpdateSuccess }) => {
@@ -69,10 +69,10 @@ const EditRecipe: React.FC<EditRecipeProps> = ({ recipe, onClose, onUpdateSucces
   const handleUpdate = async () => {
     try {
       await updateRecipe(updatedRecipe);
-      onUpdateSuccess();  
-      onClose();  
+      onUpdateSuccess();
+      onClose();
     } catch (error) {
-      alert('Failed to update recipe'); 
+      alert('Failed to update recipe');
     }
   };
 
@@ -94,6 +94,13 @@ const EditRecipe: React.FC<EditRecipeProps> = ({ recipe, onClose, onUpdateSucces
         fullWidth
         value={updatedRecipe.rating}
         onChange={(e) => handleChange('rating', Number(e.target.value))}
+        margin="normal"
+      />
+      <TextField
+        label="Image URL"
+        fullWidth
+        value={updatedRecipe.picture || ''}
+        onChange={(e) => handleChange('picture', e.target.value)}
         margin="normal"
       />
 

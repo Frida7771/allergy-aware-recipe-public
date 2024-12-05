@@ -17,10 +17,17 @@ function App() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    const userId = getUserIdFromCookie();
-    const userName = getUserNameFromCookie();
-    if (userId && userName) {
-      dispatch(login({ username: userName, userid: userId, password: "" })); 
+    try {
+      const userId = getUserIdFromCookie();
+      const userName = getUserNameFromCookie();
+
+      if (userId && userName) {
+        dispatch(login({ username: userName, userid: userId, password: "" }));
+      } else {
+        console.log("User data is incomplete or unavailable in cookies.");
+      }
+    } catch (error) {
+      console.error("Error fetching user data from cookies:", error);
     }
   }, [dispatch]);
   return (
@@ -29,8 +36,8 @@ function App() {
         <div>
           <Routes>
             <Route path="/" element={<LoginWithUsernameAndPassword />}></Route>
-            <Route path="/home/guest" element={<Home isGuest={true}/>}></Route>
-            <Route path="/home" element={<Home isGuest={false}/>}></Route>
+            <Route path="/home/guest" element={<Home isGuest={true} />}></Route>
+            <Route path="/home" element={<Home isGuest={false} />}></Route>
             <Route path="/recipe/:id" element={<RecipeDetailsPage />} />
             <Route path="/comment" element={<CommentPage />}></Route>
             <Route path="/ingredient" element={<IngredientPage />}></Route>

@@ -1,17 +1,23 @@
 import { useCreateRecipe } from "../hooks/useCreateRecipe";
 import { Recipe } from "../models/Recipe";
 import { getUserIdFromCookie } from "../services/userService";
+import { useEffect,useState } from "react";
 
 export const useRecipeSubmitHandler = (onSuccess: () => void) => {
   const { createRecipe, loading, error } = useCreateRecipe();
+  const [id, setId] = useState<string | null>(null);
+  const [isInitialized, setIsInitialized] = useState(false); 
 
-  const id = getUserIdFromCookie();
-
-  if (!id) {
-    console.error("Failed to retrieve user ID from cookie.");
-  } else {
-    console.log("User ID retrieved:", id);
-  }
+  useEffect(() => {
+    const userId = getUserIdFromCookie();
+    if (!userId) {
+      if (isInitialized) console.error("Failed to retrieve user ID from cookie.");
+    } else {
+      console.log("User ID retrieved:", userId);
+      setId(userId);
+    }
+    setIsInitialized(true);
+  }, []); 
 
 
   const handleRecipeSubmit = async (data: {

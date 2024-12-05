@@ -6,7 +6,7 @@ interface HeroImageProps {
 }
 
 const HeroImage: React.FC<HeroImageProps> = ({ imageUrl }) => {
-    console.log('Image URL:', imageUrl); // Debugging
+    // console.log('Image URL:', imageUrl); // Debugging
     return (
         <div className={styles.heroImage} style={{ backgroundImage: `url("${imageUrl}")` }} />
     );
