@@ -1,29 +1,34 @@
-import axios from 'axios';
-import { Allergen } from '../models/Allergen';
-import {Ingredient} from '../models/Ingredient';
+import { Ingredient } from '../models/Ingredient';
 
-const BASE_URL = 'http://localhost:3002/api'; // 替换为你的后端地址
+const BASE_URL = 'http://localhost:3002/api/ingredients';
 
 export const fetchIngredients = async (): Promise<Ingredient[]> => {
-    const response = await axios.get(`${BASE_URL}/ingredients`);
-    return response.data;
+  const response = await fetch(BASE_URL);
+  if (!response.ok) throw new Error('Failed to fetch ingredients');
+  return response.json();
 };
 
-export const fetchAllergensForIngredient = async (ingredientId: string): Promise<Allergen[]> => {
-    const response = await axios.get(`${BASE_URL}/ingredients/${ingredientId}/allergies`);
-    return response.data;
+export const addIngredient = async (ingredient: Partial<Ingredient>): Promise<Ingredient> => {
+  const response = await fetch(BASE_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(ingredient),
+  });
+  if (!response.ok) throw new Error('Failed to add ingredient');
+  return response.json();
 };
 
-export const fetchAllAllergens = async (): Promise<Allergen[]> => {
-    const response = await axios.get(`${BASE_URL}/allergens`);
-    return response.data;
+export const deleteIngredient = async (id: string): Promise<void> => {
+  const response = await fetch(`${BASE_URL}/${id}`, { method: 'DELETE' });
+  if (!response.ok) throw new Error('Failed to delete ingredient');
 };
 
-export const addAllergenToIngredient = async (ingredientId: string, allergenId: string): Promise<Allergen> => {
-    const response = await axios.post(`${BASE_URL}/ingredients/${ingredientId}/allergies`, { allergenId });
-    return response.data;
-};
-
-export const deleteAllergenFromIngredient = async (ingredientId: string, allergenId: string): Promise<void> => {
-    await axios.delete(`${BASE_URL}/ingredients/${ingredientId}/allergies/${allergenId}`);
+export const updateIngredient = async (id: string, data: Partial<Ingredient>): Promise<Ingredient> => {
+  const response = await fetch(`${BASE_URL}/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) throw new Error('Failed to update ingredient');
+  return response.json();
 };
