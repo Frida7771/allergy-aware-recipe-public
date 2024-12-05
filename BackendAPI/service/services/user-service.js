@@ -2,7 +2,16 @@ import userModel from "../models/user-model.js";
 import bcrypt from "bcrypt";
 
 const saltRounds = 10;
-
+/**
+ * create a user
+ * @param {*} userName 
+ * @param {*} FName 
+ * @param {*} LName 
+ * @param {*} password 
+ * @param {*} role 
+ * @param {*} picture 
+ * @returns 
+ */
 export const create = async(userName, FName, LName, password, role, picture) =>{
     const hash = await bcrypt.hash(password, saltRounds);
     const user = new userModel({
@@ -15,6 +24,12 @@ export const create = async(userName, FName, LName, password, role, picture) =>{
     });
     return await user.save();
 }
+/**
+ * check whether a user in the database contains input username and password
+ * @param {*} username 
+ * @param {*} password 
+ * @returns 
+ */
 export const checkUser = async(username, password) => {
     const user = await userModel.findOne({userName: username});
     const isMatched = await bcrypt.compare(password, user.password);
@@ -24,7 +39,11 @@ export const checkUser = async(username, password) => {
         return user;
     }
 }
-
+/**
+ * get a user based on id
+ * @param {*} userId 
+ * @returns 
+ */
 export const get = async(userId) =>{
     const user = await userModel.findById(userId).select({ userName: 1, firstName: 1, lastName:1, picture:1 });
     if (!user) {
@@ -32,11 +51,21 @@ export const get = async(userId) =>{
     }
     return user;
 }
-
+/**
+ * delete a user based on id
+ * @param {*} userId 
+ */
 export const deleteU = async(userId) =>{
     await userModel.findByIdAndDelete(userId);
 }
-
+/**
+ * update a user based on id
+ * @param {*} userId 
+ * @param {*} FName 
+ * @param {*} LName 
+ * @param {*} picture 
+ * @returns 
+ */
 export const update = async(userId, FName, LName, picture) =>{
     if(FName == null){
         FName = user.firstName;

@@ -6,7 +6,11 @@ import { OAuth2Client } from 'google-auth-library';
 const COOKIE = "isUser"
 const CLIENT_ID = '616961216166-qiirac4k0amtnjl71hp8otgqgohk1uak.apps.googleusercontent.com';
 const client = new OAuth2Client(CLIENT_ID);
-
+/**
+ * Check whether a user exists in database
+ * @param {*} req 
+ * @param {*} res 
+ */
 export const checkUser = async(req, res)=>{
     let username   = req.body.userName;
     await userService.checkUser(
@@ -25,6 +29,12 @@ export const checkUser = async(req, res)=>{
         res.status(422).json({ "message": "Username / Password is incorrect" });
     });
 }
+/**
+ * Verify google sign in
+ * @param {*} req 
+ * @param {*} res 
+ * @returns 
+ */
 export const googleLoginVerify = async (req, res) => {
     const { token } = req.body;
     if (!token) {
