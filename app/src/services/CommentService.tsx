@@ -15,6 +15,18 @@ export const fetchCommentsByRecipeId = async (recipeId: string): Promise<Comment
 };
 
 /**
+ * Fetches all comments by a given user.
+ */
+export const fetchCommentsByUserId = async (userId: string): Promise<Comment[]> => {
+  console.log(`Fetching comments for user with ID: ${userId}`);
+  const response = await fetch(`http://localhost:${port}/comments?userId=${userId}`);
+  if (!response.ok) {
+    throw new Error('Failed to fetch user comments');
+  }
+  return response.json();
+};
+
+/**
  * Adds a new comment to a recipe.
  */
 export const addComment = async (recipeId: string, content: string): Promise<Comment> => {

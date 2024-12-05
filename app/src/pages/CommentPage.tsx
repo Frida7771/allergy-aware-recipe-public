@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Typography, Paper } from '@mui/material';
 import { Comment } from '../models/comment';
-import { fetchCommentsByRecipeId } from '../services/CommentService'; // New function to fetch comments by user ID
+import { fetchCommentsByUserId } from '../services/CommentService';
+
+// import { fetchCommentsByRecipeId } from '../services/CommentService'; // New function to fetch comments by user ID
 import CommentList from '../components/CommentList';
 import SinglePageMenuAppBar from '../components/SinglePageNavBar';
 import { getUserIdFromCookie } from '../services/userService'; // Import the user service
@@ -19,7 +21,7 @@ const CommentPage: React.FC = () => {
                     return;
                 }
 
-                const data = await fetchCommentsByRecipeId(userId); // Fetch comments for this user
+                const data = await fetchCommentsByUserId(userId); // Fetch comments for this user
                 setComments(data);
             } catch {
                 setError('Failed to fetch user comments.');
