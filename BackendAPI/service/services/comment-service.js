@@ -12,6 +12,18 @@ export const getCommentsByRecipeId = async (recipeId) => {
 };
 
 /**
+ * Get all comments for a specific user
+ */
+export const getCommentsByUserId = async (userId) => {
+    try {
+        return await Comment.find({ creator: userId });
+    } catch (error) {
+        throw new Error(`Error fetching comments for user ID ${userId}: ${error.message}`);
+    }
+};
+
+
+/**
  * Add a comment to a specific recipe
  */
 export const addCommentToRecipe = async (recipeId, commentData) => {

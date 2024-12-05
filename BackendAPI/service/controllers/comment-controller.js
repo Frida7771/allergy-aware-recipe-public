@@ -1,5 +1,5 @@
-import * as commentService from '../services/comment-service.js';
-import { successResponse, errorResponse } from './response-handler.js';
+import * as commentService from "../services/comment-service.js";
+import { successResponse, errorResponse } from "./response-handler.js";
 
 /**
  * Retrieve all comments for a specific recipe
@@ -8,8 +8,25 @@ export const getCommentsByRecipeId = async (req, res) => {
     const { recipeId } = req.params;
     try {
         const comments = await commentService.getCommentsByRecipeId(recipeId);
-        // Transform '_id' to 'id' for each comment
-        const response = comments.map(comment => ({
+        const response = comments.map((comment) => ({
+            ...comment._doc,
+            id: comment._id,
+            _id: undefined,
+        }));
+        successResponse(res, 200, response);
+    } catch (error) {
+        errorResponse(res, 500, error.message);
+    }
+};
+
+/**
+ * Retrieve all comments for a specific user
+ */
+export const getCommentsByUserId = async (req, res) => {
+    const { userId } = req.params;
+    try {
+        const comments = await commentService.getCommentsByUserId(userId);
+        const response = comments.map((comment) => ({
             ...comment._doc,
             id: comment._id,
             _id: undefined,
@@ -27,7 +44,6 @@ export const addCommentToRecipe = async (req, res) => {
     const { recipeId } = req.params;
     try {
         const comment = await commentService.addCommentToRecipe(recipeId, req.body);
-        // Transform '_id' to 'id'
         const response = {
             ...comment._doc,
             id: comment._id,
@@ -40,7 +56,7 @@ export const addCommentToRecipe = async (req, res) => {
 };
 
 /**
- * Delete all comments for a specific recipe
+ * Delete a specific comment
  */
 export const deleteComment = async (req, res) => {
     const { commentId } = req.params;
@@ -48,6 +64,6 @@ export const deleteComment = async (req, res) => {
         await commentService.deleteComment(commentId);
         successResponse(res, 204, null);
     } catch (error) {
-        errorResponse(res, error.message.includes('not found') ? 404 : 500, error.message);
+        errorResponse(res, error.message.includes("not found") ? 404 : 500, error.message);
     }
 };
