@@ -20,7 +20,13 @@ const CommentPage: React.FC = () => {
 
                 // Fetch comments for the current user
                 const data = await fetchCommentsByUserId(userId);
-                setComments(data);
+
+                // Ensure data is an array before setting the state
+                if (Array.isArray(data)) {
+                    setComments(data);
+                } else {
+                    setError('Unexpected data format received.');
+                }
             } catch (error) {
                 setError('Failed to fetch user comments.');
                 console.error(error);
@@ -37,9 +43,9 @@ const CommentPage: React.FC = () => {
                 {error && <Typography variant="body1" color="error">{error}</Typography>}
                 <Paper style={{ padding: '20px', marginTop: '20px' }}>
                     <Typography variant="h5">My Comments</Typography>
-                    {/* Directly render the comments */}
+                    {/* Safely handle the comments array */}
                     <div>
-                        {comments.length === 0 ? (
+                        {Array.isArray(comments) && comments.length === 0 ? (
                             <Typography variant="body1">No comments available.</Typography>
                         ) : (
                             comments.map((comment) => (
