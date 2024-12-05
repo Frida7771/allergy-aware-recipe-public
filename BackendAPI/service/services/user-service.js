@@ -13,7 +13,7 @@ const saltRounds = 10;
  * @returns 
  */
 export const create = async(userName, FName, LName, password, role, picture) =>{
-    const hash = await bcrypt.hash(password, saltRounds);
+    const hash = await bcrypt.hash(password, saltRounds); // hash and slat the password
     const user = new userModel({
         userName: userName,
         firstName:FName,

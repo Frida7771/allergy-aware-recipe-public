@@ -39,6 +39,7 @@ export default function SignUpDataBox(){
     const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
       event.preventDefault();
     };
+    // handle sign up
     const handleSignUp = async () =>{
         if(inputUserName == "" || inputUserName == null){
             alert("Username can not be empty");

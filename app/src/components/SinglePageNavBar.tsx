@@ -31,18 +31,18 @@ export default function SinglePageMenuAppBar({ pageName }: SinglePageMenuAppBarP
   const handleClose = () => {
     setAnchorEl(null);
   };
-
+  // go to login page
   const goToLoginPage = () => {
     signOut();
     dispatch(logout());
     navigate('/');
   };
-
+  // go to user page by get user id from cookie
   const goToUserPage = () => {
     const id = getUserIdFromCookie();
     navigate(`/userprofile/${id}`);
   };
-
+  // go to last page
   const goToLastPage = () => {
     navigate(-1);
   };
@@ -51,6 +51,7 @@ export default function SinglePageMenuAppBar({ pageName }: SinglePageMenuAppBarP
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="static">
         <Toolbar>
+          {/* Back arrow to return to last page */}
           <IconButton
             size="large"
             edge="start"
@@ -68,7 +69,6 @@ export default function SinglePageMenuAppBar({ pageName }: SinglePageMenuAppBarP
             <div>
               <IconButton
                 size="large"
-                aria-label="account of current user"
                 aria-controls="menu-appbar"
                 aria-haspopup="true"
                 onClick={handleMenu}

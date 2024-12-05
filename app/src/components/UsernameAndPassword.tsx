@@ -24,11 +24,15 @@ export default function UserNameAndPassword() {
     const [inputUserName, setInputUserName] = useState('');
     const [inputPassword, setInputPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
-
+    /**
+     * navigate to home page
+     */
     const gotToHomePage = () => {
         navigate("/home/guest");
     };
-
+    /**
+     * log in based on inputUserName andinputPassword
+     */
     const handleLogin = async () => {
         if (inputUserName === "" || inputPassword === "") {
             alert('Username / password cannot be empty');
@@ -90,7 +94,7 @@ export default function UserNameAndPassword() {
     const handleLoginError = () => {
         console.error("Login Failed");
     };
-
+    // Switch language
     const { t, i18n } = useTranslation();
 
     const changeLanguage = (lng: string) => {
@@ -99,6 +103,7 @@ export default function UserNameAndPassword() {
 
     return (
         <>
+            {/* Change language buttons */}
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
                 <button onClick={() => changeLanguage('en')}>English</button>
                 <button onClick={() => changeLanguage('es')}>Español</button>
@@ -106,6 +111,7 @@ export default function UserNameAndPassword() {
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
                 <h1>{t('welcome')}</h1>
             </Box>
+            {/* username and password input field */}
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px"
                 component="form" sx={{ '& .MuiTextField-root': { m: 1, width: '25ch' } }} noValidate autoComplete="off">
                 <InputLabel htmlFor="username">{t('username')}</InputLabel>
@@ -142,6 +148,7 @@ export default function UserNameAndPassword() {
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
                 <Button variant="outlined" onClick={handleSignUp}>{t('signup')}</Button>
             </Box>
+            {/* handle google login */}
             <Box display="flex" justifyContent="center" alignItems="center" margin="50px">
                 <GoogleLogin onSuccess={handleLoginSuccess} onError={handleLoginError} />
             </Box>

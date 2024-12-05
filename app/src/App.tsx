@@ -12,7 +12,7 @@ import { useDispatch } from 'react-redux';
 import { login } from './services/authSlice';
 import { getUserIdFromCookie, getUserNameFromCookie } from './services/userService';
 
-const CLIENT_ID = '616961216166-qiirac4k0amtnjl71hp8otgqgohk1uak.apps.googleusercontent.com';
+const CLIENT_ID = '616961216166-qiirac4k0amtnjl71hp8otgqgohk1uak.apps.googleusercontent.com'; // client id for google login
 function App() {
   const dispatch = useDispatch();
 
@@ -31,7 +31,8 @@ function App() {
     }
   }, [dispatch]);
   return (
-    <GoogleOAuthProvider clientId={CLIENT_ID}>
+    // google login 
+    <GoogleOAuthProvider clientId={CLIENT_ID}> 
       <BrowserRouter>
         <div>
           <Routes>

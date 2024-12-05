@@ -17,7 +17,8 @@ export const createUser = async(req, res)=>{
         req.body.role,
         req.body.picture
     ).then((message) => {
-        let token = generateJWT(username, message["id"])
+        let token = generateJWT(username, message["id"]) // Generate a JWT token
+        // create cookie for the token
         res.cookie( COOKIE, token,{
             httpOnly: false,  // Make sure the cookie is not HttpOnly
             secure: true,    // Optional: set to true if you're using HTTPS

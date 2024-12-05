@@ -7,6 +7,7 @@ i18n
   .use(initReactI18next) // Passes i18n to React
   .init({
     resources: {
+      // English
       en: {
         translation: {
           welcome: "Welcome to the Flavor Lab",
@@ -17,6 +18,7 @@ i18n
           signup: "Sign Up"
         },
       },
+      // Spanish
       es: {
         translation: {
           welcome: "Bienvenido al Laboratorio de Sabores",
@@ -30,7 +32,7 @@ i18n
     },
     fallbackLng: 'en', // Default language if the user's language isn't available
     interpolation: {
-      escapeValue: false, // React already protects against XSS
+      escapeValue: false,
     },
   });
 
