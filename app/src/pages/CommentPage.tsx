@@ -2,11 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Container, Typography, Paper } from '@mui/material';
 import { Comment } from '../models/comment';
 import { fetchCommentsByUserId } from '../services/CommentService';
-
-// import { fetchCommentsByRecipeId } from '../services/CommentService'; // New function to fetch comments by user ID
-import CommentList from '../components/CommentDelete.tsx';
 import SinglePageMenuAppBar from '../components/SinglePageNavBar';
-import { getUserIdFromCookie } from '../services/userService'; // Import the user service
+import { getUserIdFromCookie } from '../services/userService';
 
 const CommentPage: React.FC = () => {
     const [comments, setComments] = useState<Comment[]>([]);
@@ -21,10 +18,12 @@ const CommentPage: React.FC = () => {
                     return;
                 }
 
-                const data = await fetchCommentsByUserId(userId); // Fetch comments for this user
+                // Fetch comments for the current user
+                const data = await fetchCommentsByUserId(userId);
                 setComments(data);
-            } catch {
+            } catch (error) {
                 setError('Failed to fetch user comments.');
+                console.error(error);
             }
         };
 
@@ -38,7 +37,19 @@ const CommentPage: React.FC = () => {
                 {error && <Typography variant="body1" color="error">{error}</Typography>}
                 <Paper style={{ padding: '20px', marginTop: '20px' }}>
                     <Typography variant="h5">My Comments</Typography>
-                    <CommentList comments={comments} onDelete={() => {}} /> {/* No delete functionality here */}
+                    {/* Directly render the comments */}
+                    <div>
+                        {comments.length === 0 ? (
+                            <Typography variant="body1">No comments available.</Typography>
+                        ) : (
+                            comments.map((comment) => (
+                                <div key={comment.id} style={{ marginBottom: '10px' }}>
+                                    <Typography variant="body1"><strong>{comment.creator}:</strong> {comment.content}</Typography>
+                                    <Typography variant="body2" color="textSecondary">{comment.creationTime}</Typography>
+                                </div>
+                            ))
+                        )}
+                    </div>
                 </Paper>
             </Container>
         </>
