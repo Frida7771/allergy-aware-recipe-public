@@ -43,12 +43,13 @@ export const updateIngredient = async (req, res) => {
 
 export const deleteIngredient = async (req, res) => {
     try {
-        await ingredientService.deleteIngredient(req.params.id);
-        res.status(204).send();
+      await ingredientService.deleteIngredient(req.params.id); // 调用服务层
+      res.status(204).send(); // 返回 204 No Content 表示成功删除
     } catch (error) {
-        res.status(500).json({ error: error.message });
+      console.error(`Error in deleteIngredient: ${error.message}`);
+      res.status(500).json({ error: error.message }); // 处理错误
     }
-};
+  };
 
 
 

@@ -1,32 +1,46 @@
-import React from 'react';
-import { List, ListItem, ListItemText, Button } from '@mui/material';
+import React, { useState } from 'react';
+import { FormControl, InputLabel, Select, MenuItem, Button } from '@mui/material';
 import { Allergen } from '../models/Allergen';
 
 interface AllergenSelectorProps {
-    allergens: Allergen[];
-    onAdd: (allergenId: string) => void;
+  allergens: Allergen[];
+  onAdd: (allergenId: string) => void;
 }
 
 const AllergenSelector: React.FC<AllergenSelectorProps> = ({ allergens, onAdd }) => {
-    return (
-        <div>
-            <h3>Available Allergens</h3>
-            <List>
-                {allergens.map((allergen) => (
-                    <ListItem
-                        key={allergen.id}
-                        secondaryAction={
-                            <Button variant="contained" color="primary" onClick={() => onAdd(allergen.id)}>
-                                Add
-                            </Button>
-                        }
-                    >
-                        <ListItemText primary={allergen.name} />
-                    </ListItem>
-                ))}
-            </List>
-        </div>
-    );
+  const [selectedAllergen, setSelectedAllergen] = useState<string>('');
+
+  const handleAdd = () => {
+    if (selectedAllergen) {
+      onAdd(selectedAllergen);
+      setSelectedAllergen('');
+    }
+  };
+
+  return (
+    <FormControl fullWidth>
+      <InputLabel id="allergen-select-label">Select Allergen</InputLabel>
+      <Select
+        labelId="allergen-select-label"
+        value={selectedAllergen}
+        onChange={(e) => setSelectedAllergen(e.target.value)}
+      >
+        {allergens.map((allergen) => (
+          <MenuItem key={allergen.id} value={allergen.id}>
+            {allergen.name}
+          </MenuItem>
+        ))}
+      </Select>
+      <Button
+        variant="contained"
+        color="primary"
+        style={{ marginTop: '10px' }}
+        onClick={handleAdd}
+      >
+        Add Allergen
+      </Button>
+    </FormControl>
+  );
 };
 
 export default AllergenSelector;

@@ -1,57 +1,148 @@
 import React, { useEffect, useState } from 'react';
-import { fetchIngredients, addIngredient, deleteIngredient, updateIngredient } from '../services/IngredientService';
-import { Ingredient } from '../models/Ingredient';
+import {
+  Container,
+  Typography,
+  Paper,
+  Button,
+  Stack,
+} from '@mui/material';
+import Grid from '@mui/material/Grid';
+import MenuAppBar from '../components/HomePageNavBar';
 import IngredientCard from '../components/IngredientCard';
 import IngredientForm from '../components/IngredientForm';
-import { Container, Typography } from '@mui/material';
-import MenuAppBar from '../components/HomePageNavBar'; 
-import  Grid  from '@mui/material/Grid';
-const IngredientsPage: React.FC = () => {
-  const [ingredients, setIngredients] = useState<Ingredient[]>([]);
+import AllergenList from '../components/AllergenList';
+import AllergenSelector from '../components/AllergenSelector';
+import {
+  fetchIngredients,
+  addIngredient,
+  deleteIngredient,
+  updateIngredient,
+} from '../services/IngredientService';
+import {
+  fetchAllergensForIngredient,
+  addAllergenToIngredient,
+  deleteAllergenFromIngredient,
+  fetchAllAllergens,
+} from '../services/AllergenService';
+import { Ingredient } from '../models/Ingredient';
+import { Allergen } from '../models/Allergen';
 
+const IngredientPage: React.FC = () => {
+  const [ingredients, setIngredients] = useState<Ingredient[]>([]);
+  const [selectedIngredient, setSelectedIngredient] = useState<Ingredient | null>(null);
+  const [allergens, setAllergens] = useState<Allergen[]>([]);
+  const [allAllergens, setAllAllergens] = useState<Allergen[]>([]);
+
+  // load ingredients and allergens
   useEffect(() => {
-    const loadIngredients = async () => {
-      const data = await fetchIngredients();
-      setIngredients(data);
+    const loadData = async () => {
+
+      const ingredientData = await fetchIngredients();
+      console.log('Fetched ingredients:', ingredientData);
+      const allergenData = await fetchAllAllergens();
+      setIngredients(ingredientData);
+      setAllAllergens(allergenData);
     };
-    loadIngredients();
+    loadData();
   }, []);
+
+  // load selected Ingredient‘allergens
+  useEffect(() => {
+    if (selectedIngredient) {
+      const loadAllergens = async () => {
+        const allergenData = await fetchAllergensForIngredient(selectedIngredient.id);
+        setAllergens(allergenData);
+      };
+      loadAllergens();
+    } else {
+      setAllergens([]); 
+    }
+  }, [selectedIngredient]);
+
 
   const handleAdd = async (ingredient: Partial<Ingredient>) => {
     const newIngredient = await addIngredient(ingredient);
     setIngredients((prev) => [...prev, newIngredient]);
   };
 
+
   const handleDelete = async (id: string) => {
-    await deleteIngredient(id);
-    setIngredients((prev) => prev.filter((ingredient) => ingredient.id !== id));
+    try {
+      console.log(`Attempting to delete ingredient with ID: ${id}`);
+      await deleteIngredient(id); // 调用服务层函数
+      setIngredients((prev) => prev.filter((ingredient) => ingredient.id !== id)); // 更新状态
+      console.log(`Deleted ingredient with ID: ${id}`);
+    } catch (error) {
+      alert(`Error deleting ingredient: ${error.message}`);
+    }
   };
+  
+
+
 
   const handleUpdate = async (updatedIngredient: Ingredient) => {
     const updated = await updateIngredient(updatedIngredient.id, updatedIngredient);
     setIngredients((prev) =>
-      prev.map((ingredient) => (ingredient.id === updated.id ? updated : ingredient))
+      prev.map((ingredient) =>
+        ingredient.id === updated.id ? updated : ingredient
+      )
     );
+  };
+
+ 
+  const handleAddAllergen = async (allergenId: string) => {
+    if (selectedIngredient) {
+      const newAllergen = await addAllergenToIngredient(selectedIngredient.id, allergenId);
+      setAllergens((prev) => [...prev, newAllergen]);
+    }
+  };
+
+
+  const handleDeleteAllergen = async (allergenId: string) => {
+    if (selectedIngredient) {
+      await deleteAllergenFromIngredient(selectedIngredient.id, allergenId);
+      setAllergens((prev) => prev.filter((allergen) => allergen.id !== allergenId));
+    }
   };
 
   return (
     <div>
-      <MenuAppBar isGuest={false} /> {/* 在页面顶部渲染导航栏 */}
-      <Container>
+      <MenuAppBar isGuest={false} /> {/* 导航栏 */}
+      <Container style={{ marginTop: '20px' }}>
         <Typography variant="h4" gutterBottom>
-          Ingredients
+          Ingredients Manager
         </Typography>
+        
+        {}
         <IngredientForm onSubmit={handleAdd} />
-        <Grid container spacing={2}>
+
+        {}
+        <Grid container spacing={2} style={{ marginTop: '20px' }}>
           {ingredients.map((ingredient) => (
             <Grid item xs={12} sm={6} md={4} key={ingredient.id}>
-              <IngredientCard ingredient={ingredient} onDelete={handleDelete} onUpdate={handleUpdate} />
+              <IngredientCard
+                ingredient={ingredient}
+                onDelete={handleDelete}
+                onUpdate={handleUpdate}
+                onSelect={() => setSelectedIngredient(ingredient)} 
+              />
             </Grid>
           ))}
         </Grid>
+
+        {}
+        {selectedIngredient && (
+          <Paper style={{ padding: '20px', marginTop: '20px' }}>
+            <Typography variant="h5">
+              Allergens for {selectedIngredient.name}
+            </Typography>
+            <AllergenList allergens={allergens} onDelete={handleDeleteAllergen} />
+            <AllergenSelector allergens={allAllergens} onAdd={handleAddAllergen} />
+          </Paper>
+        )}
       </Container>
     </div>
   );
 };
 
-export default IngredientsPage;
+export default IngredientPage;

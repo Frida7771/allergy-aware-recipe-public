@@ -23,8 +23,13 @@ export const updateIngredient = async (id, data) => {
 
 
 export const deleteIngredient = async (id) => {
-    return await Ingredient.findByIdAndDelete(id);
-};
+    const ingredient = await Ingredient.findById(id);
+    if (!ingredient) {
+      throw new Error(`Ingredient with ID ${id} not found.`);
+    }
+  
+    await Ingredient.findByIdAndDelete(id); // 删除记录
+  };
 
 
 export const getAllergensForIngredient = async (ingredientId) => {
