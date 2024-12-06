@@ -15,7 +15,7 @@ const RecipeBoard: React.FC<RecipeBoardProps> = ({ recipes }) => {
   return (
     <Grid container spacing={3} className={styles.grid}>
       {recipes.map((recipe) => (
-        <Grid item key={recipe.id} xs={12} sm={6} md={4} lg={3}>
+        <Grid item key={recipe.id} xs={12} sm={6}  md={4}  lg={3}  xl={2}>
           <RecipeCard
             name={recipe.name}
             picture={recipe.picture}
