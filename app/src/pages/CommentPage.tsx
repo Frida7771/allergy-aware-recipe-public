@@ -24,12 +24,6 @@ const CommentPage: React.FC = () => {
                 // Fetch comments for the current user
                 const data = await fetchCommentsByUserId(userId);
 
-                // // Ensure data is an array before setting the state
-                // if (Array.isArray(data)) {
-                //     setComments(data);
-                // } else {
-                //     setError('Unexpected data format received.');
-                // }
             } catch (error) {
                 setError('Failed to fetch user comments.');
                 console.error(error);

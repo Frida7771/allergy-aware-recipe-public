@@ -67,3 +67,37 @@ export const deleteComment = async (req, res) => {
         errorResponse(res, error.message.includes("not found") ? 404 : 500, error.message);
     }
 };
+
+/**
+ * Add a comment for a specific user
+ */
+export const addCommentByUserId = async (req, res) => {
+    const { userId } = req.params;
+    try {
+        const comment = await commentService.addCommentByUserId(userId, req.body);
+        const response = {
+            ...comment._doc,
+            id: comment._id,
+            _id: undefined,
+        };
+        successResponse(res, 201, response);
+    } catch (error) {
+        errorResponse(res, 400, error.message);
+    }
+};
+
+/**
+ * Delete a specific comment by user ID
+ */
+export const deleteCommentByUserId = async (req, res) => {
+    const { userId, commentId } = req.params;
+    try {
+        const result = await commentService.deleteCommentByUserId(userId, commentId);
+        if (!result) {
+            throw new Error("Comment not found or does not belong to the user");
+        }
+        successResponse(res, 204, null);
+    } catch (error) {
+        errorResponse(res, error.message.includes("not found") ? 404 : 500, error.message);
+    }
+};

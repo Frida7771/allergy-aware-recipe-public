@@ -51,3 +51,24 @@ export const deleteComment = async (commentId) => {
         throw new Error(`Error deleting comment with ID ${commentId}: ${error.message}`);
     }
 };
+
+export const addCommentByUserId = async (userId, commentData) => {
+    try {
+        const newComment = new Comment({
+            ...commentData,
+            creator: userId, // Associate the comment with the user
+        });
+        return await newComment.save();
+    } catch (error) {
+        throw new Error(`Error adding comment for user ID ${userId}: ${error.message}`);
+    }
+};
+
+export const deleteCommentByUserId = async (userId, commentId) => {
+    try {
+        const comment = await Comment.findOneAndDelete({ _id: commentId, creator: userId });
+        return comment;
+    } catch (error) {
+        throw new Error(`Error deleting comment with ID ${commentId} for user ID ${userId}: ${error.message}`);
+    }
+};
