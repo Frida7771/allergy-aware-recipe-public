@@ -55,7 +55,7 @@ const IngredientPage: React.FC = () => {
       };
       loadAllergens();
     } else {
-      setAllergens([]); 
+      setAllergens([]);
     }
   }, [selectedIngredient]);
 
@@ -76,7 +76,7 @@ const IngredientPage: React.FC = () => {
       alert(`Error deleting ingredient: ${error.message}`);
     }
   };
-  
+
 
 
 
@@ -89,7 +89,7 @@ const IngredientPage: React.FC = () => {
     );
   };
 
- 
+
   const handleAddAllergen = async (allergenId: string) => {
     if (selectedIngredient) {
       const newAllergen = await addAllergenToIngredient(selectedIngredient.id, allergenId);
@@ -106,42 +106,44 @@ const IngredientPage: React.FC = () => {
   };
 
   return (
-    <div>
-      <SinglePageMenuAppBar pageName="Ingredient" /> {/* 导航栏 */}
-      <Container style={{ marginTop: '20px' }}>
-        <Typography variant="h4" gutterBottom>
-          Ingredients Manager
-        </Typography>
-        
-        {}
-        <IngredientForm onSubmit={handleAdd} />
+    <>
+      <SinglePageMenuAppBar pageName="Ingredient" />
+      <div>
+        <Container style={{ marginTop: '20px' }}>
+          <Typography variant="h4" gutterBottom>
+            Ingredients Manager
+          </Typography>
 
-        {}
-        <Grid container spacing={2} style={{ marginTop: '20px' }}>
-          {ingredients.map((ingredient) => (
-            <Grid item xs={12} sm={6} md={4} key={ingredient.id}>
-              <IngredientCard
-                ingredient={ingredient}
-                onDelete={handleDelete}
-                onUpdate={handleUpdate}
-                onSelect={() => setSelectedIngredient(ingredient)} 
-              />
-            </Grid>
-          ))}
-        </Grid>
+          { }
+          <IngredientForm onSubmit={handleAdd} />
 
-        {}
-        {selectedIngredient && (
-          <Paper style={{ padding: '20px', marginTop: '20px' }}>
-            <Typography variant="h5">
-              Allergens for {selectedIngredient.name}
-            </Typography>
-            <AllergenList allergens={allergens} onDelete={handleDeleteAllergen} />
-            <AllergenSelector allergens={allAllergens} onAdd={handleAddAllergen} />
-          </Paper>
-        )}
-      </Container>
-    </div>
+          { }
+          <Grid container spacing={2} style={{ marginTop: '20px' }}>
+            {ingredients.map((ingredient) => (
+              <Grid item xs={12} sm={6} md={4} key={ingredient.id}>
+                <IngredientCard
+                  ingredient={ingredient}
+                  onDelete={handleDelete}
+                  onUpdate={handleUpdate}
+                  onSelect={() => setSelectedIngredient(ingredient)}
+                />
+              </Grid>
+            ))}
+          </Grid>
+
+          { }
+          {selectedIngredient && (
+            <Paper style={{ padding: '20px', marginTop: '20px' }}>
+              <Typography variant="h5">
+                Allergens for {selectedIngredient.name}
+              </Typography>
+              <AllergenList allergens={allergens} onDelete={handleDeleteAllergen} />
+              <AllergenSelector allergens={allAllergens} onAdd={handleAddAllergen} />
+            </Paper>
+          )}
+        </Container>
+      </div>
+    </>
   );
 };
 
