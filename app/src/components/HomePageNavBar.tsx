@@ -16,6 +16,8 @@ import NavMenu from './NavMenu';
 import NavigationButtons from './NavigationButtons';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import { RootState } from '../services/store';
+import { useSelector } from 'react-redux';
 
 
 export default function MenuAppBar({
@@ -25,12 +27,12 @@ export default function MenuAppBar({
     isGuest: boolean;
     onSearch: (searchTerm: string) => void;
 }) {
-    const [auth, setAuth] = useState(!isGuest);
     const [profileAnchorEl, setProfileAnchorEl] = useState<null | HTMLElement>(null);
     const [navOpen, setNavOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const navigate = useNavigate();
     const dispatch = useDispatch();
+    const auth = useSelector((state: RootState) => state.auth.isAuthenticated);
 
     const handleProfileMenu = (event: React.MouseEvent<HTMLElement>) => {
         setProfileAnchorEl(event.currentTarget);
