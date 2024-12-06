@@ -22,18 +22,21 @@ export const getCommentsByRecipeId = async (req, res) => {
 /**
  * Retrieve all comments for a specific user
  */
+/**
+ * Retrieve all comments for a specific user
+ */
 export const getCommentsByUserId = async (req, res) => {
     const { userId } = req.params;
     try {
         const comments = await commentService.getCommentsByUserId(userId);
-        
+
         // Format comments if necessary (e.g., remove _id, etc.)
         const response = comments.map((comment) => ({
             ...comment._doc,
             id: comment._id,
             _id: undefined,
         }));
-        
+
         successResponse(res, 200, response); // Send back comments with userName instead of userId
     } catch (error) {
         errorResponse(res, 500, error.message);

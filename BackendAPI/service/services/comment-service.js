@@ -19,23 +19,32 @@ export const getCommentsByRecipeId = async (recipeId) => {
  */
 export const getCommentsByUserId = async (userId) => {
     try {
+        console.log(`Fetching comments for userId: ${userId}`); // Debugging log
         // Fetch comments for the specific user
         const comments = await Comment.find({ creator: userId });
+        console.log("Fetched Comments:", comments); // Log fetched comments
 
         // Map comments to include the username
         const commentsWithUsernames = await Promise.all(
             comments.map(async (comment) => {
                 const user = await User.findById(comment.creator);
-                comment.creator = user ? user.userName : 'Unknown User'; // Set the username
+                if (user) {
+                    comment.creator = user.userName; // Replace creator ID with username
+                } else {
+                    comment.creator = 'Unknown User'; // Default if user not found
+                }
                 return comment;
             })
         );
-        
+
+        console.log("Comments with usernames:", commentsWithUsernames); // Log comments with usernames
         return commentsWithUsernames;
     } catch (error) {
+        console.error("Error fetching comments:", error); // Log error for debugging
         throw new Error(`Error fetching comments for user ID ${userId}: ${error.message}`);
     }
 };
+
 
 
 /**
