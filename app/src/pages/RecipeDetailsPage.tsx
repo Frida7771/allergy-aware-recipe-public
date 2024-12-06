@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Box } from '@mui/material';
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Box, TextField } from '@mui/material';
 import HeroImage from '../components/HeroImage';
 import RecipeTitle from '../components/RecipeTitle';
 import RecipeRatings from '../components/RecipeRatings';
@@ -16,6 +16,11 @@ import SocialMediaShare from '../components/SocialMediaShare';
 import { useSelector } from 'react-redux';
 import { RootState } from '../services/store';
 
+
+import { getCommentsByRecipeId, addComment, deleteComment } from '../services/CommentService';
+import { Comment } from '../models/comment';
+
+
 const RecipeDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -27,6 +32,13 @@ const RecipeDetailsPage: React.FC = () => {
   const goToLastPage = () => {
     navigate(-1);
   };
+
+ 
+  const [comments, setComments] = useState<Comment[]>([]);
+  const [newCommentContent, setNewCommentContent] = useState('');
+
+
+
   const userid = useSelector((state: RootState) => state.auth.user?.userid);
 
   const refetchRecipeData = async () => {
@@ -43,6 +55,20 @@ const RecipeDetailsPage: React.FC = () => {
     }
   };
 
+//add comment part2-retrive comment
+  const fetchComments = async () => {
+    if (id) {
+      try {
+        const commentsData = await getCommentsByRecipeId(id);
+        setComments(commentsData);
+      } catch (error) {
+        setError('Failed to fetch comments.');
+      }
+    }
+  };
+//end comment part 2-retrive comment
+
+
   const handleDeleteRecipe = async () => {
     if (!id) return;
     try {
@@ -54,9 +80,33 @@ const RecipeDetailsPage: React.FC = () => {
     }
   };
 
+  //add comment
+  const handleAddComment = async () => {
+    if (!newCommentContent || !id || !userid) return;
+
+    const commentData = {
+      recipeId: id,
+      content: newCommentContent,
+      creator: userid,
+    };
+
+    try {
+      await addComment(id, newCommentContent);
+      setNewCommentContent(''); // Reset comment input field
+      fetchComments(); // Re-fetch comments to update the list
+    } catch (error) {
+      setError('Failed to add comment');
+    }
+  };
+
+
   useEffect(() => {
     refetchRecipeData();
+    //fetch comment
+    fetchComments();
   }, [id]);
+
+
 
   // set the document title to the recipe name
   useEffect(() => {
@@ -129,7 +179,39 @@ const RecipeDetailsPage: React.FC = () => {
             )}
           </div>
           {/* add comment component here */}
+          <div className={styles.commentSection}>
+            <TextField
+              label="Add a comment"
+              fullWidth
+              multiline
+              rows={4}
+              value={newCommentContent}
+              onChange={(e) => setNewCommentContent(e.target.value)}
+              variant="outlined"
+            />
+            <Button
+              variant="contained"
+              color="primary"
+              onClick={handleAddComment}
+              sx={{ marginTop: '10px' }}
+            >
+              Add Comment
+            </Button>
+          </div>
+                    
+          {/* Display Comments */}
+          <div className={styles.commentList}>
+            {comments.map((comment) => (
+              <div key={comment.id} className={styles.commentItem}>
+                <p><strong>{comment.creator}</strong> said:</p>
+                <p>{comment.content}</p>
+                <p><em>{new Date(comment.creationTime).toLocaleString()}</em></p>
+                
+              </div>
+            ))}
+          </div>
         </div>
+
         {isEditing && (
           <EditRecipe
             recipe={recipe}

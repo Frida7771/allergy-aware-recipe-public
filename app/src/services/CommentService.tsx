@@ -34,7 +34,6 @@ export const addComment = async (recipeId: string, content: string): Promise<Com
     recipeId,
     content,
     creator: 'Anonymous', // Or use the logged-in user's name if available
-    creationTime: new Date().toISOString(),
   };
 
   const response = await fetch(`http://localhost:${port}/comments`, {
