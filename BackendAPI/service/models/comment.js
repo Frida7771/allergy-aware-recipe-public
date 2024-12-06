@@ -15,9 +15,20 @@ const commentSchema = new mongoose.Schema({
     },
     creationTime: {
         type: Date,
-        default: Date.now, // Auto-generate creation time
+        default: () => {
+            // Get current UTC time
+            const now = new Date();
+    
+            // Convert UTC time to Eastern Time (ET)
+            const easternTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    
+            // Return the easternTime as a Date object
+            return easternTime;
+        },
         immutable: true
-    },
+    }
+    
+    ,
     content: {
         type: String,
         required: true

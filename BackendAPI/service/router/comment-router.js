@@ -18,8 +18,7 @@ router.delete("/:commentId", commentController.deleteComment);
 // Route to add a new comment for a specific user
 router.post("/user/:userId", commentController.addCommentByUserId);
 
-// Route to delete a specific comment by user ID
-router.delete("/user/:userId/:commentId", commentController.deleteCommentByUserId);
+
 
 
 export default router;

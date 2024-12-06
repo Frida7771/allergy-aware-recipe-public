@@ -1,5 +1,7 @@
 import Comment from "../models/comment.js";
 import User from "../models/user-model.js"; // Import the User model to fetch the username
+
+
 /**
  * Get all comments for a specific recipe
  */
@@ -11,18 +13,18 @@ export const getCommentsByRecipeId = async (recipeId) => {
     }
 };
 
-/**
- * Get all comments for a specific user
- */
+
 /**
  * Get all comments for a specific user and include the username
  */
 export const getCommentsByUserId = async (userId) => {
     try {
-        console.log(`Fetching comments for userId: ${userId}`); // Debugging log
+        console.log(`Fetching comments for userId: ${userId}`); // Log userId being used to fetch comments
+
         // Fetch comments for the specific user
         const comments = await Comment.find({ creator: userId });
-        console.log("Fetched Comments:", comments); // Log fetched comments
+
+        console.log("Fetched Comments:", comments);  // Log the comments fetched from the database
 
         // Map comments to include the username
         const commentsWithUsernames = await Promise.all(
@@ -37,13 +39,16 @@ export const getCommentsByUserId = async (userId) => {
             })
         );
 
-        console.log("Comments with usernames:", commentsWithUsernames); // Log comments with usernames
-        return commentsWithUsernames;
+        console.log("Comments with usernames:", commentsWithUsernames); // Log comments with usernames before returning
+
+        return commentsWithUsernames; // Return comments with usernames
     } catch (error) {
         console.error("Error fetching comments:", error); // Log error for debugging
         throw new Error(`Error fetching comments for user ID ${userId}: ${error.message}`);
     }
 };
+
+
 
 
 
@@ -63,7 +68,7 @@ export const addCommentToRecipe = async (recipeId, commentData) => {
 };
 
 /**
- * Delete all comments for a specific recipe
+ * Delete comment by a comment id
  */
 export const deleteComment = async (commentId) => {
     try {
@@ -76,6 +81,8 @@ export const deleteComment = async (commentId) => {
     }
 };
 
+
+//add comment by userId
 export const addCommentByUserId = async (userId, commentData) => {
     try {
         // Fetch the user details
@@ -111,11 +118,4 @@ export const addCommentByUserId = async (userId, commentData) => {
 };
 
 
-export const deleteCommentByUserId = async (userId, commentId) => {
-    try {
-        const comment = await Comment.findOneAndDelete({ _id: commentId, creator: userId });
-        return comment;
-    } catch (error) {
-        throw new Error(`Error deleting comment with ID ${commentId} for user ID ${userId}: ${error.message}`);
-    }
-};
+

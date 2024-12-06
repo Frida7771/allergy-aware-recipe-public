@@ -19,9 +19,8 @@ export const getCommentsByRecipeId = async (req, res) => {
     }
 };
 
-/**
- * Retrieve all comments for a specific user
- */
+
+
 /**
  * Retrieve all comments for a specific user
  */
@@ -43,6 +42,8 @@ export const getCommentsByUserId = async (req, res) => {
     }
 };
 
+
+
 /**
  * Add a comment to a specific recipe
  */
@@ -61,6 +62,8 @@ export const addCommentToRecipe = async (req, res) => {
     }
 };
 
+
+
 /**
  * Delete a specific comment
  */
@@ -73,6 +76,7 @@ export const deleteComment = async (req, res) => {
         errorResponse(res, error.message.includes("not found") ? 404 : 500, error.message);
     }
 };
+
 
 /**
  * Add a comment for a specific user
@@ -94,18 +98,4 @@ export const addCommentByUserId = async (req, res) => {
 
 
 
-/**
- * Delete a specific comment by user ID
- */
-export const deleteCommentByUserId = async (req, res) => {
-    const { userId, commentId } = req.params;
-    try {
-        const result = await commentService.deleteCommentByUserId(userId, commentId);
-        if (!result) {
-            throw new Error("Comment not found or does not belong to the user");
-        }
-        successResponse(res, 204, null);
-    } catch (error) {
-        errorResponse(res, error.message.includes("not found") ? 404 : 500, error.message);
-    }
-};
+
