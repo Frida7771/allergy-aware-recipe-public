@@ -3,10 +3,14 @@ import App from './App'
 import './models/i18n.ts'; // Import the i18n configuration
 import { Provider } from 'react-redux';
 import { store } from './services/store.ts';
+import { ThemeProvider } from '@mui/material/styles';
+import theme from './theme/theme.ts';
 
 
 createRoot(document.getElementById('root')!).render(
   <Provider store={store}>
-    <App />
+    <ThemeProvider theme={theme}>
+      <App />
+    </ThemeProvider>
   </Provider>,
 )

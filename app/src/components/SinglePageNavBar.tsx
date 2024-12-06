@@ -53,7 +53,7 @@ export default function SinglePageMenuAppBar({ pageName }: SinglePageMenuAppBarP
 
   return (
     <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
+      <AppBar position="fixed">
         <Toolbar>
           {/* Back arrow to return to last page */}
           <IconButton

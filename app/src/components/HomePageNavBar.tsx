@@ -45,7 +45,7 @@ export default function MenuAppBar(isGuest: boolean) {
 
     return (
         <Box sx={{ flexGrow: 1 }}>
-        <AppBar position="static">
+        <AppBar position="fixed">
             <Toolbar>
             <IconButton
                 size="large"

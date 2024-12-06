@@ -23,7 +23,7 @@ const SocialMediaShare: React.FC<SocialMediaShareProps> = ({
 
   return (
     <div style={{ display: 'flex', gap: '8px' }}>
-      <FacebookShareButton url={url} quote={`${message} ${title}`}>
+      <FacebookShareButton url={url} title={`${message} ${title}`}>
         <FacebookIcon size={32} round />
       </FacebookShareButton>
       <TwitterShareButton url={url} title={`${message} ${title}`}>

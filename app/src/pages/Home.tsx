@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router';
 import { useSelector } from "react-redux";
 import { RootState } from '../services/store';
 import { useAllRecipes } from "../hooks/useAllRecipe";
+import { Box } from "@mui/material";
 
 
 const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
@@ -33,6 +34,19 @@ const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
 
   return (
     <>
+    <Box
+        sx={(theme) => ({
+          marginTop: `${theme.mixins.toolbar.minHeight}px`, // Default height
+          [theme.breakpoints.up('xs')]: {
+            '@media (orientation: landscape)': {
+              marginTop: `48px`, // Landscape mode for xs
+            },
+          },
+          [theme.breakpoints.up('sm')]: {
+            marginTop: `64px`, // Larger screens
+          },
+        })}
+      >
       {NavBar(isGuest)}
       {authenticated && <FloatingButton onClick={handleOpenModal} />}
       <RecipeBoard recipes={recipes} />
@@ -43,6 +57,7 @@ const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
       />
       {loading || recipesLoading && <div>Loading...</div>}
       {error || recipesError && <div style={{ color: "red" }}>{error}</div>}
+      </Box>
     </>
   );
 }
