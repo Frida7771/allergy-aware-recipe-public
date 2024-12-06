@@ -14,6 +14,8 @@ import { useDispatch } from 'react-redux';
 import { logout } from '../services/authSlice';
 import NavMenu from './NavMenu';
 import NavigationButtons from './NavigationButtons';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 
 
 export default function MenuAppBar({
@@ -117,6 +119,23 @@ export default function MenuAppBar({
                             >
                                 <AccountCircle />
                             </IconButton>
+                            <Menu
+  id="profile-menu"
+  anchorEl={profileAnchorEl}
+  open={Boolean(profileAnchorEl)}
+  onClose={handleCloseProfileMenu}
+  anchorOrigin={{
+    vertical: 'top',
+    horizontal: 'right',
+  }}
+  transformOrigin={{
+    vertical: 'top',
+    horizontal: 'right',
+  }}
+>
+  <MenuItem onClick={goToUserPage}>Profile</MenuItem>
+  <MenuItem onClick={gotToGuestHome}>Logout</MenuItem>
+</Menu>
                         </div>
                     ) : (
                         <Button color="inherit" onClick={gotToLoginPage}>
