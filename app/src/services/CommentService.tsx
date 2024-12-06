@@ -51,16 +51,21 @@ export const addComment = async (recipeId: string, content: string): Promise<Com
   return response.json(); // Ensure this returns the Comment object
 };
 
+
 /**
  * Deletes a comment by its ID.
  */
-export const deleteComment = async (commentId: string): Promise<void> => {
-  console.log(`Deleting comment with ID: ${commentId}`);
-  const response = await fetch(`http://localhost:${port}/comments/${commentId}`, {
+export const deleteComment = async (commentId: string) => {
+  const response = await fetch(`http://localhost:3002/comments/${commentId}`, {
     method: 'DELETE',
+    headers: {
+      'Content-Type': 'application/json',
+    },
   });
+
   if (!response.ok) {
     throw new Error('Failed to delete comment');
   }
-  console.log('Comment deleted successfully');
+
+  return response.json(); // Returns the deleted comment or a success message
 };
