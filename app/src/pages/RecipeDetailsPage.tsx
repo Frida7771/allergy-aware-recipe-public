@@ -114,6 +114,7 @@ const RecipeDetailsPage: React.FC = () => {
             </>
           )}
         </div>
+        {/* add comment component here */}
       </div>
       {isEditing && (
         <EditRecipe

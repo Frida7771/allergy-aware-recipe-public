@@ -3,6 +3,9 @@ import { Modal, Box, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import RecipeModalContent from "../components/RecipeModalContent";
 
+/**
+ * `RecipeModal` is a modal that allows users to create a new recipe.
+ */
 interface RecipeModalProps {
   open: boolean;
   onClose: () => void;
@@ -19,6 +22,11 @@ interface RecipeModalProps {
   }) => void;
 }
 
+/**
+ *  RecipeModal component
+ * @param param0  open, onClose, onSubmit 
+ * @returns   RecipeModal
+ */
 const RecipeModal: React.FC<RecipeModalProps> = ({ open, onClose, onSubmit }) => {
   return (
     <Modal
