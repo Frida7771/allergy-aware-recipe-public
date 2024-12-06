@@ -13,16 +13,20 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { getUserIdFromCookie, signOut } from '../services/userService';
 import { useDispatch } from 'react-redux';
 import { logout } from '../services/authSlice';
+import { useSelector } from 'react-redux';
+import { RootState } from '../services/store';
 
 interface SinglePageMenuAppBarProps {
   pageName: string;
 }
 
 export default function SinglePageMenuAppBar({ pageName }: SinglePageMenuAppBarProps) {
-  const [auth, setAuth] = React.useState(true);
+  // const [auth, setAuth] = React.useState(true);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const auth = useSelector((state: RootState) => state.auth.isAuthenticated);
+
 
   const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
