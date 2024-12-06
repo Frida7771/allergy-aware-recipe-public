@@ -1,4 +1,4 @@
-// src/components/CommentList.tsx
+
 import React from 'react';
 import { Comment } from '../models/comment';
 import { Button, List, ListItem, ListItemText } from '@mui/material';
@@ -8,7 +8,7 @@ interface CommentListProps {
     onDelete: (commentId: string) => void;
 }
 
-const CommentList: React.FC<CommentListProps> = ({ comments, onDelete }) => {
+const CommentDelete: React.FC<CommentListProps> = ({ comments, onDelete }) => {
     return (
         <List>
             {comments.map((comment) => (
@@ -30,4 +30,4 @@ const CommentList: React.FC<CommentListProps> = ({ comments, onDelete }) => {
     );
 };
 
-export default CommentList;
+export default CommentDelete;

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { addComment } from '../services/CommentService';
 import { Comment } from '../models/comment';
-import { fetchCommentsByRecipeId } from '../services/CommentService';
+import { getCommentsByRecipeId } from '../services/CommentService';
 
 const RecipeComments: React.FC<{ recipeId: string }> = ({ recipeId }) => {
   const [comments, setComments] = useState<Comment[]>([]);
@@ -11,7 +11,7 @@ const RecipeComments: React.FC<{ recipeId: string }> = ({ recipeId }) => {
   // Load existing comments
   const loadComments = async () => {
     try {
-      const data = await fetchCommentsByRecipeId(recipeId);
+      const data = await getCommentsByRecipeId(recipeId);
       setComments(data);
     } catch {
       setError('Failed to fetch comments.');

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Typography, Paper } from '@mui/material';
 import { Comment } from '../models/comment';
-import { fetchCommentsByUserId } from '../services/CommentService';
+import { getCommentsByUserId } from '../services/CommentService';
 import SinglePageMenuAppBar from '../components/SinglePageNavBar';
 import { getUserIdFromCookie } from '../services/userService';
 
@@ -22,7 +22,9 @@ const CommentPage: React.FC = () => {
                 setIsLoggedIn(true); // Logged-in user
 
                 // Fetch comments for the current user
-                const data = await fetchCommentsByUserId(userId);
+                const data = await getCommentsByUserId(userId);
+                console.log("Fetched Comments:", data); // Log the fetched comments for debugging
+                setComments(data); // Set the comments state with the fetched data
 
             } catch (error) {
                 setError('Failed to fetch user comments.');

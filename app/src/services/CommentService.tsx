@@ -3,9 +3,9 @@ import { Comment } from '../models/comment';
 const port = '3002'; // Ensure the backend is running on this port
 
 /**
- * Fetches all comments for a given recipe.
+ * get all comments for a given recipe.
  */
-export const fetchCommentsByRecipeId = async (recipeId: string): Promise<Comment[]> => {
+export const getCommentsByRecipeId = async (recipeId: string): Promise<Comment[]> => {
   console.log(`Fetching comments for recipe with ID: ${recipeId}`);
   const response = await fetch(`http://localhost:${port}/comments?recipeId=${recipeId}`);
   if (!response.ok) {
@@ -17,8 +17,9 @@ export const fetchCommentsByRecipeId = async (recipeId: string): Promise<Comment
 /**
  * Fetches all comments by a given user.
  */
-export const fetchCommentsByUserId = async (userId: string): Promise<Comment[]> => {
-  const response = await fetch(`http://localhost:3002/user/${userId}`);
+export const getCommentsByUserId = async (userId: string): Promise<Comment[]> => {
+  const response = await fetch(`http://localhost:${port}/comment/user/${userId}`);
+
   if (!response.ok) {
       throw new Error(`Failed to fetch comments: ${response.statusText}`);
   }

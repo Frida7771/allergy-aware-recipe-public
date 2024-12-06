@@ -6,7 +6,7 @@ interface CommentFormProps {
     onAddComment: (content: string) => void;
 }
 
-const CommentForm: React.FC<CommentFormProps> = ({ onAddComment }) => {
+const CommentAdd: React.FC<CommentFormProps> = ({ onAddComment }) => {
     const [content, setContent] = useState<string>('');
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -36,4 +36,4 @@ const CommentForm: React.FC<CommentFormProps> = ({ onAddComment }) => {
     );
 };
 
-export default CommentForm;
+export default CommentAdd;
