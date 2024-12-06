@@ -35,17 +35,18 @@ const CommentPage: React.FC = () => {
         loadComments();
     }, []);
 
-    // Handle deleting a comment
     const handleDeleteComment = async (commentId: string) => {
         try {
-            await deleteComment(commentId); // Call deleteComment service function
-            // Remove the deleted comment from the state
+            const result = await deleteComment(commentId);
+            console.log(result.message || 'Comment deleted successfully');
+            // Update state to remove the deleted comment
             setComments(comments.filter(comment => comment.id !== commentId));
         } catch (error) {
             setError('Failed to delete comment.');
-            console.error(error);
+            console.error('Error deleting comment:', error);
         }
     };
+    
 
     return (
         <>

@@ -26,6 +26,8 @@ export const getCommentsByUserId = async (userId: string): Promise<Comment[]> =>
   return response.json();
 };
 
+
+
 /**
  * Adds a new comment to a recipe.
  */
@@ -36,7 +38,7 @@ export const addComment = async (recipeId: string, content: string): Promise<Com
     creator: 'Anonymous', // Or use the logged-in user's name if available
   };
 
-  const response = await fetch(`http://localhost:${port}/comments`, {
+  const response = await fetch(`http://localhost:${port}/comment/${recipeId}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -52,20 +54,29 @@ export const addComment = async (recipeId: string, content: string): Promise<Com
 };
 
 
+
+
+
 /**
  * Deletes a comment by its ID.
  */
 export const deleteComment = async (commentId: string) => {
-  const response = await fetch(`http://localhost:3002/comments/${commentId}`, {
-    method: 'DELETE',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+  const response = await fetch(`http://localhost:${port}/comment/${commentId}`, {
+      method: 'DELETE',
+      headers: {
+          'Content-Type': 'application/json',
+      },
   });
 
   if (!response.ok) {
-    throw new Error('Failed to delete comment');
+      throw new Error('Failed to delete comment');
   }
 
-  return response.json(); // Returns the deleted comment or a success message
+  // Handle empty response body
+  try {
+      const result = await response.json(); // Attempt to parse JSON response
+      return result;
+  } catch {
+      return { message: 'No content' }; // Fallback if the response is empty
+  }
 };
