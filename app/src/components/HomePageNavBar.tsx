@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React, { useState } from 'react';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
@@ -6,110 +6,135 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import AccountCircle from '@mui/icons-material/AccountCircle';
-import MenuItem from '@mui/material/MenuItem';
-import Menu from '@mui/material/Menu';
+import TextField from '@mui/material/TextField';
 import { Button } from '@mui/material';
 import { useNavigate } from 'react-router';
 import { getUserIdFromCookie, signOut } from '../services/userService';
 import { useDispatch } from 'react-redux';
 import { logout } from '../services/authSlice';
+import NavMenu from './NavMenu';
+import NavigationButtons from './NavigationButtons';
 
-export default function MenuAppBar(isGuest: boolean) {
-    const [auth, setAuth] = React.useState(!isGuest);
-    const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-    const navigate  = useNavigate();
+
+export default function MenuAppBar({
+    isGuest,
+    onSearch,
+}: {
+    isGuest: boolean;
+    onSearch: (searchTerm: string) => void;
+}) {
+    const [auth, setAuth] = useState(!isGuest);
+    const [profileAnchorEl, setProfileAnchorEl] = useState<null | HTMLElement>(null);
+    const [navOpen, setNavOpen] = useState(false);
+    const [searchTerm, setSearchTerm] = useState('');
+    const navigate = useNavigate();
     const dispatch = useDispatch();
-    const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
-        setAnchorEl(event.currentTarget);
+
+    const handleProfileMenu = (event: React.MouseEvent<HTMLElement>) => {
+        setProfileAnchorEl(event.currentTarget);
     };
 
-    const handleClose = () => {
-        setAnchorEl(null);
+    const handleCloseProfileMenu = () => {
+        setProfileAnchorEl(null);
     };
-    const gotToCommentPage=()=>{
-        navigate("/comment");
-    }
-    const gotToIngredientPage=()=>{
-        navigate("/ingredient");
-    }
-    const gotToLoginPage=()=>{
+
+    const gotToLoginPage = () => {
+        navigate('/');
+    };
+
+    const gotToGuestHome = () => {
         signOut();
         dispatch(logout());
-        navigate("/");
-    }
-    const goToUserPage=()=>{
+        navigate('/home/guest');
+    };
+
+    const goToUserPage = () => {
         const id = getUserIdFromCookie();
         navigate(`/userprofile/${id}`);
-    }
+    };
 
+    const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setSearchTerm(event.target.value);
+        onSearch(event.target.value);
+    };
 
     return (
         <Box sx={{ flexGrow: 1 }}>
-        <AppBar position="static">
-            <Toolbar>
-            <IconButton
-                size="large"
-                edge="start"
-                color="inherit"
-                aria-label="menu"
-                sx={{ mr: 2 }}
-            >
-                <MenuIcon />
-            </IconButton>
-            <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-                Home
-            </Typography>
-            <Box sx={{ flexGrow: 100, display: { xs: 'none', md: 'flex' } }}>
-
-                <Button 
-                    onClick={gotToCommentPage} 
-                    sx={{ my: 3, color: 'white', display: 'block' }}>
-                        Comment
-                </Button>
-
-                <Button 
-                    onClick={gotToIngredientPage} 
-                    sx={{ my: 3, color: 'white', display: 'block' }}>
-                        Ingredient
-                </Button>
-            </Box>
-            {auth && (
-                <div>
-                <IconButton
-                    size="large"
-                    aria-label="account of current user"
-                    aria-controls="menu-appbar"
-                    aria-haspopup="true"
-                    onClick={handleMenu}
-                    color="inherit"
-                >
-                    <AccountCircle />
-                </IconButton>
-                <Menu
-                    id="menu-appbar"
-                    anchorEl={anchorEl}
-                    anchorOrigin={{
-                    vertical: 'top',
-                    horizontal: 'right',
-                    }}
-                    keepMounted
-                    transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'right',
-                    }}
-                    open={Boolean(anchorEl)}
-                    onClose={handleClose}
-                >
-                    <MenuItem onClick={goToUserPage}>Profile</MenuItem>
-                    <MenuItem onClick={gotToLoginPage}>Sign Out</MenuItem>
-                </Menu>
-                </div>
-            )}
-            {!auth && (
-                <Button color="inherit" onClick={gotToLoginPage}>Login</Button>
-            )}
-            </Toolbar>
-        </AppBar>
+            <AppBar position="fixed">
+                <Toolbar>
+                    {/* Hamburger Icon for Small Screens */}
+                    <IconButton
+                        size="large"
+                        edge="start"
+                        color="inherit"
+                        aria-label="menu"
+                        sx={{ display: { xs: 'flex', md: 'none' }, mr: 2 }}
+                        onClick={() => setNavOpen(true)}
+                    >
+                        <MenuIcon />
+                    </IconButton>
+                    {/* Home Title */}
+                    <Typography
+                        variant="h6"
+                        component="div"
+                        sx={{
+                            flexGrow: 1,
+                            fontFamily: '"Lobster", cursive',
+                            fontSize: '1.5rem',
+                            fontWeight: 'bold',
+                        }}
+                    >
+                        Flavor Lab
+                    </Typography>
+                    {/* Search Bar for Larger Screens */}
+                    <TextField
+                        variant="outlined"
+                        placeholder="Search Recipes"
+                        size="small"
+                        sx={{
+                            backgroundColor: 'white',
+                            borderRadius: 1,
+                            mr: 3,
+                            display: { xs: 'none', md: 'flex' },
+                        }}
+                        value={searchTerm}
+                        onChange={handleSearchChange}
+                    />
+                    {/* Navigation Buttons for Larger Screens */}
+                    <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
+                        <NavigationButtons />
+                    </Box>
+                    {/* User Account Section */}
+                    {auth ? (
+                        <div>
+                            <IconButton
+                                size="large"
+                                aria-label="account of current user"
+                                aria-controls="profile-menu"
+                                aria-haspopup="true"
+                                onClick={handleProfileMenu}
+                                color="inherit"
+                            >
+                                <AccountCircle />
+                            </IconButton>
+                        </div>
+                    ) : (
+                        <Button color="inherit" onClick={gotToLoginPage}>
+                            Login
+                        </Button>
+                    )}
+                </Toolbar>
+            </AppBar>
+            {/* Full Width Nav Menu for Small Screens */}
+            <NavMenu
+                open={navOpen}
+                onClose={() => setNavOpen(false)}
+                onSearch={(term) => {
+                    setSearchTerm(term);
+                    onSearch(term);
+                }}
+                navigate={navigate}
+            />
         </Box>
     );
-    }
+}

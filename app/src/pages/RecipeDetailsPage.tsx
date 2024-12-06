@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material';
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Box } from '@mui/material';
 import HeroImage from '../components/HeroImage';
 import RecipeTitle from '../components/RecipeTitle';
 import RecipeRatings from '../components/RecipeRatings';
@@ -79,71 +79,87 @@ const RecipeDetailsPage: React.FC = () => {
     return <p className={styles.message}>Recipe not found.</p>;
   }
 
+
   return (
     <>
-      <SinglePageMenuAppBar pageName="Recipe" />
-      <div className={`${styles.recipeDetails} ${isEditing ? styles.pushLeft : ''}`}>
-        <HeroImage imageUrl={recipe.picture || ''} />
-        <RecipeTitle title={recipe.name} />
-        <RecipeRatings value={recipe.rating} />
-        <div className={styles.shareContainer}>
-          <SocialMediaShare title={document.title}/>
-          <ShareButton title={document.title}/>
-        </div>
-        <RecipeIngredients ingredients={recipe.ingredients} />
-        <StepByStepGuide steps={recipe.steps} />
-        <div className={styles.buttonContainer}>
-          {userid === recipe.creator && (
-            <>
-              <Button
-                variant="contained"
-                color="primary"
-                sx={{ width: '48%' }}
-                onClick={() => setIsEditing(true)}
-              >
-                Edit Recipe
-              </Button>
-              <Button
-                variant="contained"
-                color="secondary"
-                sx={{ width: '48%' }}
-                onClick={() => setDeleteDialogOpen(true)}
-              >
-                Delete Recipe
-              </Button>
-            </>
-          )}
-        </div>
-      </div>
-      {isEditing && (
-        <EditRecipe
-          recipe={recipe}
-          onClose={() => setIsEditing(false)}
-          onUpdateSuccess={() => {
-            setIsEditing(false);
-            refetchRecipeData();
-          }}
-        />
-      )}
-      <Dialog
-        open={deleteDialogOpen}
-        onClose={() => setDeleteDialogOpen(false)}
+      <Box
+        sx={(theme) => ({
+          marginTop: `${theme.mixins.toolbar.minHeight}px`, // Default height
+          [theme.breakpoints.up('xs')]: {
+            '@media (orientation: landscape)': {
+              marginTop: `48px`, // Landscape mode for xs
+            },
+          },
+          [theme.breakpoints.up('sm')]: {
+            marginTop: `64px`, // Larger screens
+          },
+        })}
       >
-        <DialogTitle>Confirm Deletion</DialogTitle>
-        <DialogContent>
-          <DialogContentText>
-            Are you sure you want to delete this recipe? This action cannot be undone.
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setDeleteDialogOpen(false)} color="primary">
-            Cancel
-          </Button>
-          <Button onClick={handleDeleteRecipe} color="error" variant="contained">
-            Delete
-          </Button>
-        </DialogActions>
-      </Dialog>
+        <SinglePageMenuAppBar pageName="Recipe" />
+        <div className={`${styles.recipeDetails} ${isEditing ? styles.pushLeft : ''}`}>
+          <HeroImage imageUrl={recipe.picture || ''} />
+          <RecipeTitle title={recipe.name} />
+          <RecipeRatings value={recipe.rating} />
+          <div className={styles.shareContainer}>
+            <SocialMediaShare title={document.title} />
+            <ShareButton title={document.title} />
+          </div>
+          <RecipeIngredients ingredients={recipe.ingredients} />
+          <StepByStepGuide steps={recipe.steps} />
+          <div className={styles.buttonContainer}>
+            {userid === recipe.creator && (
+              <>
+                <Button
+                  variant="contained"
+                  color="primary"
+                  sx={{ width: '48%' }}
+                  onClick={() => setIsEditing(true)}
+                >
+                  Edit Recipe
+                </Button>
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  sx={{ width: '48%' }}
+                  onClick={() => setDeleteDialogOpen(true)}
+                >
+                  Delete Recipe
+                </Button>
+              </>
+            )}
+          </div>
+          {/* add comment component here */}
+        </div>
+        {isEditing && (
+          <EditRecipe
+            recipe={recipe}
+            onClose={() => setIsEditing(false)}
+            onUpdateSuccess={() => {
+              setIsEditing(false);
+              refetchRecipeData();
+            }}
+          />
+        )}
+        <Dialog
+          open={deleteDialogOpen}
+          onClose={() => setDeleteDialogOpen(false)}
+        >
+          <DialogTitle>Confirm Deletion</DialogTitle>
+          <DialogContent>
+            <DialogContentText>
+              Are you sure you want to delete this recipe? This action cannot be undone.
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setDeleteDialogOpen(false)} color="primary">
+              Cancel
+            </Button>
+            <Button onClick={handleDeleteRecipe} color="error" variant="contained">
+              Delete
+            </Button>
+          </DialogActions>
+        </Dialog>
+      </Box >
     </>
   );
 };
