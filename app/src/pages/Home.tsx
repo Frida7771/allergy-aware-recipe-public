@@ -12,18 +12,18 @@ import { useAllRecipes } from "../hooks/useAllRecipe";
 import { Box } from "@mui/material";
 
 
-const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
+const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { recipes, refreshRecipes, loading: recipesLoading, error: recipesError } = useAllRecipes();  
+  const { recipes, refreshRecipes, loading: recipesLoading, error: recipesError } = useAllRecipes();
   const { handleRecipeSubmit, loading, error } = useRecipeSubmitHandler(() => {
     refreshRecipes();
     setIsModalOpen(false);
   });
-  const navigate  = useNavigate();
+  const navigate = useNavigate();
   const authenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
 
 
-  if(isSignIn() == false && isGuest == false){
+  if (isSignIn() == false && isGuest == false) {
     useEffect(() => {
       navigate('/');
     }, [navigate]);
@@ -34,7 +34,7 @@ const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
 
   return (
     <>
-    <Box
+      <Box
         sx={(theme) => ({
           marginTop: `${theme.mixins.toolbar.minHeight}px`, // Default height
           [theme.breakpoints.up('xs')]: {
@@ -47,16 +47,16 @@ const Home: React.FC<{ isGuest: boolean }> = ({ isGuest }) =>  {
           },
         })}
       >
-      {NavBar(isGuest)}
-      {authenticated && <FloatingButton onClick={handleOpenModal} />}
-      <RecipeBoard recipes={recipes} />
-      <RecipeModal
-        open={isModalOpen}
-        onClose={handleCloseModal}
-        onSubmit={handleRecipeSubmit}
-      />
-      {loading || recipesLoading && <div>Loading...</div>}
-      {error || recipesError && <div style={{ color: "red" }}>{error}</div>}
+        {NavBar(isGuest)}
+        {authenticated && <FloatingButton onClick={handleOpenModal} />}
+        <RecipeBoard recipes={recipes} />
+        <RecipeModal
+          open={isModalOpen}
+          onClose={handleCloseModal}
+          onSubmit={handleRecipeSubmit}
+        />
+        {loading || recipesLoading && <div>Loading...</div>}
+        {error || recipesError && <div style={{ color: "red" }}>{error}</div>}
       </Box>
     </>
   );

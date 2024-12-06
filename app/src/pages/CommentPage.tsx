@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Container, Typography, Paper } from '@mui/material';
+import { Container, Typography, Paper, Box } from '@mui/material';
 import { Comment } from '../models/comment';
 import { getCommentsByUserId } from '../services/CommentService';
 import SinglePageMenuAppBar from '../components/SinglePageNavBar';
@@ -37,6 +37,19 @@ const CommentPage: React.FC = () => {
 
     return (
         <>
+            <Box
+        sx={(theme) => ({
+          marginTop: `${theme.mixins.toolbar.minHeight}px`, // Default height
+          [theme.breakpoints.up('xs')]: {
+            '@media (orientation: landscape)': {
+              marginTop: `48px`, // Landscape mode for xs
+            },
+          },
+          [theme.breakpoints.up('sm')]: {
+            marginTop: `64px`, // Larger screens
+          },
+        })}
+      >
             <SinglePageMenuAppBar pageName="My Comments" />
             <Container maxWidth="md">
                 <Paper style={{ padding: '20px', marginTop: '20px' }}>
@@ -64,6 +77,7 @@ const CommentPage: React.FC = () => {
                     )}
                 </Paper>
             </Container>
+            </Box>
         </>
     );
 };

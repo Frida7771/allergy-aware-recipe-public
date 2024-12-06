@@ -5,6 +5,7 @@ import {
   Paper,
   Button,
   Stack,
+  Box,
 } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import IngredientCard from '../components/IngredientCard';
@@ -107,6 +108,19 @@ const IngredientPage: React.FC = () => {
 
   return (
     <>
+      <Box
+        sx={(theme) => ({
+          marginTop: `${theme.mixins.toolbar.minHeight}px`, // Default height
+          [theme.breakpoints.up('xs')]: {
+            '@media (orientation: landscape)': {
+              marginTop: `48px`, // Landscape mode for xs
+            },
+          },
+          [theme.breakpoints.up('sm')]: {
+            marginTop: `64px`, // Larger screens
+          },
+        })}
+      >
       <SinglePageMenuAppBar pageName="Ingredient" />
       <div>
         <Container style={{ marginTop: '20px' }}>
@@ -143,6 +157,7 @@ const IngredientPage: React.FC = () => {
           )}
         </Container>
       </div>
+      </Box>
     </>
   );
 };
