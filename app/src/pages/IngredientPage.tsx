@@ -7,7 +7,6 @@ import {
   Stack,
 } from '@mui/material';
 import Grid from '@mui/material/Grid';
-import MenuAppBar from '../components/HomePageNavBar';
 import IngredientCard from '../components/IngredientCard';
 import IngredientForm from '../components/IngredientForm';
 import AllergenList from '../components/AllergenList';
@@ -26,6 +25,7 @@ import {
 } from '../services/AllergenService';
 import { Ingredient } from '../models/Ingredient';
 import { Allergen } from '../models/Allergen';
+import SinglePageMenuAppBar from '../components/SinglePageNavBar';
 
 const IngredientPage: React.FC = () => {
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
@@ -107,7 +107,7 @@ const IngredientPage: React.FC = () => {
 
   return (
     <div>
-      <MenuAppBar isGuest={false} /> {/* 导航栏 */}
+      <SinglePageMenuAppBar pageName="Ingredient" /> {/* 导航栏 */}
       <Container style={{ marginTop: '20px' }}>
         <Typography variant="h4" gutterBottom>
           Ingredients Manager
