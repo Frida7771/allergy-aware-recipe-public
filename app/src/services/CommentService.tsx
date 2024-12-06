@@ -7,7 +7,7 @@ const port = '3002'; // Ensure the backend is running on this port
  */
 export const getCommentsByRecipeId = async (recipeId: string): Promise<Comment[]> => {
   console.log(`Fetching comments for recipe with ID: ${recipeId}`);
-  const response = await fetch(`http://localhost:${port}/comments?recipeId=${recipeId}`);
+  const response = await fetch(`http://localhost:${port}/comment/recipe/${recipeId}`);
   if (!response.ok) {
     throw new Error('Failed to fetch comments');
   }

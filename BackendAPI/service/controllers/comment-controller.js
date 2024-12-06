@@ -8,11 +8,14 @@ export const getCommentsByRecipeId = async (req, res) => {
     const { recipeId } = req.params;
     try {
         const comments = await commentService.getCommentsByRecipeId(recipeId);
+
+        // Format comments if necessary
         const response = comments.map((comment) => ({
             ...comment._doc,
             id: comment._id,
-            _id: undefined,
+            _id: undefined, // Exclude internal MongoDB ID
         }));
+
         successResponse(res, 200, response);
     } catch (error) {
         errorResponse(res, 500, error.message);
@@ -29,18 +32,19 @@ export const getCommentsByUserId = async (req, res) => {
     try {
         const comments = await commentService.getCommentsByUserId(userId);
 
-        // Format comments if necessary (e.g., remove _id, etc.)
+        // Format comments if necessary
         const response = comments.map((comment) => ({
             ...comment._doc,
             id: comment._id,
-            _id: undefined,
+            _id: undefined, // Exclude internal MongoDB ID
         }));
 
-        successResponse(res, 200, response); // Send back comments with userName instead of userId
+        successResponse(res, 200, response);
     } catch (error) {
         errorResponse(res, 500, error.message);
     }
 };
+
 
 
 
@@ -49,18 +53,30 @@ export const getCommentsByUserId = async (req, res) => {
  */
 export const addCommentToRecipe = async (req, res) => {
     const { recipeId } = req.params;
+    console.log("Received recipeId:", recipeId);  // Log the incoming recipeId
+    const { userId, content } = req.body;
+
     try {
-        const comment = await commentService.addCommentToRecipe(recipeId, req.body);
+        const newComment = await commentService.addCommentToRecipe(recipeId, { userId, content });
+
         const response = {
-            ...comment._doc,
-            id: comment._id,
-            _id: undefined,
+            id: newComment._id,
+            recipeId: newComment.recipeId,
+            userId: newComment.userId,
+            creator: newComment.creator,
+            content: newComment.content,
+            creationTime: newComment.creationTime,
         };
+
         successResponse(res, 201, response);
     } catch (error) {
-        errorResponse(res, 400, error.message);
+        errorResponse(res, 500, error.message);
     }
 };
+
+
+
+
 
 
 
@@ -83,18 +99,29 @@ export const deleteComment = async (req, res) => {
  */
 export const addCommentByUserId = async (req, res) => {
     const { userId } = req.params; // Extract userId from URL parameters
-    const { id, recipeId, content } = req.body; // Extract all required fields from the request body
+    const { recipeId, content } = req.body; // Extract necessary fields from request body
 
     try {
-        // Pass all fields to the service function
-        const newComment = await commentService.addCommentByUserId(userId, { id, recipeId, content});
+        // Call the service function to add the comment
+        const newComment = await commentService.addCommentByUserId(userId, { recipeId, content });
 
-        // Respond with the created comment
-        successResponse(res, 201, newComment);
+        // Format the response to include userId
+        const response = {
+            id: newComment._id,
+            userId: newComment.userId, // Include the userId
+            recipeId: newComment.recipeId,
+            creator: newComment.creator,
+            content: newComment.content,
+            creationTime: newComment.creationTime,
+        };
+
+        successResponse(res, 201, response);
     } catch (error) {
         errorResponse(res, 500, error.message);
     }
 };
+
+
 
 
 
