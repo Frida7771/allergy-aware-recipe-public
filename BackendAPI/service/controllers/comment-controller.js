@@ -12,8 +12,6 @@ export const getCommentsByRecipeId = async (req, res) => {
         // Format comments if necessary
         const response = comments.map((comment) => ({
             ...comment._doc,
-            id: comment._id,
-            _id: undefined, // Exclude internal MongoDB ID
         }));
 
         successResponse(res, 200, response);
@@ -35,8 +33,6 @@ export const getCommentsByUserId = async (req, res) => {
         // Format comments if necessary
         const response = comments.map((comment) => ({
             ...comment._doc,
-            id: comment._id,
-            _id: comment._id, // Exclude internal MongoDB ID
         }));
 
         successResponse(res, 200, response);
@@ -60,7 +56,6 @@ export const addCommentToRecipe = async (req, res) => {
         const newComment = await commentService.addCommentToRecipe(recipeId, { userId, content });
 
         const response = {
-            id: newComment._id,
             recipeId: newComment.recipeId,
             userId: newComment.userId,
             creator: newComment.creator,
@@ -84,12 +79,12 @@ export const addCommentToRecipe = async (req, res) => {
  * Delete a specific comment
  */
 export const deleteComment = async (req, res) => {
-    const { commentId } = req.params;
+    const { commentId } = req.params
     try {
         await commentService.deleteComment(commentId);
         successResponse(res, 204, null);
     } catch (error) {
-        errorResponse(res, error.message.includes("not found") ? 404 : 500, error.message);
+        errorResponse(res, error.message.includes('not found') ? 404 : 500, error.message);
     }
 };
 

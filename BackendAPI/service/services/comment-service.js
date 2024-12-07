@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import Comment from "../models/comment.js";
 import User from "../models/user-model.js"; // Import the User model to fetch the username
+import Recipe from "../models/recipe.js";
 
 
 
@@ -73,21 +74,16 @@ export const addCommentToRecipe = async (recipeId, commentData) => {
 /**
  * Delete comment by a comment id
  */
-export const deleteComment = async (req, res) => {
-    const { commentId } = req.params;
-
+export const deleteComment = async (commentId) => {
+    console.log("Deleting comment with ID:", commentId);
     try {
         // Attempt to find and delete the comment by its _id
         const deletedComment = await Comment.findByIdAndDelete(commentId);
-
         if (!deletedComment) {
-            return res.status(404).json({ message: 'Comment not found' });
+            throw new Error("Comment not found");
         }
-
-        res.json({ message: 'Comment deleted successfully' });
     } catch (error) {
-        console.error('Error deleting comment:', error);
-        res.status(500).json({ message: 'Failed to delete comment' });
+        throw new Error(`Error deleting comment with ID ${commentId}: ${error.message}`);
     }
 };
 

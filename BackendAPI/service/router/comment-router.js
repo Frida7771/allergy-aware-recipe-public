@@ -10,7 +10,7 @@ router.get("/recipe/:recipeId", commentController.getCommentsByRecipeId);
 router.get("/user/:userId", commentController.getCommentsByUserId);
 
 // Route to add a new comment to a specific recipe
-router.post("/comment/:recipeId", commentController.addCommentToRecipe);
+router.post("/:recipeId", commentController.addCommentToRecipe);
 
 // Route to delete a specific comment
 router.delete("/:commentId", commentController.deleteComment);
