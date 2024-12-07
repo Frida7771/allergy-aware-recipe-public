@@ -1,14 +1,13 @@
 import React from 'react';
 import { Button } from '@mui/material';
-import DeleteConfirmation from './RecipeDetailsDeleteConfirmation'; // Adjust the import path as needed
+import DeleteRecipe from './DeleteRecipe';
 
 interface RecipeEditButtonsProps {
   userid?: string;
   recipeCreator?: string;
   setIsEditing: React.Dispatch<React.SetStateAction<boolean>>;
-  deleteDialogOpen: boolean;
-  setDeleteDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  handleDeleteRecipe: () => Promise<void>;
+  recipeId: string;
+  onDeleteSuccess?: () => void;
   buttonContainerClassName?: string;
 }
 
@@ -16,9 +15,8 @@ const RecipeEditButtons: React.FC<RecipeEditButtonsProps> = ({
   userid,
   recipeCreator,
   setIsEditing,
-  deleteDialogOpen,
-  setDeleteDialogOpen,
-  handleDeleteRecipe,
+  recipeId,
+  onDeleteSuccess,
   buttonContainerClassName
 }) => {
   // Only render if the logged-in user is the creator of the recipe
@@ -34,19 +32,7 @@ const RecipeEditButtons: React.FC<RecipeEditButtonsProps> = ({
       >
         Edit Recipe
       </Button>
-      <Button
-        variant="contained"
-        color="secondary"
-        sx={{ width: '48%' }}
-        onClick={() => setDeleteDialogOpen(true)}
-      >
-        Delete Recipe
-      </Button>
-      <DeleteConfirmation
-        open={deleteDialogOpen}
-        onClose={() => setDeleteDialogOpen(false)}
-        onConfirm={handleDeleteRecipe}
-      />
+      <DeleteRecipe recipeId={recipeId} onDeleteSuccess={onDeleteSuccess} />
     </div>
   );
 };
