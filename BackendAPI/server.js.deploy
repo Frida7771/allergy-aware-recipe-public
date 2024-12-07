@@ -5,6 +5,7 @@ import https from 'https';
 import path from 'path';
 import initialize from './service/app.js';
 
+// Also need to change all frontend request to backend to https://domain.com/endpoints before use
 dotenv.config();
 
 const app = express();
