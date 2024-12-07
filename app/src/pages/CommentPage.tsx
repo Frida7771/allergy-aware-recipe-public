@@ -78,7 +78,7 @@ const CommentPage: React.FC = () => {
                             </Typography>
                         ) : (
                             comments.map((comment) => (
-                                <div key={comment.userId} style={{ marginBottom: '10px' }}>
+                                <div key={comment._id} style={{ marginBottom: '10px' }}>
                                     <Typography variant="body1">
                                         <strong>{comment.creator}:</strong> {comment.content}
                                     </Typography>
