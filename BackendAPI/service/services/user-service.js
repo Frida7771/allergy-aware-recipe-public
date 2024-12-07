@@ -87,6 +87,6 @@ export const update = async(userId, FName, LName, picture) =>{
             } }, // update
         { new: true } // options
       );
-      console.log( updatedUser)
+    //   console.log( updatedUser)
       return updatedUser;
 }
