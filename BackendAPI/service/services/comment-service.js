@@ -29,12 +29,6 @@ export const getCommentsByUserId = async (userId) => {
 };
 
 
-
-
-
-
-
-
 /**
  * Add a comment to a specific recipe
  */
@@ -86,7 +80,6 @@ export const deleteComment = async (commentId) => {
         throw new Error(`Error deleting comment with ID ${commentId}: ${error.message}`);
     }
 };
-
 
 
 //add comment by userId

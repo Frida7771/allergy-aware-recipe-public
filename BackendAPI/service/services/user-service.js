@@ -80,7 +80,6 @@ export const update = async(userId, FName, LName, picture) =>{
         { _id: userId }, // filter
         { $set: 
             { 
-                userName: userName,
                 firstName: FName,
                 lastName: LName,
                 picture: picture
