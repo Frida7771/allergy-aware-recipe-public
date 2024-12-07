@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Container, Typography, Paper, Box, Button } from '@mui/material';
+import { Container, Typography, Paper, Box, Button, Divider } from '@mui/material';
 import { Comment } from '../models/comment';
-import { getCommentsByUserId, deleteComment } from '../services/CommentService'; // Import deleteComment
+import { getCommentsByUserId, deleteComment } from '../services/CommentService';
 import SinglePageMenuAppBar from '../components/SinglePageNavBar';
 import { getUserIdFromCookie } from '../services/userService';
 
@@ -45,20 +45,19 @@ const CommentPage: React.FC = () => {
             console.error('Error deleting comment:', error);
         }
     };
-    
 
     return (
         <>
             <Box
                 sx={(theme) => ({
-                    marginTop: `${theme.mixins.toolbar.minHeight}px`, // Default height
+                    marginTop: `${theme.mixins.toolbar.minHeight}px`,
                     [theme.breakpoints.up('xs')]: {
                         '@media (orientation: landscape)': {
-                            marginTop: `48px`, // Landscape mode for xs
+                            marginTop: `48px`,
                         },
                     },
                     [theme.breakpoints.up('sm')]: {
-                        marginTop: `64px`, // Larger screens
+                        marginTop: `64px`,
                     },
                 })}
             >
@@ -76,15 +75,15 @@ const CommentPage: React.FC = () => {
                                 This user doesn't have any comments yet.
                             </Typography>
                         ) : (
-                            comments.map((comment) => (
+                            comments.map((comment, index) => (
                                 <div key={comment._id} style={{ marginBottom: '10px' }}>
                                     <Typography variant="body1">
                                         <strong>{comment.creator}:</strong> {comment.content}
                                     </Typography>
                                     <Typography variant="body2" color="textSecondary">
-                                        {comment.creationTime}
+                                        {new Date(comment.creationTime).toLocaleString()}
                                     </Typography>
-                                    
+
                                     {/* Delete Button */}
                                     <Button
                                         variant="outlined"
@@ -94,6 +93,7 @@ const CommentPage: React.FC = () => {
                                     >
                                         Delete Comment
                                     </Button>
+                                    {index < comments.length - 1 && <Divider sx={{ my: 2 }} />}
                                 </div>
                             ))
                         )}

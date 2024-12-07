@@ -3,7 +3,7 @@ import { Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
 const navItems = [
-    { label: 'Comment', path: '/comment' },
+    { label: 'My Comment', path: '/comment' },
     { label: 'Ingredient', path: '/ingredient' },
 ];
 

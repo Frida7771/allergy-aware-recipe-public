@@ -29,14 +29,14 @@ export const getCommentsByUserId = async (userId: string): Promise<Comment[]> =>
 /**
  * Adds a new comment to a recipe.
  */
-export const addComment = async (recipeId: string, content: string): Promise<Comment> => {
+export const addComment = async (recipeId: string, content: string, userId: string): Promise<Comment> => {
   const newComment = {
     recipeId,
     content,
-    creator: 'Anonymous', // Replace with logged-in user if applicable
+    userId,  
   };
 
-  const response = await fetch(`http://localhost:${port}/comment`, { // Updated URL
+  const response = await fetch(`http://localhost:${port}/comment/${recipeId}`, {  
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

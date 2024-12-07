@@ -15,6 +15,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '../services/store';
 import RecipeEditButtons from '../components/RecipeEditButtons';
 import { useRecipe } from '../hooks/useRecipe';
+import CommentSection from '../components/CommentSection';
 
 const RecipeDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -61,6 +62,7 @@ const RecipeDetailsPage: React.FC = () => {
           </div>
           <RecipeIngredients ingredients={recipe.ingredients} />
           <StepByStepGuide steps={recipe.steps} />
+          <CommentSection recipeId={id!} />
           <RecipeEditButtons
             userid={userid}
             recipeCreator={recipe.creator}
