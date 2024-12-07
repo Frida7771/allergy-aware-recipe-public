@@ -20,27 +20,13 @@ export const fetchAllAllergens = async (): Promise<Allergen[]> => {
   return response.json();
 };
 
-// export async function addAllergenToIngredient(ingredientId: string, allergenName: string) {
-//   const response = await fetch(`${BASE_URL}/ingredients/${ingredientId}/allergies`, {
-//     method: 'POST',
-//     headers: { 'Content-Type': 'application/json' },
-//     body: JSON.stringify({ allergen: allergenName }), // 发送名称
-//   });
-
-//   if (!response.ok) {
-//     const errorText = await response.text();
-//     throw new Error(errorText || 'Failed to add allergen to ingredient');
-//   }
-
-//   return await response.json();
-// }
 export async function addAllergenToIngredient(ingredientId: string, allergenName: string) {
   console.log('Sending request to add allergen:', { ingredientId, allergenName });
 
   const response = await fetch(`${BASE_URL}/ingredients/${ingredientId}/allergies`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ allergen: allergenName }), // 确保发送的是名称
+    body: JSON.stringify({ allergen: allergenName }), 
   });
 
   if (!response.ok) {
@@ -52,7 +38,7 @@ export async function addAllergenToIngredient(ingredientId: string, allergenName
   const data = await response.json();
   console.log('Allergen added successfully:', data);
 
-  return data; // 返回服务器响应的过敏原数据
+  return data; 
 }
 
 

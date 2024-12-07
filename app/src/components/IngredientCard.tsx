@@ -9,7 +9,7 @@ interface IngredientCardProps {
   onSelect: () => void; 
 }
 
-const IngredientCard: React.FC<IngredientCardProps> = ({ ingredient, onDelete, onUpdate, onSelect }) => {
+const IngredientCard: React.FC<IngredientCardProps> = ({ ingredient, onDelete, onSelect }) => {
   return (
     <Card>
       <CardContent>

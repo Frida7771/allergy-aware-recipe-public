@@ -1,6 +1,5 @@
 import React from 'react';
-import { List, ListItem, ListItemText, IconButton } from '@mui/material';
-import DeleteIcon from '@mui/icons-material/Delete';
+import { List, ListItem, ListItemText } from '@mui/material';
 import { Allergen } from '../models/Allergen';
 
 interface AllergenListProps {
@@ -8,17 +7,12 @@ interface AllergenListProps {
   onDelete: (allergenId: string) => void;
 }
 
-const AllergenList: React.FC<AllergenListProps> = ({ allergens, onDelete }) => {
+const AllergenList: React.FC<AllergenListProps> = ({ allergens }) => {
   return (
     <List>
       {allergens.map((allergen) => (
         <ListItem
           key={allergen.id}
-          secondaryAction={
-            <IconButton edge="end" aria-label="delete" onClick={() => onDelete(allergen.id)}>
-              <DeleteIcon />
-            </IconButton>
-          }
         >
           <ListItemText primary={allergen.name} />
         </ListItem>

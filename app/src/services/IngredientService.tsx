@@ -24,12 +24,12 @@ export const fetchIngredients = async (): Promise<Ingredient[]> => {
     const response = await fetch('http://localhost:3002/api/ingredients', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(ingredient), // 确保只包含 `{ name }`
+      body: JSON.stringify(ingredient), 
     });
   
     if (!response.ok) {
       const errorDetails = await response.json();
-      console.error('Error details:', errorDetails); // 打印具体错误
+      console.error('Error details:', errorDetails); 
       throw new Error(errorDetails.error || 'Failed to add ingredient');
     }
   
@@ -39,7 +39,7 @@ export const fetchIngredients = async (): Promise<Ingredient[]> => {
   
 
 export const deleteIngredient = async (id: string): Promise<void> => {
-    console.log(`Deleting ingredient with ID: ${id}`); // 调试信息
+    console.log(`Deleting ingredient with ID: ${id}`); 
     const response = await fetch(`${BASE_URL}/${id}`, {
       method: 'DELETE',
       headers: {

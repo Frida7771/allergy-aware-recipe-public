@@ -3,8 +3,6 @@ import {
   Container,
   Typography,
   Paper,
-  Button,
-  Stack,
   Box,
 } from '@mui/material';
 import Grid from '@mui/material/Grid';
@@ -80,8 +78,8 @@ const IngredientPage: React.FC = () => {
   const handleDelete = async (id: string) => {
     try {
       console.log(`Attempting to delete ingredient with ID: ${id}`);
-      await deleteIngredient(id); // 调用服务层函数
-      setIngredients((prev) => prev.filter((ingredient) => ingredient.id !== id)); // 更新状态
+      await deleteIngredient(id);
+      setIngredients((prev) => prev.filter((ingredient) => ingredient.id !== id)); 
       console.log(`Deleted ingredient with ID: ${id}`);
     } catch (error) {
       alert(`Error deleting ingredient: ${error.message}`);
