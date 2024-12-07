@@ -7,18 +7,22 @@ interface IngredientFormProps {
 }
 
 const IngredientForm: React.FC<IngredientFormProps> = ({ onSubmit }) => {
-  const [name, setName] = useState('');
+  const [ingredientName, setIngredientName] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (name.trim()) {
-      onSubmit({ name });
-      setName('');
+  const handleFormSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (ingredientName.trim()) {
+      onSubmit({ name: ingredientName });
+      setIngredientName(''); 
     }
   };
 
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setIngredientName(event.target.value);
+  };
+
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleFormSubmit}>
       <Grid container spacing={2} alignItems="center">
         <Grid item xs={12} sm={10}>
           <TextField
@@ -26,8 +30,8 @@ const IngredientForm: React.FC<IngredientFormProps> = ({ onSubmit }) => {
             variant="outlined"
             fullWidth
             size="medium"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={ingredientName}
+            onChange={handleInputChange}
           />
         </Grid>
         <Grid item xs={12} sm={2}>

@@ -6,28 +6,30 @@ interface IngredientCardProps {
   ingredient: Ingredient;
   onDelete: (id: string) => void;
   onUpdate: (updatedIngredient: Ingredient) => void;
-  onSelect: () => void; 
+  onSelect: () => void;
 }
 
 const IngredientCard: React.FC<IngredientCardProps> = ({ ingredient, onDelete, onSelect }) => {
+  const handleDelete = () => {
+    console.log(`Delete button clicked for ID: ${ingredient.id}`);
+    console.log('Ingredient details:', ingredient);
+    onDelete(ingredient.id);
+  };
+
+  const handleSelect = () => {
+    onSelect();
+  };
+
   return (
     <Card>
       <CardContent>
         <Typography variant="h6">{ingredient.name}</Typography>
       </CardContent>
       <CardActions>
-        <Button
-        color="primary"
-        onClick={() => {
-        console.log(`Delete button clicked for ID: ${ingredient.id}`); 
-        console.log('Ingredient in IngredientCard:', ingredient);
-        onDelete(ingredient.id); 
-        }}
-        >
-        DELETE
+        <Button color="primary" onClick={handleDelete}>
+          DELETE
         </Button>
-
-        <Button color="primary" onClick={onSelect}> {}
+        <Button color="primary" onClick={handleSelect}>
           SELECT
         </Button>
       </CardActions>
