@@ -26,8 +26,6 @@ export const getCommentsByUserId = async (userId: string): Promise<Comment[]> =>
   return response.json();
 };
 
-
-
 /**
  * Adds a new comment to a recipe.
  */
@@ -53,10 +51,6 @@ export const addComment = async (recipeId: string, content: string): Promise<Com
   return response.json(); // Ensure this returns the Comment object
 };
 
-
-
-
-
 /**
  * Deletes a comment by its ID.
  */
@@ -76,9 +70,7 @@ export const deleteComment = async (commentId: string) => {
   }
 
   // Log the success response
-  const result = await response.json();
-  console.log('Delete comment success response:', result);
-  return result;
+  console.log('Delete comment success');
 };
 
 

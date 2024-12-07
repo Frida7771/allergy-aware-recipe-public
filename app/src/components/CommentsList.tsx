@@ -57,7 +57,7 @@ const RecipeComments: React.FC<{ recipeId: string }> = ({ recipeId }) => {
       {/* Comment list */}
       <div>
         {comments.map((comment) => (
-          <div key={comment.id}>
+          <div key={comment._id}>
             <p>{comment.creator}: {comment.content}</p>
           </div>
         ))}

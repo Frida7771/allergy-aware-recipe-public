@@ -69,12 +69,6 @@ export const addCommentToRecipe = async (req, res) => {
     }
 };
 
-
-
-
-
-
-
 /**
  * Delete a specific comment
  */
@@ -102,7 +96,6 @@ export const addCommentByUserId = async (req, res) => {
 
         // Format the response to include userId
         const response = {
-            id: newComment._id,
             userId: newComment.userId, // Include the userId
             recipeId: newComment.recipeId,
             creator: newComment.creator,

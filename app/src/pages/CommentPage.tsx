@@ -37,8 +37,7 @@ const CommentPage: React.FC = () => {
 
     const handleDeleteComment = async (commentId: string) => {
         try {
-            const result = await deleteComment(commentId);
-            console.log(result.message || 'Comment deleted successfully');
+            await deleteComment(commentId);
             // Update state to remove the deleted comment
             setComments(comments.filter(comment => comment._id !== commentId));
         } catch (error) {
