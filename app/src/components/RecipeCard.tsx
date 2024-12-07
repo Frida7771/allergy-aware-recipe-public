@@ -15,7 +15,7 @@ const RecipeCard: React.FC<RecipeCardProps> = ({ name, picture, rating, onClick 
             {picture && (
                 <CardMedia
                     component="img"
-                    height="140"
+                    height="200"
                     image={picture}
                     alt={name}
                     className={styles.image}
