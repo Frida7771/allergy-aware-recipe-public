@@ -3,8 +3,6 @@ import {
   Container,
   Typography,
   Paper,
-  Button,
-  Stack,
   Box,
 } from '@mui/material';
 import Grid from '@mui/material/Grid';
@@ -23,7 +21,7 @@ import {
   addAllergenToIngredient,
   deleteAllergenFromIngredient,
   fetchAllAllergens,
-} from '../services/AllergenService';
+} from '../services/allergenService';
 import { Ingredient } from '../models/Ingredient';
 import { Allergen } from '../models/Allergen';
 import SinglePageMenuAppBar from '../components/SinglePageNavBar';
@@ -62,16 +60,26 @@ const IngredientPage: React.FC = () => {
 
 
   const handleAdd = async (ingredient: Partial<Ingredient>) => {
-    const newIngredient = await addIngredient(ingredient);
-    setIngredients((prev) => [...prev, newIngredient]);
+    if (!ingredient.name || ingredient.name.trim() === '') {
+      alert('Ingredient name is required');
+      return;
+    }
+    try {
+      const newIngredient = await addIngredient(ingredient);
+      setIngredients((prev) => [...prev, newIngredient]);
+    } catch (error) {
+      console.error('Error adding ingredient:', error);
+      alert('Failed to add ingredient. Please try again.');
+    }
   };
+  
 
 
   const handleDelete = async (id: string) => {
     try {
       console.log(`Attempting to delete ingredient with ID: ${id}`);
-      await deleteIngredient(id); // 调用服务层函数
-      setIngredients((prev) => prev.filter((ingredient) => ingredient.id !== id)); // 更新状态
+      await deleteIngredient(id);
+      setIngredients((prev) => prev.filter((ingredient) => ingredient.id !== id)); 
       console.log(`Deleted ingredient with ID: ${id}`);
     } catch (error) {
       alert(`Error deleting ingredient: ${error.message}`);
@@ -90,14 +98,27 @@ const IngredientPage: React.FC = () => {
     );
   };
 
-
-  const handleAddAllergen = async (allergenId: string) => {
-    if (selectedIngredient) {
-      const newAllergen = await addAllergenToIngredient(selectedIngredient.id, allergenId);
+  const handleAddAllergen = async (allergenName: string) => {
+    if (!selectedIngredient || !allergenName.trim()) {
+      console.error('Missing required data:', { selectedIngredient, allergenName });
+      return;
+    }
+  
+    try {
+      console.log('Adding allergen:', allergenName);
+      const newAllergen = await addAllergenToIngredient(selectedIngredient.id, allergenName.trim());
+      
+      // 更新过敏原列表
       setAllergens((prev) => [...prev, newAllergen]);
+  
+      console.log('Allergen added successfully:', newAllergen);
+    } catch (error) {
+      console.error('Failed to add allergen:', error);
     }
   };
-
+  
+  
+  
 
   const handleDeleteAllergen = async (allergenId: string) => {
     if (selectedIngredient) {

@@ -14,12 +14,17 @@ export const getAllIngredients = async (req, res) => {
 
 export const createIngredient = async (req, res) => {
     try {
-        const ingredient = await ingredientService.createIngredient(req.body);
+        const { name } = req.body; 
+        if (!name || name.trim() === '') {
+            throw new Error('Name is required');
+        }
+        const ingredient = await ingredientService.createIngredient({ name }); 
         res.status(201).json(ingredient);
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
 };
+
 
 export const getIngredientById = async (req, res) => {
     try {
@@ -43,11 +48,11 @@ export const updateIngredient = async (req, res) => {
 
 export const deleteIngredient = async (req, res) => {
     try {
-      await ingredientService.deleteIngredient(req.params.id); // 调用服务层
-      res.status(204).send(); // 返回 204 No Content 表示成功删除
+      await ingredientService.deleteIngredient(req.params.id); 
+      res.status(204).send(); 
     } catch (error) {
       console.error(`Error in deleteIngredient: ${error.message}`);
-      res.status(500).json({ error: error.message }); // 处理错误
+      res.status(500).json({ error: error.message }); 
     }
   };
 

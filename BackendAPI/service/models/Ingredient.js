@@ -7,14 +7,17 @@ const ingredientSchema = new mongoose.Schema({
      },
     amount: { 
         type: Number, 
-        required: true 
+        required: false,
+        default: null,
     },
     unit: { 
         type: String, 
-        required: true 
+        required: false,
+        default: null, 
     },
     allergens: [{ 
         type: mongoose.Schema.Types.ObjectId, 
+        required: false,
         ref: 'Allergen' 
     }]
 });
