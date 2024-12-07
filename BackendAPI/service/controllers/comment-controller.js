@@ -36,7 +36,7 @@ export const getCommentsByUserId = async (req, res) => {
         const response = comments.map((comment) => ({
             ...comment._doc,
             id: comment._id,
-            _id: undefined, // Exclude internal MongoDB ID
+            _id: comment._id, // Exclude internal MongoDB ID
         }));
 
         successResponse(res, 200, response);
