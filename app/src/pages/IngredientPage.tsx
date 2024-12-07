@@ -75,7 +75,10 @@ const IngredientPage: React.FC = () => {
     }
 
     try {
-      const newIngredient = await addIngredient(ingredient);
+      //const newIngredient = await addIngredient(ingredient);
+      const newIngredient = await addIngredient({
+        name: ingredient.name ?? "Patato", 
+      });
       setIngredients((prev) => [...prev, newIngredient]);
       console.log('Added ingredient:', newIngredient);
     } catch (error) {
