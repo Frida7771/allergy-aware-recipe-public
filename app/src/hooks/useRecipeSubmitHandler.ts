@@ -31,6 +31,11 @@ export const useRecipeSubmitHandler = (onSuccess: () => void) => {
       allergy: string;
     }[];
   }) => {
+    if (!id) {
+      console.error("User ID is null. Cannot create recipe.");
+      return;
+    }
+    
     const recipe: Recipe = {
       id: Math.random().toString(36).substring(2, 11),
       name: data.name,
