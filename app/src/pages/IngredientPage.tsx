@@ -23,7 +23,7 @@ import {
   addAllergenToIngredient,
   deleteAllergenFromIngredient,
   fetchAllAllergens,
-} from '../services/AllergenService';
+} from '../services/allergenService';
 import { Ingredient } from '../models/Ingredient';
 import { Allergen } from '../models/Allergen';
 import SinglePageMenuAppBar from '../components/SinglePageNavBar';
@@ -62,9 +62,19 @@ const IngredientPage: React.FC = () => {
 
 
   const handleAdd = async (ingredient: Partial<Ingredient>) => {
-    const newIngredient = await addIngredient(ingredient);
-    setIngredients((prev) => [...prev, newIngredient]);
+    if (!ingredient.name || ingredient.name.trim() === '') {
+      alert('Ingredient name is required');
+      return;
+    }
+    try {
+      const newIngredient = await addIngredient(ingredient);
+      setIngredients((prev) => [...prev, newIngredient]);
+    } catch (error) {
+      console.error('Error adding ingredient:', error);
+      alert('Failed to add ingredient. Please try again.');
+    }
   };
+  
 
 
   const handleDelete = async (id: string) => {

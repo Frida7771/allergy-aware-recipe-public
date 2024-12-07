@@ -17,8 +17,8 @@ const AllergenSelector: React.FC<AllergenSelectorProps> = ({ allergens, onAdd })
   const handleAdd = () => {
     if (selectedAllergen) {
       console.log('Adding allergen:', selectedAllergen);
-      onAdd(selectedAllergen); // 调用父组件传递的函数
-      setSelectedAllergen(''); // 重置选择
+      onAdd(selectedAllergen); 
+      setSelectedAllergen(''); 
     } else {
       console.error('No allergen selected.');
     }

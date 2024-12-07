@@ -8,7 +8,7 @@ export const getAllIngredients = async () => {
 
 
 export const createIngredient = async (data) => {
-    const ingredient = new Ingredient(data);
+    const ingredient = new Ingredient(data); 
     return await ingredient.save();
 };
 
@@ -28,7 +28,7 @@ export const deleteIngredient = async (id) => {
       throw new Error(`Ingredient with ID ${id} not found.`);
     }
   
-    await Ingredient.findByIdAndDelete(id); // 删除记录
+    await Ingredient.findByIdAndDelete(id); 
   };
 
 
