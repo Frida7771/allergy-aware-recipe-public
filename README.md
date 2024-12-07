@@ -187,9 +187,9 @@ Recipe API allows users to manage recipes in the platform. This includes creatin
 
 Implementing the Recipe APIs was a valuable learning experience in creating reliable and well-structured RESTful services. One important part of the process was managing immutable fields like id, creator, and creationTime, which cannot be changed after they are set. This ensures that important data stays accurate and consistent. The choice to use MongoDB's _id field as the recipe ID made it easy to work with the database while converting it to a simple id in responses for better clarity. 
 ## Run instructions
-1. **Setup .env** add .env file to BackendAPI folder, .env should contain application port and MongoDB connection string
+1. **Setup .env** add .env file to server folder, .env should contain application port and MongoDB connection string
    
-2.  **Run project** `cd` to BackendAPI folder and run  `node server.js`
+2.  **Run project** `cd` to server folder and run  `node server.js`
    
 3. **Test** Using postman collection in `docs/postman`
 

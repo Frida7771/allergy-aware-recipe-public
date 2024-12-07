@@ -20,9 +20,9 @@ const RecipeIngredients: React.FC<RecipeIngredientsProps> = ({ ingredients }) =>
                 {ingredient.amount} {ingredient.unit}
               </span>
             )}
-            {/* {ingredient.allergy && (
+            {ingredient.allergy && ingredient.allergy !== "None" && (
               <span className={styles.allergy}>({ingredient.allergy})</span>
-            )} */}
+            )}
           </li>
         ))}
       </ul>
