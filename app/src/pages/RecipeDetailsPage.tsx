@@ -55,7 +55,6 @@ const RecipeDetailsPage: React.FC = () => {
     }
   };
 
-//add comment part2-retrive comment
   const fetchComments = async () => {
     if (id) {
       try {
@@ -202,7 +201,7 @@ const RecipeDetailsPage: React.FC = () => {
           {/* Display Comments */}
           <div className={styles.commentList}>
             {comments.map((comment) => (
-              <div key={comment.id} className={styles.commentItem}>
+              <div key={comment.userId} className={styles.commentItem}>
                 <p><strong>{comment.creator}</strong> said:</p>
                 <p>{comment.content}</p>
                 <p><em>{new Date(comment.creationTime).toLocaleString()}</em></p>

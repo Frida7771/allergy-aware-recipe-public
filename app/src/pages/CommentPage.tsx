@@ -40,7 +40,7 @@ const CommentPage: React.FC = () => {
             const result = await deleteComment(commentId);
             console.log(result.message || 'Comment deleted successfully');
             // Update state to remove the deleted comment
-            setComments(comments.filter(comment => comment.id !== commentId));
+            setComments(comments.filter(comment => comment.userId !== commentId));
         } catch (error) {
             setError('Failed to delete comment.');
             console.error('Error deleting comment:', error);
@@ -78,7 +78,7 @@ const CommentPage: React.FC = () => {
                             </Typography>
                         ) : (
                             comments.map((comment) => (
-                                <div key={comment.id} style={{ marginBottom: '10px' }}>
+                                <div key={comment.userId} style={{ marginBottom: '10px' }}>
                                     <Typography variant="body1">
                                         <strong>{comment.creator}:</strong> {comment.content}
                                     </Typography>
@@ -90,7 +90,7 @@ const CommentPage: React.FC = () => {
                                     <Button
                                         variant="outlined"
                                         color="error"
-                                        onClick={() => handleDeleteComment(comment.id)}
+                                        onClick={() => handleDeleteComment(comment.userId)}
                                         style={{ marginTop: '10px' }}
                                     >
                                         Delete Comment

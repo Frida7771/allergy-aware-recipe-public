@@ -1,5 +1,5 @@
 export interface Comment {
-    id: string;
+    userId: string;
     recipeId: string;
     creator: string;
     creationTime: string;

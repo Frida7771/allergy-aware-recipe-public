@@ -1,5 +1,7 @@
+import mongoose from 'mongoose';
 import Comment from "../models/comment.js";
 import User from "../models/user-model.js"; // Import the User model to fetch the username
+
 
 
 /**
@@ -19,34 +21,14 @@ export const getCommentsByRecipeId = async (recipeId) => {
  */
 export const getCommentsByUserId = async (userId) => {
     try {
-        console.log(`Fetching comments for userId: ${userId}`); // Log userId being used to fetch comments
-
-        // Fetch comments for the specific user
-        const comments = await Comment.find({ creator: userId });
-
-        console.log("Fetched Comments:", comments);  // Log the comments fetched from the database
-
-        // Map comments to include the username
-        const commentsWithUsernames = await Promise.all(
-            comments.map(async (comment) => {
-                const user = await User.findById(comment.creator);
-                if (user) {
-                    comment.creator = user.userName; // Replace creator ID with username
-                } else {
-                    comment.creator = 'Unknown User'; // Default if user not found
-                }
-                return comment;
-            })
-        );
-
-        console.log("Comments with usernames:", commentsWithUsernames); // Log comments with usernames before returning
-
-        return commentsWithUsernames; // Return comments with usernames
+        return await Comment.find( {userId});
     } catch (error) {
-        console.error("Error fetching comments:", error); // Log error for debugging
         throw new Error(`Error fetching comments for user ID ${userId}: ${error.message}`);
     }
 };
+
+
+
 
 
 
@@ -57,15 +39,36 @@ export const getCommentsByUserId = async (userId) => {
  */
 export const addCommentToRecipe = async (recipeId, commentData) => {
     try {
+        // Fetch recipe details by recipeId
+        const recipe = await Recipe.findById(recipeId);
+        if (!recipe) {
+            throw new Error(`Recipe with ID ${recipeId} not found`);
+        }
+
+        // Fetch user details by userId
+        const user = await User.findById(commentData.userId); // Assuming userId is a reference to the User model
+        if (!user) {
+            throw new Error(`User with ID ${commentData.userId} not found`);
+        }
+
+        const username = user.userName; // Get the username (or creator's name) from the user document
+
+        // Create a new comment
         const newComment = new Comment({
-            ...commentData,
-            recipeId, // Ensure the recipeId is correctly associated
+            recipeId,
+            creator: username, // Use the fetched username as the creator
+            userId: commentData.userId,
+            content: commentData.content,
         });
+
+        // Save and return the comment
         return await newComment.save();
     } catch (error) {
-        throw new Error(`Error adding comment to recipe ID ${recipeId}: ${error.message}`);
+        throw new Error(`Error adding comment for recipe ID ${recipeId}: ${error.message}`);
     }
 };
+
+
 
 /**
  * Delete comment by a comment id
@@ -85,37 +88,39 @@ export const deleteComment = async (commentId) => {
 //add comment by userId
 export const addCommentByUserId = async (userId, commentData) => {
     try {
-        // Fetch the user details
+        // Ensure userId is a valid ObjectId
+        if (!mongoose.Types.ObjectId.isValid(userId)) {
+            throw new Error(`Invalid userId: ${userId}`);
+        }
+
+        // Fetch user details
         const user = await User.findById(userId);
         if (!user) {
             throw new Error(`User with ID ${userId} not found`);
         }
 
-        console.log("Fetched User:", user); // Log the entire user object
-        const username = user.userName; // Correctly reference userName
+        const username = user.userName; // Make sure userName is populated
         if (!username) {
             throw new Error("Username is missing for the fetched user");
         }
 
-        console.log("Username assigned to comment:", username); // Debug log
-
-        // Create a new comment with all required fields
+        // Create a new comment
         const newComment = new Comment({
-            id: commentData.id || userId, // Use provided ID or fallback to userId
+            userId, // Include the userId for reference
+            creator: username, // Use userName as the creator
             recipeId: commentData.recipeId,
             content: commentData.content,
-            creator: username, // Set the creator explicitly
         });
 
-        console.log("New Comment Object:", newComment); // Log the comment object before saving
-
-        // Save the new comment
+        // Save and return the comment
         return await newComment.save();
     } catch (error) {
-        console.error("Error in addCommentByUserId:", error); // Log the error for debugging
         throw new Error(`Error adding comment for user ID ${userId}: ${error.message}`);
     }
 };
+
+
+
 
 
 

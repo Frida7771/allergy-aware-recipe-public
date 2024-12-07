@@ -1,18 +1,19 @@
 import mongoose from "mongoose";
 
 const commentSchema = new mongoose.Schema({
-    id: { 
+    userId: { 
         type: String, 
         required: true 
-    },
+    }, // User ID reference
+    creator: { 
+        type: String, 
+        required: true 
+    }, // User's name
     recipeId: { 
         type: String, 
         required: true 
     },
-    creator: {
-        type: String, 
-        required: true 
-    },
+    
     creationTime: {
         type: Date,
         default: () => {
