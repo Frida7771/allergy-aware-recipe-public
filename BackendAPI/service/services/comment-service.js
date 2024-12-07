@@ -73,16 +73,24 @@ export const addCommentToRecipe = async (recipeId, commentData) => {
 /**
  * Delete comment by a comment id
  */
-export const deleteComment = async (commentId) => {
+export const deleteComment = async (req, res) => {
+    const { commentId } = req.params;
+
     try {
-        const result = await Comment.findByIdAndDelete(commentId);
-        if (!result) {
-            throw new Error("Comment not found");
+        // Attempt to find and delete the comment by its _id
+        const deletedComment = await Comment.findByIdAndDelete(commentId);
+
+        if (!deletedComment) {
+            return res.status(404).json({ message: 'Comment not found' });
         }
+
+        res.json({ message: 'Comment deleted successfully' });
     } catch (error) {
-        throw new Error(`Error deleting comment with ID ${commentId}: ${error.message}`);
+        console.error('Error deleting comment:', error);
+        res.status(500).json({ message: 'Failed to delete comment' });
     }
 };
+
 
 
 //add comment by userId

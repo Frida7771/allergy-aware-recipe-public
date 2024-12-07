@@ -69,14 +69,16 @@ export const deleteComment = async (commentId: string) => {
   });
 
   if (!response.ok) {
-      throw new Error('Failed to delete comment');
+      // Log the response body to inspect the error
+      const errorResponse = await response.json();
+      console.error('Delete comment error response:', errorResponse);
+      throw new Error(errorResponse.message || 'Failed to delete comment');
   }
 
-  // Handle empty response body
-  try {
-      const result = await response.json(); // Attempt to parse JSON response
-      return result;
-  } catch {
-      return { message: 'No content' }; // Fallback if the response is empty
-  }
+  // Log the success response
+  const result = await response.json();
+  console.log('Delete comment success response:', result);
+  return result;
 };
+
+
