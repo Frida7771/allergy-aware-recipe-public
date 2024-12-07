@@ -17,7 +17,7 @@ export default defineConfig({
         theme_color: '#000000',
         icons: [
           {
-            src: '/assets/FlavorLab.png',
+            src: '/FlavorLab.png',
             sizes: '512x512',
             type: 'image/png'
           }
