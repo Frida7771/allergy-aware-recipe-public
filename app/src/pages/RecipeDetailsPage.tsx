@@ -17,7 +17,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '../services/store';
 
 
-import { getCommentsByRecipeId, addComment, deleteComment } from '../services/CommentService';
+import { getCommentsByRecipeId, addComment } from '../services/CommentService';
 import { Comment } from '../models/comment';
 
 
