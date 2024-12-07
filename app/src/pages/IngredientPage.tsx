@@ -91,19 +91,24 @@ const IngredientPage: React.FC = () => {
   };
 
   const handleAddAllergen = async (allergenName: string) => {
-    if (!selectedIngredient || !allergenName) {
+    if (!selectedIngredient || !allergenName.trim()) {
       console.error('Missing required data:', { selectedIngredient, allergenName });
       return;
     }
   
     try {
-      const newAllergen = await addAllergenToIngredient(selectedIngredient.id, allergenName);
-      setAllergens((prev) => [...prev, newAllergen]); // 更新过敏原列表
+      console.log('Adding allergen:', allergenName);
+      const newAllergen = await addAllergenToIngredient(selectedIngredient.id, allergenName.trim());
+      
+      // 更新过敏原列表
+      setAllergens((prev) => [...prev, newAllergen]);
+  
+      console.log('Allergen added successfully:', newAllergen);
     } catch (error) {
       console.error('Failed to add allergen:', error);
     }
   };
-
+  
   
   
 
