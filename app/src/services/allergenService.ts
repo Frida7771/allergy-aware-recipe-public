@@ -20,18 +20,43 @@ export const fetchAllAllergens = async (): Promise<Allergen[]> => {
   return response.json();
 };
 
-
-export const addAllergenToIngredient = async (ingredientId: string, allergenId: string): Promise<Allergen> => {
+export async function addAllergenToIngredient(ingredientId: string, allergenName: string) {
   const response = await fetch(`${BASE_URL}/ingredients/${ingredientId}/allergies`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ allergenId }),
+    body: JSON.stringify({ allergen: allergenName }), // 发送名称
   });
+
   if (!response.ok) {
-    throw new Error('Failed to add allergen to ingredient');
+    const errorText = await response.text();
+    throw new Error(errorText || 'Failed to add allergen to ingredient');
   }
-  return response.json();
-};
+
+  return await response.json();
+}
+
+
+// export async function addAllergenToIngredient(ingredientId: string, allergenName: string) {
+//   console.log('Sending Request:', {
+//     url: `${BASE_URL}/ingredients/${ingredientId}/allergies`,
+//     body: { allergen: allergenName }, // 注意这里是 allergen
+//   });
+  
+//   const response = await fetch(`${BASE_URL}/ingredients/${ingredientId}/allergies`, {
+//     method: 'POST',
+//     headers: { 'Content-Type': 'application/json' },
+//     body: JSON.stringify({ allergen: allergenName }), // 修改字段为 allergen
+//   });
+
+//   if (!response.ok) {
+//     const errorText = await response.text();
+//     console.error('Failed Response:', errorText);
+//     throw new Error(errorText || 'Failed to add allergen to ingredient');
+//   }
+
+//   return await response.json();
+// }
+
 
 
 export const deleteAllergenFromIngredient = async (ingredientId: string, allergenId: string): Promise<void> => {

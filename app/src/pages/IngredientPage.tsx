@@ -90,14 +90,22 @@ const IngredientPage: React.FC = () => {
     );
   };
 
-
-  const handleAddAllergen = async (allergenId: string) => {
-    if (selectedIngredient) {
-      const newAllergen = await addAllergenToIngredient(selectedIngredient.id, allergenId);
-      setAllergens((prev) => [...prev, newAllergen]);
+  const handleAddAllergen = async (allergenName: string) => {
+    if (!selectedIngredient || !allergenName) {
+      console.error('Missing required data:', { selectedIngredient, allergenName });
+      return;
+    }
+  
+    try {
+      const newAllergen = await addAllergenToIngredient(selectedIngredient.id, allergenName);
+      setAllergens((prev) => [...prev, newAllergen]); // 更新过敏原列表
+    } catch (error) {
+      console.error('Failed to add allergen:', error);
     }
   };
 
+  
+  
 
   const handleDeleteAllergen = async (allergenId: string) => {
     if (selectedIngredient) {
