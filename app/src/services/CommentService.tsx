@@ -35,10 +35,10 @@ export const addComment = async (recipeId: string, content: string): Promise<Com
   const newComment = {
     recipeId,
     content,
-    creator: 'Anonymous', // Or use the logged-in user's name if available
+    creator: 'Anonymous', // Replace with logged-in user if applicable
   };
 
-  const response = await fetch(`http://localhost:${port}/comment/${recipeId}`, {
+  const response = await fetch(`http://localhost:${port}/comment`, { // Updated URL
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -47,11 +47,14 @@ export const addComment = async (recipeId: string, content: string): Promise<Com
   });
 
   if (!response.ok) {
+    const errorMessage = await response.text(); // Get server error details
+    console.error('Server error:', errorMessage);
     throw new Error('Failed to add comment');
   }
 
   return response.json(); // Ensure this returns the Comment object
 };
+
 
 
 
