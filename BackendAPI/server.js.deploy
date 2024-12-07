@@ -1,0 +1,39 @@
+import dotenv from 'dotenv';
+import express from 'express';
+import fs from 'fs';
+import https from 'https';
+import path from 'path';
+import initialize from './service/app.js';
+
+dotenv.config();
+
+const app = express();
+const port = 443; 
+
+// Ensure the paths to your SSL files are correct
+const sslOptions = {
+    key: fs.readFileSync('/home/azureuser/keys/private.key'),
+    cert: fs.readFileSync('/home/azureuser/keys/certificate.crt'),
+    ca: fs.readFileSync('/home/azureuser/keys/ca_bundle.crt') 
+};
+
+// Serve static files (e.g., for a React build)
+app.use(express.static(path.join(path.resolve(), 'build')));
+
+// Initialize your app services
+initialize(app);
+
+// Start the HTTPS server
+https.createServer(sslOptions, app).listen(port, () => {
+    console.log(`HTTPS server is listening on port ${port}`);
+});
+
+// Optional: Redirect HTTP to HTTPS
+const httpPort = 80;
+express()
+    .use((req, res) => {
+        res.redirect(`https://${req.headers.host}${req.url}`);
+    })
+    .listen(httpPort, () => {
+        console.log(`HTTP server is redirecting to HTTPS on port ${httpPort}`);
+    });
