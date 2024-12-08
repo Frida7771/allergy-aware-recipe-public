@@ -202,5 +202,6 @@ We will utilize modern front-end tools and libraries to create a responsive and 
 Users can add recipe from Home page using the + sign at the bottom right of the page. A pop up window will appear and user can add information of the recipe. By clicking recipe card on home page, users get into a detailed page of a recipe. On this page, users can view the rating,ingredients, Steps of the recipe. They can also choose to update the recipe or delete the recipe using the bottom at the end of recipe page. If the choose to edit the recipe, a diaglog component will appear from the right side of the viewport to guide the user through the update process. If a recipe is deleted, user will be navigated back to the previous page.
 
 ## Run Instructions
-1. At project root, `npm run install-all`
-2. At project root, `npm start`
+1. Add .env file to the root of server folder, with MONGO_CONNECTION and PORT variable
+2. At project root, `npm run install-all`
+3. At project root, `npm start`
