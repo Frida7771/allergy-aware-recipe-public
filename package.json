@@ -6,8 +6,8 @@
         "doc": "docs"
     },
     "scripts": {
-        "install-all": "npm --prefix app install && npm --prefix server install",
-        "start-backend": "npm --prefix server start",
+        "install-all": "npm --prefix app install && npm --prefix service install",
+        "start-backend": "npm --prefix service start",
         "start-frontend": "npm --prefix app run build & npm --prefix app run preview",
         "start-frontend-dev": "npm --prefix app run dev",
         "start": "npm run start-backend & npm run start-frontend-dev",
