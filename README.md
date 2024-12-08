@@ -10,7 +10,8 @@
 ## Description
 Flavor Lab is a web-based platform designed for food enthusiasts to share and discover recipes. Users can create an account and manage their profile, allowing them to submit unique recipes with specific ingredients, as well as update or delete their contributions as desired. Additionally, users can browse recipes shared by others, enriching the experience by adding comments or engaging in culinary discussions. Each user has complete control over their personal content, with the ability to manage both their own recipes and comments. The platform promotes a community-driven environment for food lovers to explore, share, and refine culinary ideas.
 
-## Video Demo link: 
+## Video Demo link
+https://northeastern-my.sharepoint.com/:v:/r/personal/wang_ye7_northeastern_edu/Documents/Recordings/FlavorLab-Team-ArkNights-Fall2024INFO6150-Demo.mp4?csf=1&web=1&e=rFjEpK&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
 ## Object Model
 ```mermaid
 ---
